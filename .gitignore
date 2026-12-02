@@ -1,0 +1,33 @@
+# 4D data, logs and derived files
+[dD][aA][tT][aA]/
+Logs/
+DerivedData/
+Libraries/
+userPreferences.*/
+
+# System files
+.DS_Store
+ehthumbs.db
+Thumbs.db
+
+# Tools provisioned by the 4D skills
+/tools/4dcatalog/
+/tools/4dform/
+/tools/4dlsp/
+/tools/4dlang/
+/tools/4dcli/
+/tools/4dfmp12/
+/tools/4djetdb/
+
+# Staged components
+/Components/
+
+# Source Access database and raw dumps (do not redistribute)
+*.accdb
+*.mdb
+/nw-dump/
+
+# Local reference checkout and derived 4D indexes
+/.ref/
+*.4DIndx
+!/Data/

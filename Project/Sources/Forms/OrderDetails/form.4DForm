@@ -1,0 +1,402 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 1100,
+	"windowMinHeight": 700,
+	"windowMaxWidth": 1100,
+	"windowMaxHeight": 700,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": [
+		"onLoad",
+		"onUnload",
+		"onSelectionChange"
+	],
+	"windowTitle": "Order Details",
+	"destination": "detailScreen",
+	"colorScheme": "light",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {
+				"bg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1100,
+					"height": 700,
+					"fill": "#FEFEFE",
+					"stroke": "transparent",
+					"strokeWidth": 0
+				}
+			}
+		},
+		{
+			"objects": {
+				"bg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1100,
+					"height": 700,
+					"fill": "#FEFEFE",
+					"stroke": "transparent",
+					"strokeWidth": 0
+				},
+				"hdrTitle": {
+					"type": "text",
+					"text": "Order Details",
+					"left": 16,
+					"top": 12,
+					"width": 400,
+					"height": 26,
+					"fontSize": 18,
+					"fontWeight": "bold",
+					"stroke": "#1F2937"
+				},
+				"lbRecords": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.rows",
+					"currentItemSource": "Form.selected",
+					"left": 16,
+					"top": 52,
+					"width": 560,
+					"height": 560,
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"verticalAlign": "middle",
+					"columns": [
+						{
+							"name": "c0",
+							"dataSource": "This.id",
+							"width": 56,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h0",
+								"text": "Line"
+							}
+						},
+						{
+							"name": "c1",
+							"dataSource": "This.orderLabel",
+							"width": 80,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h1",
+								"text": "Order"
+							}
+						},
+						{
+							"name": "c2",
+							"dataSource": "This.productLabel",
+							"width": 190,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h2",
+								"text": "Product"
+							}
+						},
+						{
+							"name": "c3",
+							"dataSource": "This.quantity",
+							"width": 60,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h3",
+								"text": "Qty"
+							}
+						},
+						{
+							"name": "c4",
+							"dataSource": "This.unitPrice",
+							"width": 80,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h4",
+								"text": "Price"
+							}
+						},
+						{
+							"name": "c5",
+							"dataSource": "This.discount",
+							"width": 56,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h5",
+								"text": "Disc"
+							}
+						},
+						{
+							"name": "c6",
+							"dataSource": "This.extendedPrice",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h6",
+								"text": "Ext. Price"
+							}
+						},
+						{
+							"name": "c7",
+							"dataSource": "This.statusLabel",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h7",
+								"text": "Status"
+							}
+						}
+					],
+					"events": [
+						"onSelectionChange"
+					]
+				},
+				"lbl_orderId": {
+					"type": "text",
+					"text": "OrderId",
+					"left": 600,
+					"top": 54,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"dd_orderId": {
+					"type": "dropdown",
+					"dataSource": "Form.dd_orderId",
+					"dataSourceTypeHint": "object",
+					"left": 700,
+					"top": 52,
+					"width": 135,
+					"height": 20
+				},
+				"lbl_productId": {
+					"type": "text",
+					"text": "ProductId",
+					"left": 600,
+					"top": 84,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"dd_productId": {
+					"type": "dropdown",
+					"dataSource": "Form.dd_productId",
+					"dataSourceTypeHint": "object",
+					"left": 700,
+					"top": 82,
+					"width": 135,
+					"height": 20
+				},
+				"lbl_quantity": {
+					"type": "text",
+					"text": "Quantity",
+					"left": 600,
+					"top": 114,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"in_quantity": {
+					"type": "input",
+					"dataSource": "Form.selected.quantity",
+					"left": 700,
+					"top": 112,
+					"width": 135,
+					"height": 20,
+					"multiline": "no",
+					"dataSourceTypeHint": "number",
+					"numberFormat": "#,##0.00"
+				},
+				"lbl_unitPrice": {
+					"type": "text",
+					"text": "UnitPrice",
+					"left": 600,
+					"top": 144,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"in_unitPrice": {
+					"type": "input",
+					"dataSource": "Form.selected.unitPrice",
+					"left": 700,
+					"top": 142,
+					"width": 135,
+					"height": 20,
+					"multiline": "no",
+					"dataSourceTypeHint": "number",
+					"numberFormat": "#,##0.00"
+				},
+				"lbl_discount": {
+					"type": "text",
+					"text": "Discount",
+					"left": 600,
+					"top": 174,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"in_discount": {
+					"type": "input",
+					"dataSource": "Form.selected.discount",
+					"left": 700,
+					"top": 172,
+					"width": 135,
+					"height": 20,
+					"multiline": "no",
+					"dataSourceTypeHint": "number",
+					"numberFormat": "#,##0.00"
+				},
+				"lbl_statusId": {
+					"type": "text",
+					"text": "StatusId",
+					"left": 840,
+					"top": 54,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"dd_statusId": {
+					"type": "dropdown",
+					"dataSource": "Form.dd_statusId",
+					"dataSourceTypeHint": "object",
+					"left": 940,
+					"top": 52,
+					"width": 135,
+					"height": 20
+				},
+				"lbl_dateAllocated": {
+					"type": "text",
+					"text": "DateAllocated",
+					"left": 840,
+					"top": 84,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"in_dateAllocated": {
+					"type": "input",
+					"dataSource": "Form.selected.dateAllocated",
+					"left": 940,
+					"top": 82,
+					"width": 135,
+					"height": 20,
+					"multiline": "no",
+					"dataSourceTypeHint": "date",
+					"dateFormat": "systemShort blankIfNull"
+				},
+				"lbl_purchaseOrderId": {
+					"type": "text",
+					"text": "PurchaseOrderId",
+					"left": 840,
+					"top": 114,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"dd_purchaseOrderId": {
+					"type": "dropdown",
+					"dataSource": "Form.dd_purchaseOrderId",
+					"dataSourceTypeHint": "object",
+					"left": 940,
+					"top": 112,
+					"width": 135,
+					"height": 20
+				},
+				"lbl_inventoryId": {
+					"type": "text",
+					"text": "InventoryId",
+					"left": 840,
+					"top": 144,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"dd_inventoryId": {
+					"type": "dropdown",
+					"dataSource": "Form.dd_inventoryId",
+					"dataSourceTypeHint": "object",
+					"left": 940,
+					"top": 142,
+					"width": 135,
+					"height": 20
+				},
+				"btnNew": {
+					"type": "button",
+					"text": "New",
+					"left": 16,
+					"top": 656,
+					"width": 96,
+					"height": 28,
+					"method": "ObjectMethods/btnNew.4dm"
+				},
+				"btnSave": {
+					"type": "button",
+					"text": "Save",
+					"left": 116,
+					"top": 656,
+					"width": 96,
+					"height": 28,
+					"method": "ObjectMethods/btnSave.4dm"
+				},
+				"btnDelete": {
+					"type": "button",
+					"text": "Delete",
+					"left": 216,
+					"top": 656,
+					"width": 96,
+					"height": 28,
+					"method": "ObjectMethods/btnDelete.4dm"
+				},
+				"btnRefresh": {
+					"type": "button",
+					"text": "Refresh",
+					"left": 316,
+					"top": 656,
+					"width": 96,
+					"height": 28,
+					"method": "ObjectMethods/btnRefresh.4dm"
+				},
+				"btnClose": {
+					"type": "button",
+					"text": "Close",
+					"left": 990,
+					"top": 656,
+					"width": 96,
+					"height": 28,
+					"action": "cancel"
+				}
+			}
+		}
+	]
+}

@@ -1,0 +1,202 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 560,
+	"windowMinHeight": 640,
+	"windowMaxWidth": 560,
+	"windowMaxHeight": 640,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "Northwind",
+	"destination": "detailScreen",
+	"colorScheme": "light",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {
+				"bg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 560,
+					"height": 640,
+					"fill": "#1F2937",
+					"stroke": "transparent",
+					"strokeWidth": 0
+				}
+			}
+		},
+		{
+			"objects": {
+				"hdrTitle": {
+					"type": "text",
+					"text": "Northwind",
+					"left": 24,
+					"top": 20,
+					"width": 300,
+					"height": 34,
+					"fontSize": 26,
+					"fontWeight": "bold",
+					"stroke": "#FFFFFF"
+				},
+				"hdrSub": {
+					"type": "text",
+					"text": "Microsoft Access sample ported to 4D (JETDB)",
+					"left": 24,
+					"top": 58,
+					"width": 480,
+					"height": 20,
+					"fontSize": 12,
+					"stroke": "#D1D5DB"
+				},
+				"btnCustomers": {
+					"type": "button",
+					"text": "Customers",
+					"left": 24,
+					"top": 100,
+					"width": 250,
+					"height": 40,
+					"fontSize": 13,
+					"method": "ObjectMethods/btnCustomers.4dm"
+				},
+				"btnEmployees": {
+					"type": "button",
+					"text": "Employees",
+					"left": 290,
+					"top": 100,
+					"width": 250,
+					"height": 40,
+					"fontSize": 13,
+					"method": "ObjectMethods/btnEmployees.4dm"
+				},
+				"btnOrders": {
+					"type": "button",
+					"text": "Orders",
+					"left": 24,
+					"top": 154,
+					"width": 250,
+					"height": 40,
+					"fontSize": 13,
+					"method": "ObjectMethods/btnOrders.4dm"
+				},
+				"btnOrderDetails": {
+					"type": "button",
+					"text": "Order Details",
+					"left": 290,
+					"top": 154,
+					"width": 250,
+					"height": 40,
+					"fontSize": 13,
+					"method": "ObjectMethods/btnOrderDetails.4dm"
+				},
+				"btnProducts": {
+					"type": "button",
+					"text": "Products",
+					"left": 24,
+					"top": 208,
+					"width": 250,
+					"height": 40,
+					"fontSize": 13,
+					"method": "ObjectMethods/btnProducts.4dm"
+				},
+				"btnInventory": {
+					"type": "button",
+					"text": "Inventory",
+					"left": 290,
+					"top": 208,
+					"width": 250,
+					"height": 40,
+					"fontSize": 13,
+					"method": "ObjectMethods/btnInventory.4dm"
+				},
+				"btnInvoices": {
+					"type": "button",
+					"text": "Invoices",
+					"left": 24,
+					"top": 262,
+					"width": 250,
+					"height": 40,
+					"fontSize": 13,
+					"method": "ObjectMethods/btnInvoices.4dm"
+				},
+				"btnPurchaseOrders": {
+					"type": "button",
+					"text": "Purchase Orders",
+					"left": 290,
+					"top": 262,
+					"width": 250,
+					"height": 40,
+					"fontSize": 13,
+					"method": "ObjectMethods/btnPurchaseOrders.4dm"
+				},
+				"btnPurchaseOrderDetails": {
+					"type": "button",
+					"text": "Purchase Order Details",
+					"left": 24,
+					"top": 316,
+					"width": 250,
+					"height": 40,
+					"fontSize": 13,
+					"method": "ObjectMethods/btnPurchaseOrderDetails.4dm"
+				},
+				"btnInventoryTransactions": {
+					"type": "button",
+					"text": "Inventory Transactions",
+					"left": 290,
+					"top": 316,
+					"width": 250,
+					"height": 40,
+					"fontSize": 13,
+					"method": "ObjectMethods/btnInventoryTransactions.4dm"
+				},
+				"btnSales": {
+					"type": "button",
+					"text": "Sales Analysis",
+					"left": 24,
+					"top": 370,
+					"width": 250,
+					"height": 40,
+					"fontSize": 13,
+					"method": "ObjectMethods/btnSales.4dm"
+				},
+				"btnShippers": {
+					"type": "button",
+					"text": "Shippers",
+					"left": 290,
+					"top": 370,
+					"width": 250,
+					"height": 40,
+					"fontSize": 13,
+					"method": "ObjectMethods/btnShippers.4dm"
+				},
+				"btnSuppliers": {
+					"type": "button",
+					"text": "Suppliers",
+					"left": 24,
+					"top": 424,
+					"width": 250,
+					"height": 40,
+					"fontSize": 13,
+					"method": "ObjectMethods/btnSuppliers.4dm"
+				},
+				"btnSelfTest": {
+					"type": "button",
+					"text": "Self Test",
+					"left": 290,
+					"top": 424,
+					"width": 250,
+					"height": 40,
+					"fontSize": 13,
+					"method": "ObjectMethods/btnSelfTest.4dm"
+				}
+			}
+		}
+	]
+}

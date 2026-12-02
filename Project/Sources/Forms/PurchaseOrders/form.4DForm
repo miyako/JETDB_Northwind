@@ -1,0 +1,502 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 1100,
+	"windowMinHeight": 700,
+	"windowMaxWidth": 1100,
+	"windowMaxHeight": 700,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": [
+		"onLoad",
+		"onUnload",
+		"onSelectionChange"
+	],
+	"windowTitle": "Purchase Orders",
+	"destination": "detailScreen",
+	"colorScheme": "light",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {
+				"bg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1100,
+					"height": 700,
+					"fill": "#FEFEFE",
+					"stroke": "transparent",
+					"strokeWidth": 0
+				}
+			}
+		},
+		{
+			"objects": {
+				"bg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1100,
+					"height": 700,
+					"fill": "#FEFEFE",
+					"stroke": "transparent",
+					"strokeWidth": 0
+				},
+				"hdrTitle": {
+					"type": "text",
+					"text": "Purchase Orders",
+					"left": 16,
+					"top": 12,
+					"width": 400,
+					"height": 26,
+					"fontSize": 18,
+					"fontWeight": "bold",
+					"stroke": "#1F2937"
+				},
+				"lbRecords": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.rows",
+					"currentItemSource": "Form.selected",
+					"left": 16,
+					"top": 52,
+					"width": 560,
+					"height": 560,
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"verticalAlign": "middle",
+					"columns": [
+						{
+							"name": "c0",
+							"dataSource": "This.purchaseOrderId",
+							"width": 56,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h0",
+								"text": "PO"
+							}
+						},
+						{
+							"name": "c1",
+							"dataSource": "This.supplierLabel",
+							"width": 190,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h1",
+								"text": "Supplier"
+							}
+						},
+						{
+							"name": "c2",
+							"dataSource": "This.creationDate",
+							"width": 100,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h2",
+								"text": "Created"
+							}
+						},
+						{
+							"name": "c3",
+							"dataSource": "This.statusLabel",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h3",
+								"text": "Status"
+							}
+						},
+						{
+							"name": "c4",
+							"dataSource": "This.shippingFee",
+							"width": 80,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h4",
+								"text": "Ship Fee"
+							}
+						},
+						{
+							"name": "c5",
+							"dataSource": "This.paymentAmount",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "h5",
+								"text": "Paid"
+							}
+						}
+					],
+					"events": [
+						"onSelectionChange"
+					]
+				},
+				"lbl_supplierId": {
+					"type": "text",
+					"text": "SupplierId",
+					"left": 600,
+					"top": 54,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"dd_supplierId": {
+					"type": "dropdown",
+					"dataSource": "Form.dd_supplierId",
+					"dataSourceTypeHint": "object",
+					"left": 700,
+					"top": 52,
+					"width": 135,
+					"height": 20
+				},
+				"lbl_createdById": {
+					"type": "text",
+					"text": "CreatedById",
+					"left": 600,
+					"top": 84,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"dd_createdById": {
+					"type": "dropdown",
+					"dataSource": "Form.dd_createdById",
+					"dataSourceTypeHint": "object",
+					"left": 700,
+					"top": 82,
+					"width": 135,
+					"height": 20
+				},
+				"lbl_submittedDate": {
+					"type": "text",
+					"text": "SubmittedDate",
+					"left": 600,
+					"top": 114,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"in_submittedDate": {
+					"type": "input",
+					"dataSource": "Form.selected.submittedDate",
+					"left": 700,
+					"top": 112,
+					"width": 135,
+					"height": 20,
+					"multiline": "no",
+					"dataSourceTypeHint": "date",
+					"dateFormat": "systemShort blankIfNull"
+				},
+				"lbl_creationDate": {
+					"type": "text",
+					"text": "CreationDate",
+					"left": 600,
+					"top": 144,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"in_creationDate": {
+					"type": "input",
+					"dataSource": "Form.selected.creationDate",
+					"left": 700,
+					"top": 142,
+					"width": 135,
+					"height": 20,
+					"multiline": "no",
+					"dataSourceTypeHint": "date",
+					"dateFormat": "systemShort blankIfNull"
+				},
+				"lbl_statusId": {
+					"type": "text",
+					"text": "StatusId",
+					"left": 600,
+					"top": 174,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"dd_statusId": {
+					"type": "dropdown",
+					"dataSource": "Form.dd_statusId",
+					"dataSourceTypeHint": "object",
+					"left": 700,
+					"top": 172,
+					"width": 135,
+					"height": 20
+				},
+				"lbl_expectedDate": {
+					"type": "text",
+					"text": "ExpectedDate",
+					"left": 600,
+					"top": 204,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"in_expectedDate": {
+					"type": "input",
+					"dataSource": "Form.selected.expectedDate",
+					"left": 700,
+					"top": 202,
+					"width": 135,
+					"height": 20,
+					"multiline": "no",
+					"dataSourceTypeHint": "date",
+					"dateFormat": "systemShort blankIfNull"
+				},
+				"lbl_shippingFee": {
+					"type": "text",
+					"text": "ShippingFee",
+					"left": 600,
+					"top": 234,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"in_shippingFee": {
+					"type": "input",
+					"dataSource": "Form.selected.shippingFee",
+					"left": 700,
+					"top": 232,
+					"width": 135,
+					"height": 20,
+					"multiline": "no",
+					"dataSourceTypeHint": "number",
+					"numberFormat": "#,##0.00"
+				},
+				"lbl_taxes": {
+					"type": "text",
+					"text": "Taxes",
+					"left": 600,
+					"top": 264,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"in_taxes": {
+					"type": "input",
+					"dataSource": "Form.selected.taxes",
+					"left": 700,
+					"top": 262,
+					"width": 135,
+					"height": 20,
+					"multiline": "no",
+					"dataSourceTypeHint": "number",
+					"numberFormat": "#,##0.00"
+				},
+				"lbl_paymentDate": {
+					"type": "text",
+					"text": "PaymentDate",
+					"left": 840,
+					"top": 54,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"in_paymentDate": {
+					"type": "input",
+					"dataSource": "Form.selected.paymentDate",
+					"left": 940,
+					"top": 52,
+					"width": 135,
+					"height": 20,
+					"multiline": "no",
+					"dataSourceTypeHint": "date",
+					"dateFormat": "systemShort blankIfNull"
+				},
+				"lbl_paymentAmount": {
+					"type": "text",
+					"text": "PaymentAmount",
+					"left": 840,
+					"top": 84,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"in_paymentAmount": {
+					"type": "input",
+					"dataSource": "Form.selected.paymentAmount",
+					"left": 940,
+					"top": 82,
+					"width": 135,
+					"height": 20,
+					"multiline": "no",
+					"dataSourceTypeHint": "number",
+					"numberFormat": "#,##0.00"
+				},
+				"lbl_paymentMethod": {
+					"type": "text",
+					"text": "PaymentMethod",
+					"left": 840,
+					"top": 114,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"in_paymentMethod": {
+					"type": "input",
+					"dataSource": "Form.selected.paymentMethod",
+					"left": 940,
+					"top": 112,
+					"width": 135,
+					"height": 20,
+					"multiline": "no",
+					"dataSourceTypeHint": "text"
+				},
+				"lbl_notes": {
+					"type": "text",
+					"text": "Notes",
+					"left": 840,
+					"top": 144,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"in_notes": {
+					"type": "input",
+					"dataSource": "Form.selected.notes",
+					"left": 940,
+					"top": 142,
+					"width": 135,
+					"height": 20,
+					"multiline": "no",
+					"dataSourceTypeHint": "text"
+				},
+				"lbl_approvedById": {
+					"type": "text",
+					"text": "ApprovedById",
+					"left": 840,
+					"top": 174,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"dd_approvedById": {
+					"type": "dropdown",
+					"dataSource": "Form.dd_approvedById",
+					"dataSourceTypeHint": "object",
+					"left": 940,
+					"top": 172,
+					"width": 135,
+					"height": 20
+				},
+				"lbl_approvedDate": {
+					"type": "text",
+					"text": "ApprovedDate",
+					"left": 840,
+					"top": 204,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"in_approvedDate": {
+					"type": "input",
+					"dataSource": "Form.selected.approvedDate",
+					"left": 940,
+					"top": 202,
+					"width": 135,
+					"height": 20,
+					"multiline": "no",
+					"dataSourceTypeHint": "date",
+					"dateFormat": "systemShort blankIfNull"
+				},
+				"lbl_submittedById": {
+					"type": "text",
+					"text": "SubmittedById",
+					"left": 840,
+					"top": 234,
+					"width": 95,
+					"height": 20,
+					"fontSize": 11,
+					"stroke": "#4B5563"
+				},
+				"dd_submittedById": {
+					"type": "dropdown",
+					"dataSource": "Form.dd_submittedById",
+					"dataSourceTypeHint": "object",
+					"left": 940,
+					"top": 232,
+					"width": 135,
+					"height": 20
+				},
+				"btnNew": {
+					"type": "button",
+					"text": "New",
+					"left": 16,
+					"top": 656,
+					"width": 96,
+					"height": 28,
+					"method": "ObjectMethods/btnNew.4dm"
+				},
+				"btnSave": {
+					"type": "button",
+					"text": "Save",
+					"left": 116,
+					"top": 656,
+					"width": 96,
+					"height": 28,
+					"method": "ObjectMethods/btnSave.4dm"
+				},
+				"btnDelete": {
+					"type": "button",
+					"text": "Delete",
+					"left": 216,
+					"top": 656,
+					"width": 96,
+					"height": 28,
+					"method": "ObjectMethods/btnDelete.4dm"
+				},
+				"btnRefresh": {
+					"type": "button",
+					"text": "Refresh",
+					"left": 316,
+					"top": 656,
+					"width": 96,
+					"height": 28,
+					"method": "ObjectMethods/btnRefresh.4dm"
+				},
+				"btnClose": {
+					"type": "button",
+					"text": "Close",
+					"left": 990,
+					"top": 656,
+					"width": 96,
+					"height": 28,
+					"action": "cancel"
+				}
+			}
+		}
+	]
+}
