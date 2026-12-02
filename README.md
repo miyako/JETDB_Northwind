@@ -36,6 +36,10 @@ project mode with ORDA entity classes and form classes.
   the sample rows
 - **`tools/generate_port.py`** — regenerates the whole `Project/` tree
   from a jetdb dump (`jetdb dump northwind.accdb /tmp/nw-dump`)
+- **Stylesheets** — `styleSheets.css` (light/dark via
+  `prefers-color-scheme`), `styleSheets_mac.css` (Liquid Glass 27px /
+  mac-classic 23px button heights), `styleSheets_windows.css`
+  (Fluent UI heights — unverified on Windows, kept at the previous 28px)
 
 ## Getting started
 

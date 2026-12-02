@@ -1,0 +1,12 @@
+/* Windows-only rules. Fluent UI is opt-in and UNVERIFIED on Windows 11 -
+   heights kept equal to the previous fixed 28px until captured there. */
+
+@media (form-theme: fluent-ui) {
+  .default { height: 28px; }
+  button.default { height: 28px; }
+}
+
+@media (form-theme: win-classic) {
+  .default { height: 28px; }
+  button.default { height: 28px; }
+}

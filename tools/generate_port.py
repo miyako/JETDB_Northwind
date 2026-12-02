@@ -998,10 +998,10 @@ def form_json_browser(spec):
     W, H = 1100, 700
     objs = {}
     bg = {"type":"rectangle","left":0,"top":0,"width":W,"height":H,
-          "fill":"#FEFEFE","stroke":"transparent","strokeWidth":0}
+          "class":"nw-bg","stroke":"transparent","strokeWidth":0}
     objs["bg"] = bg
     objs["hdrTitle"] = {"type":"text","text":spec["title"],"left":16,"top":12,
-                        "width":400,"height":26,"fontSize":18,"fontWeight":"bold","stroke":"#1F2937"}
+                        "class":"nw-title","width":400,"height":26,"fontSize":18,"fontWeight":"bold"}
     lbcols = []
     for i,(ds_expr,head,wid) in enumerate(spec["cols"]):
         lbcols.append({"name":"c%d"%i,"dataSource":ds_expr,"width":wid,
@@ -1011,6 +1011,7 @@ def form_json_browser(spec):
         "dataSource":"Form.rows","currentItemSource":"Form.selected",
         "left":16,"top":52,"width":560,"height":H-140,"resizingMode":"legacy",
         "rowHeight":"24px","verticalAlign":"middle","columns":lbcols,
+        "fill":"automatic","stroke":"automatic","alternateFill":"automaticAlternate",
         "events":["onSelectionChange"]}
     fields = detail_fields(t)
     px = 600
@@ -1028,16 +1029,16 @@ def form_json_browser(spec):
         y = 52 + rowi*30
         kind = "fk" if fn in t["fk"] else k
         objs["lbl_"+fn] = {"type":"text","text":field_label(fn),"left":x,"top":y+2,
-                           "width":95,"height":20,"fontSize":11,"stroke":"#4B5563"}
+                           "class":"nw-label","width":95,"height":20,"fontSize":11}
         if kind == "bool":
             objs["in_"+fn] = {"type":"checkbox","dataSource":"Form.selected."+fn,
-                "left":x+100,"top":y,"width":130,"height":20,"events":[]}
+                "left":x+100,"top":y,"width":130,"height":24,"events":[]}
         elif kind == "fk":
             objs["dd_"+fn] = {"type":"dropdown","dataSource":"Form.dd_"+fn,
-                "dataSourceTypeHint":"object","left":x+100,"top":y,"width":135,"height":20}
+                "dataSourceTypeHint":"object","left":x+100,"top":y,"width":135,"height":27}
         else:
             o = {"type":"input","dataSource":"Form.selected."+fn,
-                 "left":x+100,"top":y,"width":135,"height":20,"multiline":"no"}
+                 "left":x+100,"top":y,"width":135,"height":24,"multiline":"no"}
             if kind == "date":
                 o["dataSourceTypeHint"]="date"; o["dateFormat"]="systemShort blankIfNull"
             elif kind == "real":
@@ -1054,7 +1055,7 @@ def form_json_browser(spec):
         btns.append((nm,lb,bx)); bx += 110
     btns.append(("btnClose","Close",W-110))
     for nm,lb,x in btns:
-        o = {"type":"button","text":lb,"left":x,"top":by,"width":96,"height":28}
+        o = {"type":"button","text":lb,"left":x,"top":by,"width":96,"class":"default"}
         if nm == "btnClose":
             o["action"] = "cancel"
         else:
@@ -1070,384 +1071,6 @@ def form_json_browser(spec):
         "events":["onLoad","onUnload","onSelectionChange"],
         "windowTitle":spec["title"],
         "destination":"detailScreen",
-        "colorScheme":"light",
-        "method":"method.4dm",
-        "pages":[{"objects":{"bg":bg}},{"objects":objs}]
-    }
-    return form
-
-def gen_form_method(spec):
-    t = BYNAME[spec["table"]]
-    L = []
-    L.append('// %s — form method (Access "%s" port).' % (spec["title"], spec.get("accessForm", spec["title"])))
-    L.append('// Listbox is bound to an ORDA entity selection (Form.rows); the detail')
-    L.append('// panel edits Form.selected directly. Save persists via entity.save().')
-    L.append('Case of')
-    L.append('\t: (FORM Event.code=On Load)')
-    L.append('\t\tvar $r')
-    for fn,(rt,rpk,nton) in t["fk"].items():
-        L.append('\t\tForm.dd_%s:=New object("values"; New collection(); "ids"; New collection(); "index"; -1; "currentValue"; "")' % fn)
-        L.append('\t\tFor each ($r; ds.%s.all())' % rt)
-        L.append('\t\t\tForm.dd_%s.values.push($r.label)' % fn)
-        L.append('\t\t\tForm.dd_%s.ids.push($r.%s)' % (fn, rpk))
-        L.append('\t\tEnd for each')
-    for ln in rows_assign('\t\t', t, spec):
-        L.append(ln)
-    L.append('\t\tForm.isNew:=True')
-    L.append('\t\tForm.selected:=ds.%s.new()' % t["name"])
-    L.append('')
-    L.append('\t: (FORM Event.code=On Selection Change)')
-    L.append('\t\tIf (FORM Event.objectName="lbRecords")')
-    L.append('\t\t\tIf (Form.selected=Null)')
-    L.append('\t\t\t\tForm.isNew:=True')
-    L.append('\t\t\t\tForm.selected:=ds.%s.new()' % t["name"])
-    L.append('\t\t\tElse')
-    L.append('\t\t\t\tForm.isNew:=False')
-    L.append('\t\t\tEnd if')
-    for ln in fk_sync_lines(t, '\t\t\t'):
-        L.append(ln)
-    L.append('\t\tEnd if')
-    L.append('End case')
-    return "\n".join(L) + "\n"
-
-def gen_object_method(spec, btn):
-    t = BYNAME[spec["table"]]
-    pk = t["pk"]
-    L = ['// %s — %s object method.' % (spec["title"], btn)]
-    L.append('If (FORM Event.code=On Clicked)')
-    if btn == "btnNew":
-        L.append('\tLISTBOX SELECT ROW(*; "lbRecords"; 0; lk replace selection)')
-        L.append('\tForm.isNew:=True')
-        L.append('\tForm.selected:=ds.%s.new()' % t["name"])
-        for fn in t["fk"]:
-            L.append('\tNWSetDropdown(Form.dd_%s; Null)' % fn)
-    elif btn == "btnSave":
-        L.append('\tvar $e')
-        L.append('\tvar $status : Object')
-        L.append('\tvar $keep')
-        L.append('\tvar $m')
-        L.append('\t$e:=Form.selected')
-        L.append('\tIf ($e=Null)')
-        L.append('\t\tALERT("Nothing to save")')
-        L.append('\t\treturn')
-        L.append('\tEnd if')
-        L.append('\tvar $fk')
-        for fn,(rt,rpk,nton) in t["fk"].items():
-            L.append('\t$fk:=NWGetDropdown(Form.dd_%s)' % fn)
-            L.append('\tIf ($fk=Null)')
-            L.append('\t\t$e.%s:=Null' % nton)
-            L.append('\tElse')
-            L.append('\t\t$e.%s:=ds.%s.get($fk)' % (nton, rt))
-            L.append('\tEnd if')
-        if not t["pkAuto"]:
-            L.append('\tIf (Form.isNew=True)')
-            L.append('\t\t$m:=ds.%s.all().max("%s")' % (t["name"], pk))
-            L.append('\t\tIf ($m=Null)\n\t\t$m:=0\n\tEnd if')
-            L.append('\t\t$e.%s:=$m+1' % pk)
-            L.append('\tEnd if')
-        L.append('\t$status:=$e.save()')
-        L.append('\tIf ($status.success)')
-        for ln in rows_assign('\t\t', t, spec):
-            L.append(ln)
-        L.append('\t\t$keep:=$e.%s' % pk)
-        L.append('\t\tForm.selected:=ds.%s.get($keep)' % t["name"])
-        L.append('\t\tIf (Form.selected=Null)')
-        L.append('\t\t\tForm.isNew:=True')
-        L.append('\t\t\tForm.selected:=ds.%s.new()' % t["name"])
-        L.append('\t\tElse')
-        L.append('\t\t\tForm.isNew:=False')
-        L.append('\t\tEnd if')
-        for ln in fk_sync_lines(t, '\t\t'):
-            L.append(ln)
-        L.append('\tElse')
-        L.append('\t\tALERT("Save failed")')
-        L.append('\tEnd if')
-    elif btn == "btnDelete":
-        L.append('\tIf (Form.isNew=True)')
-        L.append('\t\tALERT("Save the record before deleting it")')
-        L.append('\tElse')
-        L.append('\t\tCONFIRM("Delete this record?")')
-        L.append('\t\tIf (OK#1)')
-        L.append('\t\t\tForm.selected.drop()')
-        L.append('\t\t\tLISTBOX SELECT ROW(*; "lbRecords"; 0; lk replace selection)')
-        for ln in rows_assign('\t\t\t', t, spec):
-            L.append(ln)
-        L.append('\t\t\tForm.isNew:=True')
-        L.append('\t\t\tForm.selected:=ds.%s.new()' % t["name"])
-        for fn in t["fk"]:
-            L.append('\t\t\tNWSetDropdown(Form.dd_%s; Null)' % fn)
-        L.append('\t\tEnd if')
-        L.append('\tEnd if')
-    elif btn == "btnRefresh":
-        L.append('\tvar $keep')
-        L.append('\tIf (Form.isNew=False)')
-        L.append('\t\t$keep:=Form.selected.%s' % pk)
-        L.append('\tElse')
-        L.append('\t\t$keep:=Null')
-        L.append('\tEnd if')
-        for ln in rows_assign('\t', t, spec):
-            L.append(ln)
-        L.append('\tIf ($keep#Null)')
-        L.append('\t\tForm.selected:=ds.%s.get($keep)' % t["name"])
-        L.append('\t\tIf (Form.selected=Null)')
-        L.append('\t\t\tForm.isNew:=True')
-        L.append('\t\t\tForm.selected:=ds.%s.new()' % t["name"])
-        L.append('\t\tElse')
-        L.append('\t\t\tForm.isNew:=False')
-        L.append('\t\tEnd if')
-        for ln in fk_sync_lines(t, '\t\t'):
-            L.append(ln)
-        L.append('\tEnd if')
-    elif btn == "btnDetails":
-        L.append('\tIf (Form.isNew=True)')
-        L.append('\t\tALERT("Save the order before viewing its details")')
-        L.append('\tElse')
-        L.append('\t\tNWOpen(New object("name"; "OrderDetails"; "title"; "Order Details — Order "+String(Form.selected.orderId); "filterField"; "orderId"; "filterValue"; Form.selected.orderId))')
-        L.append('\tEnd if')
-    elif btn.startswith("btnAction_"):
-        action = btn[len("btnAction_"):]
-        L.append('\tvar $r : Object')
-        L.append('\tvar $keep')
-        L.append('\tIf (Form.isNew=True)')
-        L.append('\t\tALERT("Select a saved order first")')
-        L.append('\tElse')
-        L.append('\t\t$keep:=Form.selected.%s' % pk)
-        L.append('\t\t$r:=NWOrderAction($keep; "%s")' % action)
-        L.append('\t\tALERT($r.message)')
-        for ln in rows_assign('\t\t', t, spec):
-            L.append(ln)
-        L.append('\t\tForm.selected:=ds.%s.get($keep)' % t["name"])
-        L.append('\t\tIf (Form.selected=Null)')
-        L.append('\t\t\tForm.isNew:=True')
-        L.append('\t\t\tForm.selected:=ds.%s.new()' % t["name"])
-        L.append('\t\tElse')
-        L.append('\t\t\tForm.isNew:=False')
-        L.append('\t\tEnd if')
-        for ln in fk_sync_lines(t, '\t\t'):
-            L.append(ln)
-        L.append('\tEnd if')
-    L.append('End if')
-    return "\n".join(L) + "\n"
-
-# ---------------------------------------------------------------- forms
-def label_expr(t):
-    """4D expression producing a display label for an entity of table t (var $r)."""
-    if t["name"] in ("Customers","Employees","Shippers","Suppliers"):
-        return "NWContactLabel($r)"
-    m = {
-        "Products": "$r.productName",
-        "Orders": '"Order "+String($r.orderId)',
-        "OrderDetails": '"Line "+String($r.id)',
-        "PurchaseOrders": '"PO "+String($r.purchaseOrderId)',
-        "PurchaseOrderDetails": '"POLine "+String($r.id)',
-        "Invoices": '"Invoice "+String($r.invoiceId)',
-        "InventoryTransactions": '"Txn "+String($r.transactionId)',
-        "InventoryTransactionTypes": "$r.typeName",
-        "OrdersStatus": "$r.statusName",
-        "OrderDetailsStatus": "$r.statusName",
-        "OrdersTaxStatus": "$r.taxStatusName",
-        "PurchaseOrderStatus": "$r.status",
-        "Privileges": "$r.privilegeName",
-        "Strings": "$r.stringData",
-    }
-    return m.get(t["name"], '"#"+String($r.' + t["pk"] + ')')
-
-def label_expr_this(t):
-    return label_expr(t).replace("$r", "This")
-
-def field_label(fn):
-    return fn[0].upper() + fn[1:]
-
-# FORMS — every entry becomes Sources/Forms/<name>/.
-# cols: (dataSource expression on This, header, width)
-FORMS = [
- dict(name="Customers", table="Customers", title="Customers", accessForm="Customers",
-      cols=[("This.id","ID",64),("This.company","Company",200),("This.city","City",120),("This.country","Country",120)]),
- dict(name="Employees", table="Employees", title="Employees", accessForm="Employees",
-      cols=[("This.id","ID",64),("This.company","Company",200),("This.jobTitle","Job Title",140),("This.city","City",110)]),
- dict(name="Shippers", table="Shippers", title="Shippers", accessForm="Shippers",
-      cols=[("This.id","ID",64),("This.company","Company",200),("This.city","City",120),("This.country","Country",120)]),
- dict(name="Suppliers", table="Suppliers", title="Suppliers", accessForm="Suppliers",
-      cols=[("This.id","ID",64),("This.company","Company",200),("This.city","City",120),("This.country","Country",120)]),
- dict(name="Products", table="Products", title="Products", accessForm="Products",
-      cols=[("This.id","ID",56),("This.productCode","Code",90),("This.productName","Product",190),
-            ("This.category","Category",110),("This.qtyOnHand","On Hand",70),("This.qtyToReorder","To Reorder",80),
-            ("This.listPrice","List Price",90)]),
- dict(name="Orders", table="Orders", title="Orders", accessForm="Orders",
-      cols=[("This.orderId","Order",60),("This.customerLabel","Customer",170),("This.orderDate","Date",90),
-            ("This.orderYear","Year",56),("This.orderQuarter","Qtr",44),("This.statusLabel","Status",90),
-            ("This.orderTotal","Total",90)],
-      extra=[("btnDetails","Details"),("btnAction_invoice","Invoice"),("btnAction_ship","Ship"),
-             ("btnAction_close","Close Order"),("btnAction_cancel","Cancel Order")]),
- dict(name="OrderDetails", table="OrderDetails", title="Order Details", accessForm="Order Details",
-      filterField="orderId",
-      cols=[("This.id","Line",56),("This.orderLabel","Order",80),("This.productLabel","Product",190),
-            ("This.quantity","Qty",60),("This.unitPrice","Price",80),("This.discount","Disc",56),
-            ("This.extendedPrice","Ext. Price",90),("This.statusLabel","Status",90)]),
- dict(name="PurchaseOrders", table="PurchaseOrders", title="Purchase Orders", accessForm="Purchase Orders",
-      cols=[("This.purchaseOrderId","PO",56),("This.supplierLabel","Supplier",190),("This.creationDate","Created",100),
-            ("This.statusLabel","Status",90),("This.shippingFee","Ship Fee",80),("This.paymentAmount","Paid",90)]),
- dict(name="PurchaseOrderDetails", table="PurchaseOrderDetails", title="Purchase Order Details",
-      accessForm="Purchase Order Details", filterField="purchaseOrderId",
-      cols=[("This.id","Line",56),("This.purchaseOrderLabel","PO",80),("This.productLabel","Product",190),
-            ("This.quantity","Qty",60),("This.unitCost","Cost",80),("This.dateReceived","Received",100)]),
- dict(name="InventoryTransactions", table="InventoryTransactions", title="Inventory Transactions",
-      accessForm="Inventory Transactions",
-      cols=[("This.transactionId","Txn",56),("This.productLabel","Product",190),("This.transactionTypeLabel","Type",100),
-            ("This.quantity","Qty",60),("This.createdDate","Date",100),("This.customerOrderLabel","Order",80)]),
- dict(name="Invoices", table="Invoices", title="Invoices", accessForm="Invoices",
-      cols=[("This.invoiceId","Invoice",64),("This.orderLabel","Order",80),("This.invoiceDate","Date",100),
-            ("This.dueDate","Due",100),("This.amountDue","Amount Due",100)]),
- # report-style forms over the same tables (port of the Access crosstab/report queries)
- dict(name="InventoryReport", table="Products", title="Inventory", accessForm="Inventory query",
-      cols=[("This.productCode","Code",80),("This.productName","Product",190),("This.category","Category",110),
-            ("This.qtyPurchased","Purchased",80),("This.qtySold","Sold",60),("This.qtyOnHold","On Hold",70),
-            ("This.qtyOnHand","On Hand",70),("This.qtyAvailable","Available",80),("This.qtyOnOrder","On Order",70),
-            ("This.qtyOnBackOrder","Back Order",80),("This.qtyBelowTarget","Below Target",90),
-            ("This.qtyToReorder","To Reorder",80)]),
- dict(name="SalesReport", table="Orders", title="Sales Analysis", accessForm="Sales Analysis",
-      cols=[("This.orderId","Order",56),("This.customerLabel","Customer",180),("This.orderDate","Date",100),
-            ("This.orderYear","Year",60),("This.orderQuarter","Qtr",44),("This.orderTotal","Total",90),
-            ("This.statusLabel","Status",90)]),
-]
-
-HOME_BUTTONS = [
-    ("btnCustomers","Customers","Customers","Customers"),
-    ("btnEmployees","Employees","Employees","Employees"),
-    ("btnOrders","Orders","Orders","Orders"),
-    ("btnOrderDetails","Order Details","OrderDetails","Order Details"),
-    ("btnProducts","Products","Products","Products"),
-    ("btnInventory","Inventory","InventoryReport","Inventory"),
-    ("btnInvoices","Invoices","Invoices","Invoices"),
-    ("btnPurchaseOrders","Purchase Orders","PurchaseOrders","Purchase Orders"),
-    ("btnPurchaseOrderDetails","Purchase Order Details","PurchaseOrderDetails","Purchase Order Details"),
-    ("btnInventoryTransactions","Inventory Transactions","InventoryTransactions","Inventory Transactions"),
-    ("btnSales","Sales Analysis","SalesReport","Sales Analysis"),
-    ("btnShippers","Shippers","Shippers","Shippers"),
-    ("btnSuppliers","Suppliers","Suppliers","Suppliers"),
-    ("btnSelfTest","Self Test",None,None),
-]
-
-def es_expr(t, spec):
-    if spec.get("filterField"):
-        rel = {"orderId": ("order", "orderId"), "purchaseOrderId": ("purchaseOrder", "purchaseOrderId")}[spec["filterField"]]
-        return 'ds.%s.query("%s.%s = :1"; Form.filterValue).orderBy("%s")' % (t["name"], rel[0], rel[1], t["pk"])
-    return 'ds.%s.all().orderBy("%s")' % (t["name"], t["pk"])
-
-def rows_assign(indent, t, spec):
-    """Lines assigning Form.rows (entity selection), honoring Form.filterValue."""
-    if spec.get("filterField"):
-        return [indent + 'If (Value type(Form.filterValue)=Is longint)',
-                indent + '\tForm.rows:=' + es_expr(t, spec),
-                indent + 'Else',
-                indent + '\tForm.rows:=ds.%s.all().orderBy("%s")' % (t["name"], t["pk"]),
-                indent + 'End if']
-    return [indent + 'Form.rows:=' + es_expr(t, spec)]
-
-def reselect_lines(t, indent):
-    """After Form.rows rebuild: re-resolve Form.selected to the fresh entity."""
-    return [indent + 'If (Form.isNew=False)',
-            indent + '\t$keep:=Form.selected.%s' % t["pk"],
-            indent + '\tForm.selected:=ds.%s.get($keep)' % t["name"],
-            indent + '\tIf (Form.selected=Null)',
-            indent + '\t\tForm.selected:=ds.%s.new()' % t["name"],
-            indent + '\t\tForm.isNew:=True',
-            indent + '\tEnd if',
-            indent + 'End if']
-
-
-def fk_sync_lines(t, indent, selected="Form.selected"):
-    """Sync FK dropdown indexes from Form.selected's related entities."""
-    L = []
-    for fn,(rt,rpk,nton) in t["fk"].items():
-        L.append(indent + 'If (%s.%s=Null)' % (selected, nton))
-        L.append(indent + '\tNWSetDropdown(Form.dd_%s; Null)' % fn)
-        L.append(indent + 'Else')
-        L.append(indent + '\tNWSetDropdown(Form.dd_%s; %s.%s.%s)' % (fn, selected, nton, rpk))
-        L.append(indent + 'End if')
-    return L
-
-def detail_fields(t):
-    return [f for f in t["fields"] if f[0] != t["pk"]]
-
-def form_json_browser(spec):
-    t = BYNAME[spec["table"]]
-    W, H = 1100, 700
-    objs = {}
-    bg = {"type":"rectangle","left":0,"top":0,"width":W,"height":H,
-          "fill":"#FEFEFE","stroke":"transparent","strokeWidth":0}
-    objs["bg"] = bg
-    objs["hdrTitle"] = {"type":"text","text":spec["title"],"left":16,"top":12,
-                        "width":400,"height":26,"fontSize":18,"fontWeight":"bold","stroke":"#1F2937"}
-    lbcols = []
-    for i,(ds_expr,head,wid) in enumerate(spec["cols"]):
-        lbcols.append({"name":"c%d"%i,"dataSource":ds_expr,"width":wid,
-                       "minWidth":40,"truncateMode":"none","enterable":False,
-                       "header":{"name":"h%d"%i,"text":head}})
-    objs["lbRecords"] = {"type":"listbox","listboxType":"collection",
-        "dataSource":"Form.rows","currentItemSource":"Form.selected",
-        "left":16,"top":52,"width":560,"height":H-140,"resizingMode":"legacy",
-        "rowHeight":"24px","verticalAlign":"middle","columns":lbcols,
-        "events":["onSelectionChange"]}
-    fields = detail_fields(t)
-    px = 600
-    colw = 240
-    per_col = (len(fields)+1)//2
-    list_bottom = 52 + (H-140)
-    maxrows = per_col
-    panel_h = maxrows*30 + 20
-    if 52 + panel_h > H - 60:
-        panel_h = H - 60 - 52
-    for i,(fn,ac,k) in enumerate(fields):
-        col = i//per_col
-        rowi = i%per_col
-        x = px + col*colw
-        y = 52 + rowi*30
-        kind = "fk" if fn in t["fk"] else k
-        objs["lbl_"+fn] = {"type":"text","text":field_label(fn),"left":x,"top":y+2,
-                           "width":95,"height":20,"fontSize":11,"stroke":"#4B5563"}
-        if kind == "bool":
-            objs["in_"+fn] = {"type":"checkbox","dataSource":"Form.selected."+fn,
-                "left":x+100,"top":y,"width":130,"height":20,"events":[]}
-        elif kind == "fk":
-            objs["dd_"+fn] = {"type":"dropdown","dataSource":"Form.dd_"+fn,
-                "dataSourceTypeHint":"object","left":x+100,"top":y,"width":135,"height":20}
-        else:
-            o = {"type":"input","dataSource":"Form.selected."+fn,
-                 "left":x+100,"top":y,"width":135,"height":20,"multiline":"no"}
-            if kind == "date":
-                o["dataSourceTypeHint"]="date"; o["dateFormat"]="systemShort blankIfNull"
-            elif kind == "real":
-                o["dataSourceTypeHint"]="number"; o["numberFormat"]="#,##0.00"
-            elif kind == "long":
-                o["dataSourceTypeHint"]="number"; o["numberFormat"]="#,##0"
-            else:
-                o["dataSourceTypeHint"]="text"
-            objs["in_"+fn] = o
-    by = H-44
-    btns = [("btnNew","New",16),("btnSave","Save",116),("btnDelete","Delete",216),("btnRefresh","Refresh",316)]
-    bx = 430
-    for nm,lb in spec.get("extra", []):
-        btns.append((nm,lb,bx)); bx += 110
-    btns.append(("btnClose","Close",W-110))
-    for nm,lb,x in btns:
-        o = {"type":"button","text":lb,"left":x,"top":by,"width":96,"height":28}
-        if nm == "btnClose":
-            o["action"] = "cancel"
-        else:
-            o["method"] = "ObjectMethods/%s.4dm" % nm
-            o["events"] = ["onClick"]
-        objs[nm] = o
-    form = {
-        "$4d":{"version":"1","kind":"form"},
-        "windowSizingX":"fixed","windowSizingY":"fixed",
-        "windowMinWidth":W,"windowMinHeight":H,
-        "windowMaxWidth":W,"windowMaxHeight":H,
-        "rightMargin":0,"bottomMargin":0,
-        "events":["onLoad","onUnload","onSelectionChange"],
-        "windowTitle":spec["title"],
-        "destination":"detailScreen",
-        "colorScheme":"light",
         "method":"method.4dm",
         "pages":[{"objects":{"bg":bg}},{"objects":objs}]
     }
@@ -1769,23 +1392,79 @@ def gen_entity_class(t):
         ]
     return "\n".join(L) + "\n"
 
+CSS_MAIN = """/* JETDB_Northwind - shared styles (light/dark via prefers-color-scheme).
+   Platform control heights live in styleSheets_mac.css / styleSheets_windows.css. */
+
+@media (prefers-color-scheme: light) {
+  .nw-bg, rectangle.nw-bg { fill: #FEFEFE; }
+  .nw-title, text.nw-title { stroke: #1F2937; }
+  .nw-label, text.nw-label { stroke: #4B5563; }
+  .nw-home-bg, rectangle.nw-home-bg { fill: #1F2937; }
+  .nw-home-title, text.nw-home-title { stroke: #FFFFFF; }
+  .nw-home-sub, text.nw-home-sub { stroke: #D1D5DB; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .nw-bg, rectangle.nw-bg { fill: #1E2430; }
+  .nw-title, text.nw-title { stroke: #E6ECF5; }
+  .nw-label, text.nw-label { stroke: #A9B8C8; }
+  .nw-home-bg, rectangle.nw-home-bg { fill: #141A24; }
+  .nw-home-title, text.nw-home-title { stroke: #FFFFFF; }
+  .nw-home-sub, text.nw-home-sub { stroke: #9DB7D5; }
+}
+
+/* Home switchboard tiles - intentionally large in every theme */
+.nw-home-btn, button.nw-home-btn { height: 40px; }
+
+/* Fallback height; platform sheets set theme-specific values */
+.default, button.default { height: 24px; }
+"""
+
+CSS_MAC = """/* macOS-only rules: Liquid Glass (macOS Tahoe+, 4D 21 R3+) vs classic.
+   Buttons need >= 27px for the rounded Liquid Glass variant. */
+
+@media (form-theme: liquid-glass) {
+  .default { height: 27px; }
+  button.default { height: 27px; }
+}
+
+@media (form-theme: mac-classic) {
+  .default { height: 23px; }
+  button.default { height: 23px; }
+}
+"""
+
+CSS_WIN = """/* Windows-only rules. Fluent UI is opt-in and UNVERIFIED on Windows 11 -
+   heights kept equal to the previous fixed 28px until captured there. */
+
+@media (form-theme: fluent-ui) {
+  .default { height: 28px; }
+  button.default { height: 28px; }
+}
+
+@media (form-theme: win-classic) {
+  .default { height: 28px; }
+  button.default { height: 28px; }
+}
+"""
+
 def gen_home_form():
-    W, H = 560, 640
+    W, H = 560, 520
     bg = {"type":"rectangle","left":0,"top":0,"width":W,"height":H,
-          "fill":"#1F2937","stroke":"transparent","strokeWidth":0}
+          "class":"nw-home-bg","stroke":"transparent","strokeWidth":0}
     objs = {}
     objs["hdrTitle"] = {"type":"text","text":"Northwind","left":24,"top":20,
-                        "width":300,"height":34,"fontSize":26,"fontWeight":"bold","stroke":"#FFFFFF"}
+                        "class":"nw-home-title","width":300,"height":34,"fontSize":26,"fontWeight":"bold"}
     objs["hdrSub"] = {"type":"text","text":"Microsoft Access sample ported to 4D (JETDB)","left":24,"top":58,
-                      "width":480,"height":20,"fontSize":12,"stroke":"#D1D5DB"}
+                      "class":"nw-home-sub","width":480,"height":20,"fontSize":12}
     cols = 2
-    bw, bh, gx, gy = 250, 40, 16, 14
+    bw, bh, gx, gy = 250, 40, 16, 16
     x0, y0 = 24, 100
     for i,(nm,label,form,title) in enumerate(HOME_BUTTONS):
         r, c = divmod(i, cols)
         x = x0 + c*(bw+gx); y = y0 + r*(bh+gy)
-        o = {"type":"button","text":label,"left":x,"top":y,"width":bw,"height":bh,
-             "fontSize":13}
+        o = {"type":"button","text":label,"left":x,"top":y,"width":bw,
+             "class":"nw-home-btn","fontSize":13}
         o["method"] = "ObjectMethods/%s.4dm" % nm
         o["events"] = ["onClick"]
         objs[nm] = o
@@ -1798,7 +1477,6 @@ def gen_home_form():
         "events":["onLoad"],
         "windowTitle":"Northwind",
         "destination":"detailScreen",
-        "colorScheme":"light",
         "method":"method.4dm",
         "pages":[{"objects":{"bg":bg}},{"objects":objs}]
     }
@@ -1965,6 +1643,9 @@ def main():
     w("Project/Sources/Methods/NWNum.4dm", NWNUM)
     w("Project/Sources/Methods/compileTest.4dm", COMPILETEST)
     w("Project/Sources/Methods/ui_open.4dm", UI_OPEN)
+    w("Project/Sources/styleSheets.css", CSS_MAIN)
+    w("Project/Sources/styleSheets_mac.css", CSS_MAC)
+    w("Project/Sources/styleSheets_windows.css", CSS_WIN)
 
     # Home switchboard form
     w("Project/Sources/Forms/Home/form.4DForm", json.dumps(gen_home_form(), indent="\t", ensure_ascii=False) + "\n")

@@ -1,0 +1,12 @@
+/* macOS-only rules: Liquid Glass (macOS Tahoe+, 4D 21 R3+) vs classic.
+   Buttons need >= 27px for the rounded Liquid Glass variant. */
+
+@media (form-theme: liquid-glass) {
+  .default { height: 27px; }
+  button.default { height: 27px; }
+}
+
+@media (form-theme: mac-classic) {
+  .default { height: 23px; }
+  button.default { height: 23px; }
+}

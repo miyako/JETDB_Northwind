@@ -6,9 +6,9 @@
 	"windowSizingX": "fixed",
 	"windowSizingY": "fixed",
 	"windowMinWidth": 560,
-	"windowMinHeight": 640,
+	"windowMinHeight": 520,
 	"windowMaxWidth": 560,
-	"windowMaxHeight": 640,
+	"windowMaxHeight": 520,
 	"rightMargin": 0,
 	"bottomMargin": 0,
 	"events": [
@@ -16,7 +16,6 @@
 	],
 	"windowTitle": "Northwind",
 	"destination": "detailScreen",
-	"colorScheme": "light",
 	"method": "method.4dm",
 	"pages": [
 		{
@@ -26,8 +25,8 @@
 					"left": 0,
 					"top": 0,
 					"width": 560,
-					"height": 640,
-					"fill": "#1F2937",
+					"height": 520,
+					"class": "nw-home-bg",
 					"stroke": "transparent",
 					"strokeWidth": 0
 				}
@@ -40,21 +39,21 @@
 					"text": "Northwind",
 					"left": 24,
 					"top": 20,
+					"class": "nw-home-title",
 					"width": 300,
 					"height": 34,
 					"fontSize": 26,
-					"fontWeight": "bold",
-					"stroke": "#FFFFFF"
+					"fontWeight": "bold"
 				},
 				"hdrSub": {
 					"type": "text",
 					"text": "Microsoft Access sample ported to 4D (JETDB)",
 					"left": 24,
 					"top": 58,
+					"class": "nw-home-sub",
 					"width": 480,
 					"height": 20,
-					"fontSize": 12,
-					"stroke": "#D1D5DB"
+					"fontSize": 12
 				},
 				"btnCustomers": {
 					"type": "button",
@@ -62,7 +61,7 @@
 					"left": 24,
 					"top": 100,
 					"width": 250,
-					"height": 40,
+					"class": "nw-home-btn",
 					"fontSize": 13,
 					"method": "ObjectMethods/btnCustomers.4dm",
 					"events": [
@@ -75,7 +74,7 @@
 					"left": 290,
 					"top": 100,
 					"width": 250,
-					"height": 40,
+					"class": "nw-home-btn",
 					"fontSize": 13,
 					"method": "ObjectMethods/btnEmployees.4dm",
 					"events": [
@@ -86,9 +85,9 @@
 					"type": "button",
 					"text": "Orders",
 					"left": 24,
-					"top": 154,
+					"top": 156,
 					"width": 250,
-					"height": 40,
+					"class": "nw-home-btn",
 					"fontSize": 13,
 					"method": "ObjectMethods/btnOrders.4dm",
 					"events": [
@@ -99,9 +98,9 @@
 					"type": "button",
 					"text": "Order Details",
 					"left": 290,
-					"top": 154,
+					"top": 156,
 					"width": 250,
-					"height": 40,
+					"class": "nw-home-btn",
 					"fontSize": 13,
 					"method": "ObjectMethods/btnOrderDetails.4dm",
 					"events": [
@@ -112,9 +111,9 @@
 					"type": "button",
 					"text": "Products",
 					"left": 24,
-					"top": 208,
+					"top": 212,
 					"width": 250,
-					"height": 40,
+					"class": "nw-home-btn",
 					"fontSize": 13,
 					"method": "ObjectMethods/btnProducts.4dm",
 					"events": [
@@ -125,9 +124,9 @@
 					"type": "button",
 					"text": "Inventory",
 					"left": 290,
-					"top": 208,
+					"top": 212,
 					"width": 250,
-					"height": 40,
+					"class": "nw-home-btn",
 					"fontSize": 13,
 					"method": "ObjectMethods/btnInventory.4dm",
 					"events": [
@@ -138,9 +137,9 @@
 					"type": "button",
 					"text": "Invoices",
 					"left": 24,
-					"top": 262,
+					"top": 268,
 					"width": 250,
-					"height": 40,
+					"class": "nw-home-btn",
 					"fontSize": 13,
 					"method": "ObjectMethods/btnInvoices.4dm",
 					"events": [
@@ -151,9 +150,9 @@
 					"type": "button",
 					"text": "Purchase Orders",
 					"left": 290,
-					"top": 262,
+					"top": 268,
 					"width": 250,
-					"height": 40,
+					"class": "nw-home-btn",
 					"fontSize": 13,
 					"method": "ObjectMethods/btnPurchaseOrders.4dm",
 					"events": [
@@ -164,9 +163,9 @@
 					"type": "button",
 					"text": "Purchase Order Details",
 					"left": 24,
-					"top": 316,
+					"top": 324,
 					"width": 250,
-					"height": 40,
+					"class": "nw-home-btn",
 					"fontSize": 13,
 					"method": "ObjectMethods/btnPurchaseOrderDetails.4dm",
 					"events": [
@@ -177,9 +176,9 @@
 					"type": "button",
 					"text": "Inventory Transactions",
 					"left": 290,
-					"top": 316,
+					"top": 324,
 					"width": 250,
-					"height": 40,
+					"class": "nw-home-btn",
 					"fontSize": 13,
 					"method": "ObjectMethods/btnInventoryTransactions.4dm",
 					"events": [
@@ -190,9 +189,9 @@
 					"type": "button",
 					"text": "Sales Analysis",
 					"left": 24,
-					"top": 370,
+					"top": 380,
 					"width": 250,
-					"height": 40,
+					"class": "nw-home-btn",
 					"fontSize": 13,
 					"method": "ObjectMethods/btnSales.4dm",
 					"events": [
@@ -203,9 +202,9 @@
 					"type": "button",
 					"text": "Shippers",
 					"left": 290,
-					"top": 370,
+					"top": 380,
 					"width": 250,
-					"height": 40,
+					"class": "nw-home-btn",
 					"fontSize": 13,
 					"method": "ObjectMethods/btnShippers.4dm",
 					"events": [
@@ -216,9 +215,9 @@
 					"type": "button",
 					"text": "Suppliers",
 					"left": 24,
-					"top": 424,
+					"top": 436,
 					"width": 250,
-					"height": 40,
+					"class": "nw-home-btn",
 					"fontSize": 13,
 					"method": "ObjectMethods/btnSuppliers.4dm",
 					"events": [
@@ -229,9 +228,9 @@
 					"type": "button",
 					"text": "Self Test",
 					"left": 290,
-					"top": 424,
+					"top": 436,
 					"width": 250,
-					"height": 40,
+					"class": "nw-home-btn",
 					"fontSize": 13,
 					"method": "ObjectMethods/btnSelfTest.4dm",
 					"events": [

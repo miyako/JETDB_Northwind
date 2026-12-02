@@ -1,0 +1,26 @@
+/* JETDB_Northwind - shared styles (light/dark via prefers-color-scheme).
+   Platform control heights live in styleSheets_mac.css / styleSheets_windows.css. */
+
+@media (prefers-color-scheme: light) {
+  .nw-bg, rectangle.nw-bg { fill: #FEFEFE; }
+  .nw-title, text.nw-title { stroke: #1F2937; }
+  .nw-label, text.nw-label { stroke: #4B5563; }
+  .nw-home-bg, rectangle.nw-home-bg { fill: #1F2937; }
+  .nw-home-title, text.nw-home-title { stroke: #FFFFFF; }
+  .nw-home-sub, text.nw-home-sub { stroke: #D1D5DB; }
+}
+
+@media (prefers-color-scheme: dark) {
+  .nw-bg, rectangle.nw-bg { fill: #1E2430; }
+  .nw-title, text.nw-title { stroke: #E6ECF5; }
+  .nw-label, text.nw-label { stroke: #A9B8C8; }
+  .nw-home-bg, rectangle.nw-home-bg { fill: #141A24; }
+  .nw-home-title, text.nw-home-title { stroke: #FFFFFF; }
+  .nw-home-sub, text.nw-home-sub { stroke: #9DB7D5; }
+}
+
+/* Home switchboard tiles - intentionally large in every theme */
+.nw-home-btn, button.nw-home-btn { height: 40px; }
+
+/* Fallback height; platform sheets set theme-specific values */
+.default, button.default { height: 24px; }

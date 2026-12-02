@@ -18,7 +18,6 @@
 	],
 	"windowTitle": "Purchase Order Details",
 	"destination": "detailScreen",
-	"colorScheme": "light",
 	"method": "method.4dm",
 	"pages": [
 		{
@@ -29,7 +28,7 @@
 					"top": 0,
 					"width": 1100,
 					"height": 700,
-					"fill": "#FEFEFE",
+					"class": "nw-bg",
 					"stroke": "transparent",
 					"strokeWidth": 0
 				}
@@ -43,7 +42,7 @@
 					"top": 0,
 					"width": 1100,
 					"height": 700,
-					"fill": "#FEFEFE",
+					"class": "nw-bg",
 					"stroke": "transparent",
 					"strokeWidth": 0
 				},
@@ -52,11 +51,11 @@
 					"text": "Purchase Order Details",
 					"left": 16,
 					"top": 12,
+					"class": "nw-title",
 					"width": 400,
 					"height": 26,
 					"fontSize": 18,
-					"fontWeight": "bold",
-					"stroke": "#1F2937"
+					"fontWeight": "bold"
 				},
 				"lbRecords": {
 					"type": "listbox",
@@ -144,6 +143,9 @@
 							}
 						}
 					],
+					"fill": "automatic",
+					"stroke": "automatic",
+					"alternateFill": "automaticAlternate",
 					"events": [
 						"onSelectionChange"
 					]
@@ -153,10 +155,10 @@
 					"text": "PurchaseOrderId",
 					"left": 600,
 					"top": 54,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"dd_purchaseOrderId": {
 					"type": "dropdown",
@@ -165,17 +167,17 @@
 					"left": 700,
 					"top": 52,
 					"width": 135,
-					"height": 20
+					"height": 27
 				},
 				"lbl_productId": {
 					"type": "text",
 					"text": "ProductId",
 					"left": 600,
 					"top": 84,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"dd_productId": {
 					"type": "dropdown",
@@ -184,17 +186,17 @@
 					"left": 700,
 					"top": 82,
 					"width": 135,
-					"height": 20
+					"height": 27
 				},
 				"lbl_quantity": {
 					"type": "text",
 					"text": "Quantity",
 					"left": 600,
 					"top": 114,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"in_quantity": {
 					"type": "input",
@@ -202,7 +204,7 @@
 					"left": 700,
 					"top": 112,
 					"width": 135,
-					"height": 20,
+					"height": 24,
 					"multiline": "no",
 					"dataSourceTypeHint": "number",
 					"numberFormat": "#,##0.00"
@@ -212,10 +214,10 @@
 					"text": "UnitCost",
 					"left": 600,
 					"top": 144,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"in_unitCost": {
 					"type": "input",
@@ -223,7 +225,7 @@
 					"left": 700,
 					"top": 142,
 					"width": 135,
-					"height": 20,
+					"height": 24,
 					"multiline": "no",
 					"dataSourceTypeHint": "number",
 					"numberFormat": "#,##0.00"
@@ -233,10 +235,10 @@
 					"text": "DateReceived",
 					"left": 840,
 					"top": 54,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"in_dateReceived": {
 					"type": "input",
@@ -244,7 +246,7 @@
 					"left": 940,
 					"top": 52,
 					"width": 135,
-					"height": 20,
+					"height": 24,
 					"multiline": "no",
 					"dataSourceTypeHint": "date",
 					"dateFormat": "systemShort blankIfNull"
@@ -254,10 +256,10 @@
 					"text": "PostedToInventory",
 					"left": 840,
 					"top": 84,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"in_postedToInventory": {
 					"type": "checkbox",
@@ -265,7 +267,7 @@
 					"left": 940,
 					"top": 82,
 					"width": 130,
-					"height": 20,
+					"height": 24,
 					"events": []
 				},
 				"lbl_inventoryId": {
@@ -273,10 +275,10 @@
 					"text": "InventoryId",
 					"left": 840,
 					"top": 114,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"dd_inventoryId": {
 					"type": "dropdown",
@@ -285,7 +287,7 @@
 					"left": 940,
 					"top": 112,
 					"width": 135,
-					"height": 20
+					"height": 27
 				},
 				"btnNew": {
 					"type": "button",
@@ -293,7 +295,7 @@
 					"left": 16,
 					"top": 656,
 					"width": 96,
-					"height": 28,
+					"class": "default",
 					"method": "ObjectMethods/btnNew.4dm",
 					"events": [
 						"onClick"
@@ -305,7 +307,7 @@
 					"left": 116,
 					"top": 656,
 					"width": 96,
-					"height": 28,
+					"class": "default",
 					"method": "ObjectMethods/btnSave.4dm",
 					"events": [
 						"onClick"
@@ -317,7 +319,7 @@
 					"left": 216,
 					"top": 656,
 					"width": 96,
-					"height": 28,
+					"class": "default",
 					"method": "ObjectMethods/btnDelete.4dm",
 					"events": [
 						"onClick"
@@ -329,7 +331,7 @@
 					"left": 316,
 					"top": 656,
 					"width": 96,
-					"height": 28,
+					"class": "default",
 					"method": "ObjectMethods/btnRefresh.4dm",
 					"events": [
 						"onClick"
@@ -341,7 +343,7 @@
 					"left": 990,
 					"top": 656,
 					"width": 96,
-					"height": 28,
+					"class": "default",
 					"action": "cancel"
 				}
 			}

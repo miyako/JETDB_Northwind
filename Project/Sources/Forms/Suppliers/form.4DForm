@@ -18,7 +18,6 @@
 	],
 	"windowTitle": "Suppliers",
 	"destination": "detailScreen",
-	"colorScheme": "light",
 	"method": "method.4dm",
 	"pages": [
 		{
@@ -29,7 +28,7 @@
 					"top": 0,
 					"width": 1100,
 					"height": 700,
-					"fill": "#FEFEFE",
+					"class": "nw-bg",
 					"stroke": "transparent",
 					"strokeWidth": 0
 				}
@@ -43,7 +42,7 @@
 					"top": 0,
 					"width": 1100,
 					"height": 700,
-					"fill": "#FEFEFE",
+					"class": "nw-bg",
 					"stroke": "transparent",
 					"strokeWidth": 0
 				},
@@ -52,11 +51,11 @@
 					"text": "Suppliers",
 					"left": 16,
 					"top": 12,
+					"class": "nw-title",
 					"width": 400,
 					"height": 26,
 					"fontSize": 18,
-					"fontWeight": "bold",
-					"stroke": "#1F2937"
+					"fontWeight": "bold"
 				},
 				"lbRecords": {
 					"type": "listbox",
@@ -120,6 +119,9 @@
 							}
 						}
 					],
+					"fill": "automatic",
+					"stroke": "automatic",
+					"alternateFill": "automaticAlternate",
 					"events": [
 						"onSelectionChange"
 					]
@@ -129,10 +131,10 @@
 					"text": "Company",
 					"left": 600,
 					"top": 54,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"in_company": {
 					"type": "input",
@@ -140,7 +142,7 @@
 					"left": 700,
 					"top": 52,
 					"width": 135,
-					"height": 20,
+					"height": 24,
 					"multiline": "no",
 					"dataSourceTypeHint": "text"
 				},
@@ -149,10 +151,10 @@
 					"text": "LastName",
 					"left": 600,
 					"top": 84,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"in_lastName": {
 					"type": "input",
@@ -160,7 +162,7 @@
 					"left": 700,
 					"top": 82,
 					"width": 135,
-					"height": 20,
+					"height": 24,
 					"multiline": "no",
 					"dataSourceTypeHint": "text"
 				},
@@ -169,10 +171,10 @@
 					"text": "FirstName",
 					"left": 600,
 					"top": 114,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"in_firstName": {
 					"type": "input",
@@ -180,7 +182,7 @@
 					"left": 700,
 					"top": 112,
 					"width": 135,
-					"height": 20,
+					"height": 24,
 					"multiline": "no",
 					"dataSourceTypeHint": "text"
 				},
@@ -189,10 +191,10 @@
 					"text": "Email",
 					"left": 600,
 					"top": 144,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"in_email": {
 					"type": "input",
@@ -200,7 +202,7 @@
 					"left": 700,
 					"top": 142,
 					"width": 135,
-					"height": 20,
+					"height": 24,
 					"multiline": "no",
 					"dataSourceTypeHint": "text"
 				},
@@ -209,10 +211,10 @@
 					"text": "JobTitle",
 					"left": 600,
 					"top": 174,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"in_jobTitle": {
 					"type": "input",
@@ -220,7 +222,7 @@
 					"left": 700,
 					"top": 172,
 					"width": 135,
-					"height": 20,
+					"height": 24,
 					"multiline": "no",
 					"dataSourceTypeHint": "text"
 				},
@@ -229,10 +231,10 @@
 					"text": "BusinessPhone",
 					"left": 600,
 					"top": 204,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"in_businessPhone": {
 					"type": "input",
@@ -240,7 +242,7 @@
 					"left": 700,
 					"top": 202,
 					"width": 135,
-					"height": 20,
+					"height": 24,
 					"multiline": "no",
 					"dataSourceTypeHint": "text"
 				},
@@ -249,10 +251,10 @@
 					"text": "HomePhone",
 					"left": 600,
 					"top": 234,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"in_homePhone": {
 					"type": "input",
@@ -260,7 +262,7 @@
 					"left": 700,
 					"top": 232,
 					"width": 135,
-					"height": 20,
+					"height": 24,
 					"multiline": "no",
 					"dataSourceTypeHint": "text"
 				},
@@ -269,10 +271,10 @@
 					"text": "MobilePhone",
 					"left": 600,
 					"top": 264,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"in_mobilePhone": {
 					"type": "input",
@@ -280,7 +282,7 @@
 					"left": 700,
 					"top": 262,
 					"width": 135,
-					"height": 20,
+					"height": 24,
 					"multiline": "no",
 					"dataSourceTypeHint": "text"
 				},
@@ -289,10 +291,10 @@
 					"text": "FaxNumber",
 					"left": 840,
 					"top": 54,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"in_faxNumber": {
 					"type": "input",
@@ -300,7 +302,7 @@
 					"left": 940,
 					"top": 52,
 					"width": 135,
-					"height": 20,
+					"height": 24,
 					"multiline": "no",
 					"dataSourceTypeHint": "text"
 				},
@@ -309,10 +311,10 @@
 					"text": "Address",
 					"left": 840,
 					"top": 84,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"in_address": {
 					"type": "input",
@@ -320,7 +322,7 @@
 					"left": 940,
 					"top": 82,
 					"width": 135,
-					"height": 20,
+					"height": 24,
 					"multiline": "no",
 					"dataSourceTypeHint": "text"
 				},
@@ -329,10 +331,10 @@
 					"text": "City",
 					"left": 840,
 					"top": 114,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"in_city": {
 					"type": "input",
@@ -340,7 +342,7 @@
 					"left": 940,
 					"top": 112,
 					"width": 135,
-					"height": 20,
+					"height": 24,
 					"multiline": "no",
 					"dataSourceTypeHint": "text"
 				},
@@ -349,10 +351,10 @@
 					"text": "State",
 					"left": 840,
 					"top": 144,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"in_state": {
 					"type": "input",
@@ -360,7 +362,7 @@
 					"left": 940,
 					"top": 142,
 					"width": 135,
-					"height": 20,
+					"height": 24,
 					"multiline": "no",
 					"dataSourceTypeHint": "text"
 				},
@@ -369,10 +371,10 @@
 					"text": "Zip",
 					"left": 840,
 					"top": 174,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"in_zip": {
 					"type": "input",
@@ -380,7 +382,7 @@
 					"left": 940,
 					"top": 172,
 					"width": 135,
-					"height": 20,
+					"height": 24,
 					"multiline": "no",
 					"dataSourceTypeHint": "text"
 				},
@@ -389,10 +391,10 @@
 					"text": "Country",
 					"left": 840,
 					"top": 204,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"in_country": {
 					"type": "input",
@@ -400,7 +402,7 @@
 					"left": 940,
 					"top": 202,
 					"width": 135,
-					"height": 20,
+					"height": 24,
 					"multiline": "no",
 					"dataSourceTypeHint": "text"
 				},
@@ -409,10 +411,10 @@
 					"text": "WebPage",
 					"left": 840,
 					"top": 234,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"in_webPage": {
 					"type": "input",
@@ -420,7 +422,7 @@
 					"left": 940,
 					"top": 232,
 					"width": 135,
-					"height": 20,
+					"height": 24,
 					"multiline": "no",
 					"dataSourceTypeHint": "text"
 				},
@@ -429,10 +431,10 @@
 					"text": "Notes",
 					"left": 840,
 					"top": 264,
+					"class": "nw-label",
 					"width": 95,
 					"height": 20,
-					"fontSize": 11,
-					"stroke": "#4B5563"
+					"fontSize": 11
 				},
 				"in_notes": {
 					"type": "input",
@@ -440,7 +442,7 @@
 					"left": 940,
 					"top": 262,
 					"width": 135,
-					"height": 20,
+					"height": 24,
 					"multiline": "no",
 					"dataSourceTypeHint": "text"
 				},
@@ -450,7 +452,7 @@
 					"left": 16,
 					"top": 656,
 					"width": 96,
-					"height": 28,
+					"class": "default",
 					"method": "ObjectMethods/btnNew.4dm",
 					"events": [
 						"onClick"
@@ -462,7 +464,7 @@
 					"left": 116,
 					"top": 656,
 					"width": 96,
-					"height": 28,
+					"class": "default",
 					"method": "ObjectMethods/btnSave.4dm",
 					"events": [
 						"onClick"
@@ -474,7 +476,7 @@
 					"left": 216,
 					"top": 656,
 					"width": 96,
-					"height": 28,
+					"class": "default",
 					"method": "ObjectMethods/btnDelete.4dm",
 					"events": [
 						"onClick"
@@ -486,7 +488,7 @@
 					"left": 316,
 					"top": 656,
 					"width": 96,
-					"height": 28,
+					"class": "default",
 					"method": "ObjectMethods/btnRefresh.4dm",
 					"events": [
 						"onClick"
@@ -498,7 +500,7 @@
 					"left": 990,
 					"top": 656,
 					"width": 96,
-					"height": 28,
+					"class": "default",
 					"action": "cancel"
 				}
 			}
