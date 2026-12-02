@@ -548,7 +548,10 @@
 					"top": 656,
 					"width": 96,
 					"height": 28,
-					"method": "ObjectMethods/btnNew.4dm"
+					"method": "ObjectMethods/btnNew.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnSave": {
 					"type": "button",
@@ -557,7 +560,10 @@
 					"top": 656,
 					"width": 96,
 					"height": 28,
-					"method": "ObjectMethods/btnSave.4dm"
+					"method": "ObjectMethods/btnSave.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnDelete": {
 					"type": "button",
@@ -566,7 +572,10 @@
 					"top": 656,
 					"width": 96,
 					"height": 28,
-					"method": "ObjectMethods/btnDelete.4dm"
+					"method": "ObjectMethods/btnDelete.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnRefresh": {
 					"type": "button",
@@ -575,7 +584,10 @@
 					"top": 656,
 					"width": 96,
 					"height": 28,
-					"method": "ObjectMethods/btnRefresh.4dm"
+					"method": "ObjectMethods/btnRefresh.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnDetails": {
 					"type": "button",
@@ -584,7 +596,10 @@
 					"top": 656,
 					"width": 96,
 					"height": 28,
-					"method": "ObjectMethods/btnDetails.4dm"
+					"method": "ObjectMethods/btnDetails.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnAction_invoice": {
 					"type": "button",
@@ -593,7 +608,10 @@
 					"top": 656,
 					"width": 96,
 					"height": 28,
-					"method": "ObjectMethods/btnAction_invoice.4dm"
+					"method": "ObjectMethods/btnAction_invoice.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnAction_ship": {
 					"type": "button",
@@ -602,7 +620,10 @@
 					"top": 656,
 					"width": 96,
 					"height": 28,
-					"method": "ObjectMethods/btnAction_ship.4dm"
+					"method": "ObjectMethods/btnAction_ship.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnAction_close": {
 					"type": "button",
@@ -611,7 +632,10 @@
 					"top": 656,
 					"width": 96,
 					"height": 28,
-					"method": "ObjectMethods/btnAction_close.4dm"
+					"method": "ObjectMethods/btnAction_close.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnAction_cancel": {
 					"type": "button",
@@ -620,7 +644,10 @@
 					"top": 656,
 					"width": 96,
 					"height": 28,
-					"method": "ObjectMethods/btnAction_cancel.4dm"
+					"method": "ObjectMethods/btnAction_cancel.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnClose": {
 					"type": "button",

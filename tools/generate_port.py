@@ -756,6 +756,27 @@ NWORDERACT = NWORDERACT.replace(
     'var $name : Text\n',
     'var $name : Text\nvar $m\nvar $dc\n')
 
+UI_OPEN = """//%attributes = {"invisible":true}
+// GUI diagnostic: opens a browser form via NWOpen (the same call the
+// Home switchboard buttons make), then stays open for inspection.
+// Usage: 4D Project.4DProject --data=<file> --startup-method=ui_open
+//        --user-param "FormName:Window Title"
+// Skip On Startup so Start does not also open Home.
+
+var $userParamValue : Text
+var $unused : Real
+$unused:=Get database parameter(User param value; $userParamValue)
+
+var $params : Collection
+$params:=Split string($userParamValue; ":")
+If ($params.length<2)
+	QUIT 4D
+	return
+End if
+
+NWOpen(New object("name"; $params[0]; "title"; $params.slice(1).join(":")))
+"""
+
 COMPILETEST = """MESSAGES OFF
 var $r : Object:=Compile project({targets: ["arm64_macOS_lib"; "x86_64_generic"]})
 File("/PACKAGE/compile.json").setText(JSON Stringify($r; *))
@@ -1034,6 +1055,7 @@ def form_json_browser(spec):
             o["action"] = "cancel"
         else:
             o["method"] = "ObjectMethods/%s.4dm" % nm
+            o["events"] = ["onClick"]
         objs[nm] = o
     form = {
         "$4d":{"version":"1","kind":"form"},
@@ -1410,6 +1432,7 @@ def form_json_browser(spec):
             o["action"] = "cancel"
         else:
             o["method"] = "ObjectMethods/%s.4dm" % nm
+            o["events"] = ["onClick"]
         objs[nm] = o
     form = {
         "$4d":{"version":"1","kind":"form"},
@@ -1759,10 +1782,8 @@ def gen_home_form():
         x = x0 + c*(bw+gx); y = y0 + r*(bh+gy)
         o = {"type":"button","text":label,"left":x,"top":y,"width":bw,"height":bh,
              "fontSize":13}
-        if form is None:
-            o["method"] = "ObjectMethods/%s.4dm" % nm
-        else:
-            o["method"] = "ObjectMethods/%s.4dm" % nm
+        o["method"] = "ObjectMethods/%s.4dm" % nm
+        o["events"] = ["onClick"]
         objs[nm] = o
     form = {
         "$4d":{"version":"1","kind":"form"},
@@ -1939,6 +1960,7 @@ def main():
     w("Project/Sources/Methods/ui_shot_capture.4dm", UI_SHOT_CAPTURE)
     w("Project/Sources/Methods/NWNum.4dm", NWNUM)
     w("Project/Sources/Methods/compileTest.4dm", COMPILETEST)
+    w("Project/Sources/Methods/ui_open.4dm", UI_OPEN)
 
     # Home switchboard form
     w("Project/Sources/Forms/Home/form.4DForm", json.dumps(gen_home_form(), indent="\t", ensure_ascii=False) + "\n")

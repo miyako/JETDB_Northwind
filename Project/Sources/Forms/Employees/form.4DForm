@@ -451,7 +451,10 @@
 					"top": 656,
 					"width": 96,
 					"height": 28,
-					"method": "ObjectMethods/btnNew.4dm"
+					"method": "ObjectMethods/btnNew.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnSave": {
 					"type": "button",
@@ -460,7 +463,10 @@
 					"top": 656,
 					"width": 96,
 					"height": 28,
-					"method": "ObjectMethods/btnSave.4dm"
+					"method": "ObjectMethods/btnSave.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnDelete": {
 					"type": "button",
@@ -469,7 +475,10 @@
 					"top": 656,
 					"width": 96,
 					"height": 28,
-					"method": "ObjectMethods/btnDelete.4dm"
+					"method": "ObjectMethods/btnDelete.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnRefresh": {
 					"type": "button",
@@ -478,7 +487,10 @@
 					"top": 656,
 					"width": 96,
 					"height": 28,
-					"method": "ObjectMethods/btnRefresh.4dm"
+					"method": "ObjectMethods/btnRefresh.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnClose": {
 					"type": "button",

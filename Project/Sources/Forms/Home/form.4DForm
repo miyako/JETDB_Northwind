@@ -64,7 +64,10 @@
 					"width": 250,
 					"height": 40,
 					"fontSize": 13,
-					"method": "ObjectMethods/btnCustomers.4dm"
+					"method": "ObjectMethods/btnCustomers.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnEmployees": {
 					"type": "button",
@@ -74,7 +77,10 @@
 					"width": 250,
 					"height": 40,
 					"fontSize": 13,
-					"method": "ObjectMethods/btnEmployees.4dm"
+					"method": "ObjectMethods/btnEmployees.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnOrders": {
 					"type": "button",
@@ -84,7 +90,10 @@
 					"width": 250,
 					"height": 40,
 					"fontSize": 13,
-					"method": "ObjectMethods/btnOrders.4dm"
+					"method": "ObjectMethods/btnOrders.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnOrderDetails": {
 					"type": "button",
@@ -94,7 +103,10 @@
 					"width": 250,
 					"height": 40,
 					"fontSize": 13,
-					"method": "ObjectMethods/btnOrderDetails.4dm"
+					"method": "ObjectMethods/btnOrderDetails.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnProducts": {
 					"type": "button",
@@ -104,7 +116,10 @@
 					"width": 250,
 					"height": 40,
 					"fontSize": 13,
-					"method": "ObjectMethods/btnProducts.4dm"
+					"method": "ObjectMethods/btnProducts.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnInventory": {
 					"type": "button",
@@ -114,7 +129,10 @@
 					"width": 250,
 					"height": 40,
 					"fontSize": 13,
-					"method": "ObjectMethods/btnInventory.4dm"
+					"method": "ObjectMethods/btnInventory.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnInvoices": {
 					"type": "button",
@@ -124,7 +142,10 @@
 					"width": 250,
 					"height": 40,
 					"fontSize": 13,
-					"method": "ObjectMethods/btnInvoices.4dm"
+					"method": "ObjectMethods/btnInvoices.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnPurchaseOrders": {
 					"type": "button",
@@ -134,7 +155,10 @@
 					"width": 250,
 					"height": 40,
 					"fontSize": 13,
-					"method": "ObjectMethods/btnPurchaseOrders.4dm"
+					"method": "ObjectMethods/btnPurchaseOrders.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnPurchaseOrderDetails": {
 					"type": "button",
@@ -144,7 +168,10 @@
 					"width": 250,
 					"height": 40,
 					"fontSize": 13,
-					"method": "ObjectMethods/btnPurchaseOrderDetails.4dm"
+					"method": "ObjectMethods/btnPurchaseOrderDetails.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnInventoryTransactions": {
 					"type": "button",
@@ -154,7 +181,10 @@
 					"width": 250,
 					"height": 40,
 					"fontSize": 13,
-					"method": "ObjectMethods/btnInventoryTransactions.4dm"
+					"method": "ObjectMethods/btnInventoryTransactions.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnSales": {
 					"type": "button",
@@ -164,7 +194,10 @@
 					"width": 250,
 					"height": 40,
 					"fontSize": 13,
-					"method": "ObjectMethods/btnSales.4dm"
+					"method": "ObjectMethods/btnSales.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnShippers": {
 					"type": "button",
@@ -174,7 +207,10 @@
 					"width": 250,
 					"height": 40,
 					"fontSize": 13,
-					"method": "ObjectMethods/btnShippers.4dm"
+					"method": "ObjectMethods/btnShippers.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnSuppliers": {
 					"type": "button",
@@ -184,7 +220,10 @@
 					"width": 250,
 					"height": 40,
 					"fontSize": 13,
-					"method": "ObjectMethods/btnSuppliers.4dm"
+					"method": "ObjectMethods/btnSuppliers.4dm",
+					"events": [
+						"onClick"
+					]
 				},
 				"btnSelfTest": {
 					"type": "button",
@@ -194,7 +233,10 @@
 					"width": 250,
 					"height": 40,
 					"fontSize": 13,
-					"method": "ObjectMethods/btnSelfTest.4dm"
+					"method": "ObjectMethods/btnSelfTest.4dm",
+					"events": [
+						"onClick"
+					]
 				}
 			}
 		}
