@@ -17,3 +17,7 @@ If ($params.length<2)
 End if
 
 NWOpen(New object("name"; $params[0]; "title"; $params.slice(1).join(":")))
+
+ARRAY LONGINT($ws; 0)
+WINDOW LIST($ws)
+LOG EVENT(Into system standard outputs; "UIOPEN windows="+String(Size of array($ws)))
