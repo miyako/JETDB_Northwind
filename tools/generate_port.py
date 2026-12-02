@@ -1616,7 +1616,7 @@ ALERT("JETDB Northwind self-test | "+$msg+" | Customers="+String($counts.Custome
 
 # ---------------------------------------------------------------- docs
 def doc_md(summary, desc, proto=None, params=None, example=None):
-    """4D project documentation file (Project/Documentation/**.md).
+    """4D project documentation file (Documentation/**.md).
     The HTML comment is shown as the code-editor tip; ## Description's
     first sentence is the fallback."""
     L = ["<!-- %s -->" % summary, "", "## Description", "", desc, ""]
@@ -1909,19 +1909,19 @@ def main():
     for name, doc in METHOD_DOCS.items():
         summary, desc, proto, params = doc[:4]
         example = doc[4] if len(doc) > 4 else None
-        w("Project/Documentation/Methods/%s.md" % name, doc_md(summary, desc, proto, params, example))
-    w("Project/Documentation/DatabaseMethods/onStartup.md",
+        w("Documentation/Methods/%s.md" % name, doc_md(summary, desc, proto, params, example))
+    w("Documentation/DatabaseMethods/onStartup.md",
       doc_md("Database startup: seed the sample data, then open the Home window.",
              "Runs `SeedData` (idempotent — only fills an empty database) "
              "followed by `Start`, which opens the Home switchboard in a "
              "worker so startup never blocks.",
              None, None, "SeedData\nStart"))
     for t in TABLES:
-        w("Project/Documentation/Classes/%sEntity.md" % t["name"], entity_doc(t))
-    w("Project/Documentation/Forms/Home.md",
+        w("Documentation/Classes/%sEntity.md" % t["name"], entity_doc(t))
+    w("Documentation/Forms/Home.md",
       doc_md(*FORM_DOCS["Home"], example='NWOpen(New object("name"; "Orders"; "title"; "Orders"))'))
     for spec in FORMS:
-        w("Project/Documentation/Forms/%s.md" % spec["name"], form_doc(spec))
+        w("Documentation/Forms/%s.md" % spec["name"], form_doc(spec))
 
     # Home switchboard form
     w("Project/Sources/Forms/Home/form.4DForm", json.dumps(gen_home_form(), indent="\t", ensure_ascii=False) + "\n")
