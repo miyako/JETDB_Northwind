@@ -30,4 +30,5 @@ Thumbs.db
 # Local reference checkout and derived 4D indexes
 /.ref/
 *.4DIndx
+compile.json
 !/Data/
