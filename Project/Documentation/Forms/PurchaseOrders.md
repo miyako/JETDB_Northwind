@@ -1,0 +1,5 @@
+<!-- Purchase Orders — browser form ported from the Access 'Purchase Orders' form. -->
+
+## Description
+
+Master/detail browser over `ds.PurchaseOrders`. The list box is bound to `Form.rows` (an ORDA entity selection ordered by primary key) and `Form.selected` holds the entity being edited — `ds.PurchaseOrders.new()` for a new record. Foreign-key fields use object dropdowns (`Form.dd_<field>`, synced by `NWSetDropdown`/`NWGetDropdown`); Save persists via `entity.save()`, Delete via `entity.drop()`. Object methods (New / Save / Delete / Refresh) live in `ObjectMethods/`.

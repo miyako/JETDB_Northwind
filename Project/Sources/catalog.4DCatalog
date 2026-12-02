@@ -1,779 +1,506 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
-<base name="JETDB_Northwind" uuid="42303030303030303030303030303030" collation_locale="en">
-	<schema name="DEFAULT_SCHEMA"/>
-	<table name="Customers" uuid="41303031303030303030303030303030" id="1">
-		<field name="id" uuid="46303031303030313030303030303030" type="4" unique="true" not_null="true" id="1"/>
-		<field name="company" uuid="46303031303030323030303030303030" type="10" limiting_length="255" id="2"/>
-		<field name="lastName" uuid="46303031303030333030303030303030" type="10" limiting_length="255" id="3"/>
-		<field name="firstName" uuid="46303031303030343030303030303030" type="10" limiting_length="255" id="4"/>
-		<field name="email" uuid="46303031303030353030303030303030" type="10" limiting_length="255" id="5"/>
-		<field name="jobTitle" uuid="46303031303030363030303030303030" type="10" limiting_length="255" id="6"/>
-		<field name="businessPhone" uuid="46303031303030373030303030303030" type="10" limiting_length="255" id="7"/>
-		<field name="homePhone" uuid="46303031303030383030303030303030" type="10" limiting_length="255" id="8"/>
-		<field name="mobilePhone" uuid="46303031303030393030303030303030" type="10" limiting_length="255" id="9"/>
-		<field name="faxNumber" uuid="46303031303031303030303030303030" type="10" limiting_length="255" id="10"/>
-		<field name="address" uuid="46303031303031313030303030303030" type="10" limiting_length="255" id="11"/>
-		<field name="city" uuid="46303031303031323030303030303030" type="10" limiting_length="255" id="12"/>
-		<field name="state" uuid="46303031303031333030303030303030" type="10" limiting_length="255" id="13"/>
-		<field name="zip" uuid="46303031303031343030303030303030" type="10" limiting_length="255" id="14"/>
-		<field name="country" uuid="46303031303031353030303030303030" type="10" limiting_length="255" id="15"/>
-		<field name="webPage" uuid="46303031303031363030303030303030" type="14" id="16"/>
-		<field name="notes" uuid="46303031303031373030303030303030" type="14" id="17"/>
-		<primary_key field_name="id" field_uuid="46303031303030313030303030303030"/>
-	</table>
-	<table name="Employees" uuid="41303032303030303030303030303030" id="2">
-		<field name="id" uuid="46303032303030313030303030303030" type="4" unique="true" not_null="true" id="1"/>
-		<field name="company" uuid="46303032303030323030303030303030" type="10" limiting_length="255" id="2"/>
-		<field name="lastName" uuid="46303032303030333030303030303030" type="10" limiting_length="255" id="3"/>
-		<field name="firstName" uuid="46303032303030343030303030303030" type="10" limiting_length="255" id="4"/>
-		<field name="email" uuid="46303032303030353030303030303030" type="10" limiting_length="255" id="5"/>
-		<field name="jobTitle" uuid="46303032303030363030303030303030" type="10" limiting_length="255" id="6"/>
-		<field name="businessPhone" uuid="46303032303030373030303030303030" type="10" limiting_length="255" id="7"/>
-		<field name="homePhone" uuid="46303032303030383030303030303030" type="10" limiting_length="255" id="8"/>
-		<field name="mobilePhone" uuid="46303032303030393030303030303030" type="10" limiting_length="255" id="9"/>
-		<field name="faxNumber" uuid="46303032303031303030303030303030" type="10" limiting_length="255" id="10"/>
-		<field name="address" uuid="46303032303031313030303030303030" type="10" limiting_length="255" id="11"/>
-		<field name="city" uuid="46303032303031323030303030303030" type="10" limiting_length="255" id="12"/>
-		<field name="state" uuid="46303032303031333030303030303030" type="10" limiting_length="255" id="13"/>
-		<field name="zip" uuid="46303032303031343030303030303030" type="10" limiting_length="255" id="14"/>
-		<field name="country" uuid="46303032303031353030303030303030" type="10" limiting_length="255" id="15"/>
-		<field name="webPage" uuid="46303032303031363030303030303030" type="14" id="16"/>
-		<field name="notes" uuid="46303032303031373030303030303030" type="14" id="17"/>
-		<primary_key field_name="id" field_uuid="46303032303030313030303030303030"/>
-	</table>
-	<table name="Shippers" uuid="41303033303030303030303030303030" id="3">
-		<field name="id" uuid="46303033303030313030303030303030" type="4" unique="true" not_null="true" id="1"/>
-		<field name="company" uuid="46303033303030323030303030303030" type="10" limiting_length="255" id="2"/>
-		<field name="lastName" uuid="46303033303030333030303030303030" type="10" limiting_length="255" id="3"/>
-		<field name="firstName" uuid="46303033303030343030303030303030" type="10" limiting_length="255" id="4"/>
-		<field name="email" uuid="46303033303030353030303030303030" type="10" limiting_length="255" id="5"/>
-		<field name="jobTitle" uuid="46303033303030363030303030303030" type="10" limiting_length="255" id="6"/>
-		<field name="businessPhone" uuid="46303033303030373030303030303030" type="10" limiting_length="255" id="7"/>
-		<field name="homePhone" uuid="46303033303030383030303030303030" type="10" limiting_length="255" id="8"/>
-		<field name="mobilePhone" uuid="46303033303030393030303030303030" type="10" limiting_length="255" id="9"/>
-		<field name="faxNumber" uuid="46303033303031303030303030303030" type="10" limiting_length="255" id="10"/>
-		<field name="address" uuid="46303033303031313030303030303030" type="10" limiting_length="255" id="11"/>
-		<field name="city" uuid="46303033303031323030303030303030" type="10" limiting_length="255" id="12"/>
-		<field name="state" uuid="46303033303031333030303030303030" type="10" limiting_length="255" id="13"/>
-		<field name="zip" uuid="46303033303031343030303030303030" type="10" limiting_length="255" id="14"/>
-		<field name="country" uuid="46303033303031353030303030303030" type="10" limiting_length="255" id="15"/>
-		<field name="webPage" uuid="46303033303031363030303030303030" type="14" id="16"/>
-		<field name="notes" uuid="46303033303031373030303030303030" type="14" id="17"/>
-		<primary_key field_name="id" field_uuid="46303033303030313030303030303030"/>
-	</table>
-	<table name="Suppliers" uuid="41303034303030303030303030303030" id="4">
-		<field name="id" uuid="46303034303030313030303030303030" type="4" unique="true" not_null="true" id="1"/>
-		<field name="company" uuid="46303034303030323030303030303030" type="10" limiting_length="255" id="2"/>
-		<field name="lastName" uuid="46303034303030333030303030303030" type="10" limiting_length="255" id="3"/>
-		<field name="firstName" uuid="46303034303030343030303030303030" type="10" limiting_length="255" id="4"/>
-		<field name="email" uuid="46303034303030353030303030303030" type="10" limiting_length="255" id="5"/>
-		<field name="jobTitle" uuid="46303034303030363030303030303030" type="10" limiting_length="255" id="6"/>
-		<field name="businessPhone" uuid="46303034303030373030303030303030" type="10" limiting_length="255" id="7"/>
-		<field name="homePhone" uuid="46303034303030383030303030303030" type="10" limiting_length="255" id="8"/>
-		<field name="mobilePhone" uuid="46303034303030393030303030303030" type="10" limiting_length="255" id="9"/>
-		<field name="faxNumber" uuid="46303034303031303030303030303030" type="10" limiting_length="255" id="10"/>
-		<field name="address" uuid="46303034303031313030303030303030" type="10" limiting_length="255" id="11"/>
-		<field name="city" uuid="46303034303031323030303030303030" type="10" limiting_length="255" id="12"/>
-		<field name="state" uuid="46303034303031333030303030303030" type="10" limiting_length="255" id="13"/>
-		<field name="zip" uuid="46303034303031343030303030303030" type="10" limiting_length="255" id="14"/>
-		<field name="country" uuid="46303034303031353030303030303030" type="10" limiting_length="255" id="15"/>
-		<field name="webPage" uuid="46303034303031363030303030303030" type="14" id="16"/>
-		<field name="notes" uuid="46303034303031373030303030303030" type="14" id="17"/>
-		<primary_key field_name="id" field_uuid="46303034303030313030303030303030"/>
-	</table>
-	<table name="Privileges" uuid="41303035303030303030303030303030" id="5">
-		<field name="privilegeId" uuid="46303035303030313030303030303030" type="4" unique="true" not_null="true" id="1"/>
-		<field name="privilegeName" uuid="46303035303030323030303030303030" type="10" limiting_length="255" id="2"/>
-		<primary_key field_name="privilegeId" field_uuid="46303035303030313030303030303030"/>
-	</table>
-	<table name="EmployeePrivileges" uuid="41303036303030303030303030303030" id="6">
-		<field name="id" uuid="46303036303030313030303030303030" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-		<field name="employeeId" uuid="46303036303030323030303030303030" type="4" id="2"/>
-		<field name="privilegeId" uuid="46303036303030333030303030303030" type="4" id="3"/>
-		<primary_key field_name="id" field_uuid="46303036303030313030303030303030"/>
-	</table>
-	<table name="InventoryTransactionTypes" uuid="41303037303030303030303030303030" id="7">
-		<field name="id" uuid="46303037303030313030303030303030" type="4" unique="true" not_null="true" id="1"/>
-		<field name="typeName" uuid="46303037303030323030303030303030" type="10" limiting_length="255" id="2"/>
-		<primary_key field_name="id" field_uuid="46303037303030313030303030303030"/>
-	</table>
-	<table name="Products" uuid="41303038303030303030303030303030" id="8">
-		<field name="id" uuid="46303038303030313030303030303030" type="4" unique="true" not_null="true" id="1"/>
-		<field name="productCode" uuid="46303038303030323030303030303030" type="10" limiting_length="255" id="2"/>
-		<field name="productName" uuid="46303038303030333030303030303030" type="10" limiting_length="255" id="3"/>
-		<field name="description" uuid="46303038303030343030303030303030" type="14" id="4"/>
-		<field name="standardCost" uuid="46303038303030353030303030303030" type="6" id="5"/>
-		<field name="listPrice" uuid="46303038303030363030303030303030" type="6" id="6"/>
-		<field name="reorderLevel" uuid="46303038303030373030303030303030" type="4" id="7"/>
-		<field name="targetLevel" uuid="46303038303030383030303030303030" type="4" id="8"/>
-		<field name="quantityPerUnit" uuid="46303038303030393030303030303030" type="10" limiting_length="255" id="9"/>
-		<field name="discontinued" uuid="46303038303031303030303030303030" type="1" id="10"/>
-		<field name="minReorderQuantity" uuid="46303038303031313030303030303030" type="4" id="11"/>
-		<field name="category" uuid="46303038303031323030303030303030" type="10" limiting_length="255" id="12"/>
-		<primary_key field_name="id" field_uuid="46303038303030313030303030303030"/>
-	</table>
-	<table name="InventoryTransactions" uuid="41303039303030303030303030303030" id="9">
-		<field name="transactionId" uuid="46303039303030313030303030303030" type="4" unique="true" not_null="true" id="1"/>
-		<field name="transactionType" uuid="46303039303030323030303030303030" type="4" id="2"/>
-		<field name="createdDate" uuid="46303039303030333030303030303030" type="8" id="3"/>
-		<field name="modifiedDate" uuid="46303039303030343030303030303030" type="8" id="4"/>
-		<field name="productId" uuid="46303039303030353030303030303030" type="4" id="5"/>
-		<field name="quantity" uuid="46303039303030363030303030303030" type="6" id="6"/>
-		<field name="purchaseOrderId" uuid="46303039303030373030303030303030" type="4" id="7"/>
-		<field name="customerOrderId" uuid="46303039303030383030303030303030" type="4" id="8"/>
-		<field name="comments" uuid="46303039303030393030303030303030" type="14" id="9"/>
-		<primary_key field_name="transactionId" field_uuid="46303039303030313030303030303030"/>
-	</table>
-	<table name="OrdersStatus" uuid="41303130303030303030303030303030" id="10">
-		<field name="statusId" uuid="46303130303030313030303030303030" type="4" unique="true" not_null="true" id="1"/>
-		<field name="statusName" uuid="46303130303030323030303030303030" type="10" limiting_length="255" id="2"/>
-		<primary_key field_name="statusId" field_uuid="46303130303030313030303030303030"/>
-	</table>
-	<table name="OrdersTaxStatus" uuid="41303131303030303030303030303030" id="11">
-		<field name="id" uuid="46303131303030313030303030303030" type="4" unique="true" not_null="true" id="1"/>
-		<field name="taxStatusName" uuid="46303131303030323030303030303030" type="10" limiting_length="255" id="2"/>
-		<primary_key field_name="id" field_uuid="46303131303030313030303030303030"/>
-	</table>
-	<table name="OrderDetailsStatus" uuid="41303132303030303030303030303030" id="12">
-		<field name="statusId" uuid="46303132303030313030303030303030" type="4" unique="true" not_null="true" id="1"/>
-		<field name="statusName" uuid="46303132303030323030303030303030" type="10" limiting_length="255" id="2"/>
-		<primary_key field_name="statusId" field_uuid="46303132303030313030303030303030"/>
-	</table>
-	<table name="Orders" uuid="41303133303030303030303030303030" id="13">
-		<field name="orderId" uuid="46303133303030313030303030303030" type="4" unique="true" not_null="true" id="1"/>
-		<field name="employeeId" uuid="46303133303030323030303030303030" type="4" id="2"/>
-		<field name="customerId" uuid="46303133303030333030303030303030" type="4" id="3"/>
-		<field name="orderDate" uuid="46303133303030343030303030303030" type="8" id="4"/>
-		<field name="shippedDate" uuid="46303133303030353030303030303030" type="8" id="5"/>
-		<field name="shipperId" uuid="46303133303030363030303030303030" type="4" id="6"/>
-		<field name="shipName" uuid="46303133303030373030303030303030" type="10" limiting_length="255" id="7"/>
-		<field name="shipAddress" uuid="46303133303030383030303030303030" type="10" limiting_length="255" id="8"/>
-		<field name="shipCity" uuid="46303133303030393030303030303030" type="10" limiting_length="255" id="9"/>
-		<field name="shipState" uuid="46303133303031303030303030303030" type="10" limiting_length="255" id="10"/>
-		<field name="shipZip" uuid="46303133303031313030303030303030" type="10" limiting_length="255" id="11"/>
-		<field name="shipCountry" uuid="46303133303031323030303030303030" type="10" limiting_length="255" id="12"/>
-		<field name="shippingFee" uuid="46303133303031333030303030303030" type="6" id="13"/>
-		<field name="taxes" uuid="46303133303031343030303030303030" type="6" id="14"/>
-		<field name="paymentType" uuid="46303133303031353030303030303030" type="10" limiting_length="255" id="15"/>
-		<field name="paidDate" uuid="46303133303031363030303030303030" type="8" id="16"/>
-		<field name="notes" uuid="46303133303031373030303030303030" type="14" id="17"/>
-		<field name="taxRate" uuid="46303133303031383030303030303030" type="6" id="18"/>
-		<field name="taxStatusId" uuid="46303133303031393030303030303030" type="4" id="19"/>
-		<field name="statusId" uuid="46303133303032303030303030303030" type="4" id="20"/>
-		<primary_key field_name="orderId" field_uuid="46303133303030313030303030303030"/>
-	</table>
-	<table name="OrderDetails" uuid="41303134303030303030303030303030" id="14">
-		<field name="id" uuid="46303134303030313030303030303030" type="4" unique="true" not_null="true" id="1"/>
-		<field name="orderId" uuid="46303134303030323030303030303030" type="4" id="2"/>
-		<field name="productId" uuid="46303134303030333030303030303030" type="4" id="3"/>
-		<field name="quantity" uuid="46303134303030343030303030303030" type="6" id="4"/>
-		<field name="unitPrice" uuid="46303134303030353030303030303030" type="6" id="5"/>
-		<field name="discount" uuid="46303134303030363030303030303030" type="6" id="6"/>
-		<field name="statusId" uuid="46303134303030373030303030303030" type="4" id="7"/>
-		<field name="dateAllocated" uuid="46303134303030383030303030303030" type="8" id="8"/>
-		<field name="purchaseOrderId" uuid="46303134303030393030303030303030" type="4" id="9"/>
-		<field name="inventoryId" uuid="46303134303031303030303030303030" type="4" id="10"/>
-		<primary_key field_name="id" field_uuid="46303134303030313030303030303030"/>
-	</table>
-	<table name="Invoices" uuid="41303135303030303030303030303030" id="15">
-		<field name="invoiceId" uuid="46303135303030313030303030303030" type="4" unique="true" not_null="true" id="1"/>
-		<field name="orderId" uuid="46303135303030323030303030303030" type="4" id="2"/>
-		<field name="invoiceDate" uuid="46303135303030333030303030303030" type="8" id="3"/>
-		<field name="dueDate" uuid="46303135303030343030303030303030" type="8" id="4"/>
-		<field name="tax" uuid="46303135303030353030303030303030" type="6" id="5"/>
-		<field name="shipping" uuid="46303135303030363030303030303030" type="6" id="6"/>
-		<field name="amountDue" uuid="46303135303030373030303030303030" type="6" id="7"/>
-		<primary_key field_name="invoiceId" field_uuid="46303135303030313030303030303030"/>
-	</table>
-	<table name="PurchaseOrderStatus" uuid="41303136303030303030303030303030" id="16">
-		<field name="statusId" uuid="46303136303030313030303030303030" type="4" unique="true" not_null="true" id="1"/>
-		<field name="status" uuid="46303136303030323030303030303030" type="10" limiting_length="255" id="2"/>
-		<primary_key field_name="statusId" field_uuid="46303136303030313030303030303030"/>
-	</table>
-	<table name="PurchaseOrders" uuid="41303137303030303030303030303030" id="17">
-		<field name="purchaseOrderId" uuid="46303137303030313030303030303030" type="4" unique="true" not_null="true" id="1"/>
-		<field name="supplierId" uuid="46303137303030323030303030303030" type="4" id="2"/>
-		<field name="createdById" uuid="46303137303030333030303030303030" type="4" id="3"/>
-		<field name="submittedDate" uuid="46303137303030343030303030303030" type="8" id="4"/>
-		<field name="creationDate" uuid="46303137303030353030303030303030" type="8" id="5"/>
-		<field name="statusId" uuid="46303137303030363030303030303030" type="4" id="6"/>
-		<field name="expectedDate" uuid="46303137303030373030303030303030" type="8" id="7"/>
-		<field name="shippingFee" uuid="46303137303030383030303030303030" type="6" id="8"/>
-		<field name="taxes" uuid="46303137303030393030303030303030" type="6" id="9"/>
-		<field name="paymentDate" uuid="46303137303031303030303030303030" type="8" id="10"/>
-		<field name="paymentAmount" uuid="46303137303031313030303030303030" type="6" id="11"/>
-		<field name="paymentMethod" uuid="46303137303031323030303030303030" type="10" limiting_length="255" id="12"/>
-		<field name="notes" uuid="46303137303031333030303030303030" type="14" id="13"/>
-		<field name="approvedById" uuid="46303137303031343030303030303030" type="4" id="14"/>
-		<field name="approvedDate" uuid="46303137303031353030303030303030" type="8" id="15"/>
-		<field name="submittedById" uuid="46303137303031363030303030303030" type="4" id="16"/>
-		<primary_key field_name="purchaseOrderId" field_uuid="46303137303030313030303030303030"/>
-	</table>
-	<table name="PurchaseOrderDetails" uuid="41303138303030303030303030303030" id="18">
-		<field name="id" uuid="46303138303030313030303030303030" type="4" unique="true" not_null="true" id="1"/>
-		<field name="purchaseOrderId" uuid="46303138303030323030303030303030" type="4" id="2"/>
-		<field name="productId" uuid="46303138303030333030303030303030" type="4" id="3"/>
-		<field name="quantity" uuid="46303138303030343030303030303030" type="6" id="4"/>
-		<field name="unitCost" uuid="46303138303030353030303030303030" type="6" id="5"/>
-		<field name="dateReceived" uuid="46303138303030363030303030303030" type="8" id="6"/>
-		<field name="postedToInventory" uuid="46303138303030373030303030303030" type="1" id="7"/>
-		<field name="inventoryId" uuid="46303138303030383030303030303030" type="4" id="8"/>
-		<primary_key field_name="id" field_uuid="46303138303030313030303030303030"/>
-	</table>
-	<table name="SalesReports" uuid="41303139303030303030303030303030" id="19">
-		<field name="id" uuid="46303139303030313030303030303030" type="4" unique="true" autosequence="true" not_null="true" id="1"/>
-		<field name="groupBy" uuid="46303139303030323030303030303030" type="10" limiting_length="255" id="2"/>
-		<field name="display" uuid="46303139303030333030303030303030" type="10" limiting_length="255" id="3"/>
-		<field name="title" uuid="46303139303030343030303030303030" type="10" limiting_length="255" id="4"/>
-		<field name="filterRowSource" uuid="46303139303030353030303030303030" type="14" id="5"/>
-		<field name="isDefault" uuid="46303139303030363030303030303030" type="1" id="6"/>
-		<primary_key field_name="id" field_uuid="46303139303030313030303030303030"/>
-	</table>
-	<table name="Strings" uuid="41303230303030303030303030303030" id="20">
-		<field name="stringId" uuid="46303230303030313030303030303030" type="4" unique="true" not_null="true" id="1"/>
-		<field name="stringData" uuid="46303230303030323030303030303030" type="14" id="2"/>
-		<primary_key field_name="stringId" field_uuid="46303230303030313030303030303030"/>
-	</table>
-	<relation uuid="44303036303030323030303030303030" name_Nto1="employee" name_1toN="employeeEmployeePrivileges" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303036303030323030303030303030" name="employeeId">
-				<table_ref uuid="41303036303030303030303030303030" name="EmployeePrivileges"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303032303030313030303030303030" name="id">
-				<table_ref uuid="41303032303030303030303030303030" name="Employees"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303036303030333030303030303030" name_Nto1="privilege" name_1toN="privilegeEmployeePrivileges" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303036303030333030303030303030" name="privilegeId">
-				<table_ref uuid="41303036303030303030303030303030" name="EmployeePrivileges"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303035303030313030303030303030" name="privilegeId">
-				<table_ref uuid="41303035303030303030303030303030" name="Privileges"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303039303030323030303030303030" name_Nto1="transactionType" name_1toN="transactionTypeInventoryTransactions" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303039303030323030303030303030" name="transactionType">
-				<table_ref uuid="41303039303030303030303030303030" name="InventoryTransactions"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303037303030313030303030303030" name="id">
-				<table_ref uuid="41303037303030303030303030303030" name="InventoryTransactionTypes"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303039303030353030303030303030" name_Nto1="product" name_1toN="productInventoryTransactions" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303039303030353030303030303030" name="productId">
-				<table_ref uuid="41303039303030303030303030303030" name="InventoryTransactions"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303038303030313030303030303030" name="id">
-				<table_ref uuid="41303038303030303030303030303030" name="Products"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303039303030373030303030303030" name_Nto1="purchaseOrder" name_1toN="purchaseOrderInventoryTransactions" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303039303030373030303030303030" name="purchaseOrderId">
-				<table_ref uuid="41303039303030303030303030303030" name="InventoryTransactions"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303137303030313030303030303030" name="purchaseOrderId">
-				<table_ref uuid="41303137303030303030303030303030" name="PurchaseOrders"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303039303030383030303030303030" name_Nto1="customerOrder" name_1toN="customerOrderInventoryTransactions" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303039303030383030303030303030" name="customerOrderId">
-				<table_ref uuid="41303039303030303030303030303030" name="InventoryTransactions"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303133303030313030303030303030" name="orderId">
-				<table_ref uuid="41303133303030303030303030303030" name="Orders"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303133303030323030303030303030" name_Nto1="employee" name_1toN="employeeOrders" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303133303030323030303030303030" name="employeeId">
-				<table_ref uuid="41303133303030303030303030303030" name="Orders"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303032303030313030303030303030" name="id">
-				<table_ref uuid="41303032303030303030303030303030" name="Employees"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303133303030333030303030303030" name_Nto1="customer" name_1toN="customerOrders" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303133303030333030303030303030" name="customerId">
-				<table_ref uuid="41303133303030303030303030303030" name="Orders"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303031303030313030303030303030" name="id">
-				<table_ref uuid="41303031303030303030303030303030" name="Customers"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303133303030363030303030303030" name_Nto1="shipper" name_1toN="shipperOrders" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303133303030363030303030303030" name="shipperId">
-				<table_ref uuid="41303133303030303030303030303030" name="Orders"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303033303030313030303030303030" name="id">
-				<table_ref uuid="41303033303030303030303030303030" name="Shippers"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303133303031393030303030303030" name_Nto1="taxStatus" name_1toN="taxStatusOrders" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303133303031393030303030303030" name="taxStatusId">
-				<table_ref uuid="41303133303030303030303030303030" name="Orders"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303131303030313030303030303030" name="id">
-				<table_ref uuid="41303131303030303030303030303030" name="OrdersTaxStatus"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303133303032303030303030303030" name_Nto1="status" name_1toN="statusOrders" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303133303032303030303030303030" name="statusId">
-				<table_ref uuid="41303133303030303030303030303030" name="Orders"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303130303030313030303030303030" name="statusId">
-				<table_ref uuid="41303130303030303030303030303030" name="OrdersStatus"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303134303030323030303030303030" name_Nto1="order" name_1toN="orderOrderDetails" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303134303030323030303030303030" name="orderId">
-				<table_ref uuid="41303134303030303030303030303030" name="OrderDetails"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303133303030313030303030303030" name="orderId">
-				<table_ref uuid="41303133303030303030303030303030" name="Orders"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303134303030333030303030303030" name_Nto1="product" name_1toN="productOrderDetails" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303134303030333030303030303030" name="productId">
-				<table_ref uuid="41303134303030303030303030303030" name="OrderDetails"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303038303030313030303030303030" name="id">
-				<table_ref uuid="41303038303030303030303030303030" name="Products"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303134303030373030303030303030" name_Nto1="status" name_1toN="statusOrderDetails" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303134303030373030303030303030" name="statusId">
-				<table_ref uuid="41303134303030303030303030303030" name="OrderDetails"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303132303030313030303030303030" name="statusId">
-				<table_ref uuid="41303132303030303030303030303030" name="OrderDetailsStatus"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303134303030393030303030303030" name_Nto1="purchaseOrder" name_1toN="purchaseOrderOrderDetails" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303134303030393030303030303030" name="purchaseOrderId">
-				<table_ref uuid="41303134303030303030303030303030" name="OrderDetails"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303137303030313030303030303030" name="purchaseOrderId">
-				<table_ref uuid="41303137303030303030303030303030" name="PurchaseOrders"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303134303031303030303030303030" name_Nto1="inventoryTransaction" name_1toN="inventoryTransactionOrderDetails" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303134303031303030303030303030" name="inventoryId">
-				<table_ref uuid="41303134303030303030303030303030" name="OrderDetails"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303039303030313030303030303030" name="transactionId">
-				<table_ref uuid="41303039303030303030303030303030" name="InventoryTransactions"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303135303030323030303030303030" name_Nto1="order" name_1toN="orderInvoices" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303135303030323030303030303030" name="orderId">
-				<table_ref uuid="41303135303030303030303030303030" name="Invoices"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303133303030313030303030303030" name="orderId">
-				<table_ref uuid="41303133303030303030303030303030" name="Orders"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303137303030323030303030303030" name_Nto1="supplier" name_1toN="supplierPurchaseOrders" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303137303030323030303030303030" name="supplierId">
-				<table_ref uuid="41303137303030303030303030303030" name="PurchaseOrders"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303034303030313030303030303030" name="id">
-				<table_ref uuid="41303034303030303030303030303030" name="Suppliers"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303137303030333030303030303030" name_Nto1="createdBy" name_1toN="createdByPurchaseOrders" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303137303030333030303030303030" name="createdById">
-				<table_ref uuid="41303137303030303030303030303030" name="PurchaseOrders"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303032303030313030303030303030" name="id">
-				<table_ref uuid="41303032303030303030303030303030" name="Employees"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303137303030363030303030303030" name_Nto1="status" name_1toN="statusPurchaseOrders" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303137303030363030303030303030" name="statusId">
-				<table_ref uuid="41303137303030303030303030303030" name="PurchaseOrders"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303136303030313030303030303030" name="statusId">
-				<table_ref uuid="41303136303030303030303030303030" name="PurchaseOrderStatus"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303137303031343030303030303030" name_Nto1="approvedBy" name_1toN="approvedByPurchaseOrders" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303137303031343030303030303030" name="approvedById">
-				<table_ref uuid="41303137303030303030303030303030" name="PurchaseOrders"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303032303030313030303030303030" name="id">
-				<table_ref uuid="41303032303030303030303030303030" name="Employees"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303137303031363030303030303030" name_Nto1="submittedBy" name_1toN="submittedByPurchaseOrders" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303137303031363030303030303030" name="submittedById">
-				<table_ref uuid="41303137303030303030303030303030" name="PurchaseOrders"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303032303030313030303030303030" name="id">
-				<table_ref uuid="41303032303030303030303030303030" name="Employees"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303138303030323030303030303030" name_Nto1="purchaseOrder" name_1toN="purchaseOrderPurchaseOrderDetails" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303138303030323030303030303030" name="purchaseOrderId">
-				<table_ref uuid="41303138303030303030303030303030" name="PurchaseOrderDetails"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303137303030313030303030303030" name="purchaseOrderId">
-				<table_ref uuid="41303137303030303030303030303030" name="PurchaseOrders"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303138303030333030303030303030" name_Nto1="product" name_1toN="productPurchaseOrderDetails" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303138303030333030303030303030" name="productId">
-				<table_ref uuid="41303138303030303030303030303030" name="PurchaseOrderDetails"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303038303030313030303030303030" name="id">
-				<table_ref uuid="41303038303030303030303030303030" name="Products"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<relation uuid="44303138303030383030303030303030" name_Nto1="inventoryTransaction" name_1toN="inventoryTransactionPurchaseOrderDetails" state="1" integrity="reject">
-		<related_field kind="source">
-			<field_ref uuid="46303138303030383030303030303030" name="inventoryId">
-				<table_ref uuid="41303138303030303030303030303030" name="PurchaseOrderDetails"/>
-			</field_ref>
-		</related_field>
-		<related_field kind="destination">
-			<field_ref uuid="46303039303030313030303030303030" name="transactionId">
-				<table_ref uuid="41303039303030303030303030303030" name="InventoryTransactions"/>
-			</field_ref>
-		</related_field>
-	</relation>
-	<index kind="regular" unique_keys="true" uuid="43303031393030313030303030303030" type="7">
-		<field_ref uuid="46303031303030313030303030303030" name="id">
-			<table_ref uuid="41303031303030303030303030303030" name="Customers"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="43303032393030323030303030303030" type="7">
-		<field_ref uuid="46303032303030313030303030303030" name="id">
-			<table_ref uuid="41303032303030303030303030303030" name="Employees"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="43303033393030333030303030303030" type="7">
-		<field_ref uuid="46303033303030313030303030303030" name="id">
-			<table_ref uuid="41303033303030303030303030303030" name="Shippers"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="43303034393030343030303030303030" type="7">
-		<field_ref uuid="46303034303030313030303030303030" name="id">
-			<table_ref uuid="41303034303030303030303030303030" name="Suppliers"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="43303035393030353030303030303030" type="7">
-		<field_ref uuid="46303035303030313030303030303030" name="privilegeId">
-			<table_ref uuid="41303035303030303030303030303030" name="Privileges"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="43303036393030363030303030303030" type="7">
-		<field_ref uuid="46303036303030313030303030303030" name="id">
-			<table_ref uuid="41303036303030303030303030303030" name="EmployeePrivileges"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303036393130373030303030303030" type="3">
-		<field_ref uuid="46303036303030323030303030303030" name="employeeId">
-			<table_ref uuid="41303036303030303030303030303030" name="EmployeePrivileges"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303036393130383030303030303030" type="3">
-		<field_ref uuid="46303036303030333030303030303030" name="privilegeId">
-			<table_ref uuid="41303036303030303030303030303030" name="EmployeePrivileges"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="43303036393939393030303030303030" type="1">
-		<field_ref uuid="46303036303030323030303030303030" name="employeeId">
-			<table_ref uuid="41303036303030303030303030303030" name="EmployeePrivileges"/>
-		</field_ref>
-		<field_ref uuid="46303036303030333030303030303030" name="privilegeId">
-			<table_ref uuid="41303036303030303030303030303030" name="EmployeePrivileges"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="43303037393030393030303030303030" type="7">
-		<field_ref uuid="46303037303030313030303030303030" name="id">
-			<table_ref uuid="41303037303030303030303030303030" name="InventoryTransactionTypes"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="43303038393031303030303030303030" type="7">
-		<field_ref uuid="46303038303030313030303030303030" name="id">
-			<table_ref uuid="41303038303030303030303030303030" name="Products"/>
-		</field_ref>
-	</index>
-	<index kind="keywords" uuid="43303038393530303030303030303030" type="7">
-		<field_ref uuid="46303038303030333030303030303030" name="productName">
-			<table_ref uuid="41303038303030303030303030303030" name="Products"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="43303039393031313030303030303030" type="7">
-		<field_ref uuid="46303039303030313030303030303030" name="transactionId">
-			<table_ref uuid="41303039303030303030303030303030" name="InventoryTransactions"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303039393131323030303030303030" type="3">
-		<field_ref uuid="46303039303030323030303030303030" name="transactionType">
-			<table_ref uuid="41303039303030303030303030303030" name="InventoryTransactions"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303039393131333030303030303030" type="3">
-		<field_ref uuid="46303039303030353030303030303030" name="productId">
-			<table_ref uuid="41303039303030303030303030303030" name="InventoryTransactions"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303039393131343030303030303030" type="3">
-		<field_ref uuid="46303039303030373030303030303030" name="purchaseOrderId">
-			<table_ref uuid="41303039303030303030303030303030" name="InventoryTransactions"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303039393131353030303030303030" type="3">
-		<field_ref uuid="46303039303030383030303030303030" name="customerOrderId">
-			<table_ref uuid="41303039303030303030303030303030" name="InventoryTransactions"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="43303130393031363030303030303030" type="7">
-		<field_ref uuid="46303130303030313030303030303030" name="statusId">
-			<table_ref uuid="41303130303030303030303030303030" name="OrdersStatus"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="43303131393031373030303030303030" type="7">
-		<field_ref uuid="46303131303030313030303030303030" name="id">
-			<table_ref uuid="41303131303030303030303030303030" name="OrdersTaxStatus"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="43303132393031383030303030303030" type="7">
-		<field_ref uuid="46303132303030313030303030303030" name="statusId">
-			<table_ref uuid="41303132303030303030303030303030" name="OrderDetailsStatus"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="43303133393031393030303030303030" type="7">
-		<field_ref uuid="46303133303030313030303030303030" name="orderId">
-			<table_ref uuid="41303133303030303030303030303030" name="Orders"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303133393132303030303030303030" type="3">
-		<field_ref uuid="46303133303030323030303030303030" name="employeeId">
-			<table_ref uuid="41303133303030303030303030303030" name="Orders"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303133393132313030303030303030" type="3">
-		<field_ref uuid="46303133303030333030303030303030" name="customerId">
-			<table_ref uuid="41303133303030303030303030303030" name="Orders"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303133393132323030303030303030" type="3">
-		<field_ref uuid="46303133303030363030303030303030" name="shipperId">
-			<table_ref uuid="41303133303030303030303030303030" name="Orders"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303133393132333030303030303030" type="3">
-		<field_ref uuid="46303133303031393030303030303030" name="taxStatusId">
-			<table_ref uuid="41303133303030303030303030303030" name="Orders"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303133393132343030303030303030" type="3">
-		<field_ref uuid="46303133303032303030303030303030" name="statusId">
-			<table_ref uuid="41303133303030303030303030303030" name="Orders"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="43303134393032353030303030303030" type="7">
-		<field_ref uuid="46303134303030313030303030303030" name="id">
-			<table_ref uuid="41303134303030303030303030303030" name="OrderDetails"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303134393132363030303030303030" type="3">
-		<field_ref uuid="46303134303030323030303030303030" name="orderId">
-			<table_ref uuid="41303134303030303030303030303030" name="OrderDetails"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303134393132373030303030303030" type="3">
-		<field_ref uuid="46303134303030333030303030303030" name="productId">
-			<table_ref uuid="41303134303030303030303030303030" name="OrderDetails"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303134393132383030303030303030" type="3">
-		<field_ref uuid="46303134303030373030303030303030" name="statusId">
-			<table_ref uuid="41303134303030303030303030303030" name="OrderDetails"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303134393132393030303030303030" type="3">
-		<field_ref uuid="46303134303030393030303030303030" name="purchaseOrderId">
-			<table_ref uuid="41303134303030303030303030303030" name="OrderDetails"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303134393133303030303030303030" type="3">
-		<field_ref uuid="46303134303031303030303030303030" name="inventoryId">
-			<table_ref uuid="41303134303030303030303030303030" name="OrderDetails"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="43303135393033313030303030303030" type="7">
-		<field_ref uuid="46303135303030313030303030303030" name="invoiceId">
-			<table_ref uuid="41303135303030303030303030303030" name="Invoices"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303135393133323030303030303030" type="3">
-		<field_ref uuid="46303135303030323030303030303030" name="orderId">
-			<table_ref uuid="41303135303030303030303030303030" name="Invoices"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="43303136393033333030303030303030" type="7">
-		<field_ref uuid="46303136303030313030303030303030" name="statusId">
-			<table_ref uuid="41303136303030303030303030303030" name="PurchaseOrderStatus"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="43303137393033343030303030303030" type="7">
-		<field_ref uuid="46303137303030313030303030303030" name="purchaseOrderId">
-			<table_ref uuid="41303137303030303030303030303030" name="PurchaseOrders"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303137393133353030303030303030" type="3">
-		<field_ref uuid="46303137303030323030303030303030" name="supplierId">
-			<table_ref uuid="41303137303030303030303030303030" name="PurchaseOrders"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303137393133363030303030303030" type="3">
-		<field_ref uuid="46303137303030333030303030303030" name="createdById">
-			<table_ref uuid="41303137303030303030303030303030" name="PurchaseOrders"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303137393133373030303030303030" type="3">
-		<field_ref uuid="46303137303030363030303030303030" name="statusId">
-			<table_ref uuid="41303137303030303030303030303030" name="PurchaseOrders"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303137393133383030303030303030" type="3">
-		<field_ref uuid="46303137303031343030303030303030" name="approvedById">
-			<table_ref uuid="41303137303030303030303030303030" name="PurchaseOrders"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303137393133393030303030303030" type="3">
-		<field_ref uuid="46303137303031363030303030303030" name="submittedById">
-			<table_ref uuid="41303137303030303030303030303030" name="PurchaseOrders"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="43303138393034303030303030303030" type="7">
-		<field_ref uuid="46303138303030313030303030303030" name="id">
-			<table_ref uuid="41303138303030303030303030303030" name="PurchaseOrderDetails"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303138393134313030303030303030" type="3">
-		<field_ref uuid="46303138303030323030303030303030" name="purchaseOrderId">
-			<table_ref uuid="41303138303030303030303030303030" name="PurchaseOrderDetails"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303138393134323030303030303030" type="3">
-		<field_ref uuid="46303138303030333030303030303030" name="productId">
-			<table_ref uuid="41303138303030303030303030303030" name="PurchaseOrderDetails"/>
-		</field_ref>
-	</index>
-	<index kind="regular" uuid="43303138393134333030303030303030" type="3">
-		<field_ref uuid="46303138303030383030303030303030" name="inventoryId">
-			<table_ref uuid="41303138303030303030303030303030" name="PurchaseOrderDetails"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="43303139393034343030303030303030" type="7">
-		<field_ref uuid="46303139303030313030303030303030" name="id">
-			<table_ref uuid="41303139303030303030303030303030" name="SalesReports"/>
-		</field_ref>
-	</index>
-	<index kind="regular" unique_keys="true" uuid="43303230393034353030303030303030" type="7">
-		<field_ref uuid="46303230303030313030303030303030" name="stringId">
-			<table_ref uuid="41303230303030303030303030303030" name="Strings"/>
-		</field_ref>
-	</index>
-	<base_extra>
-		<journal_file journal_file_enabled="false"/>
-	</base_extra>
+<base name="JETDB_Northwind" uuid="B00000000000000000000000000000" collation_locale="en-us">
+  <schema name="DEFAULT_SCHEMA"/>
+  <table name="Customers" uuid="A00100000000000000000000000000" id="1">
+    <field name="id" uuid="F00100010000000000000000000000" type="4" id="1" unique="true" not_null="true"/>
+    <field name="company" uuid="F00100020000000000000000000000" type="10" id="2" limiting_length="255"/>
+    <field name="lastName" uuid="F00100030000000000000000000000" type="10" id="3" limiting_length="255"/>
+    <field name="firstName" uuid="F00100040000000000000000000000" type="10" id="4" limiting_length="255"/>
+    <field name="email" uuid="F00100050000000000000000000000" type="10" id="5" limiting_length="255"/>
+    <field name="jobTitle" uuid="F00100060000000000000000000000" type="10" id="6" limiting_length="255"/>
+    <field name="businessPhone" uuid="F00100070000000000000000000000" type="10" id="7" limiting_length="255"/>
+    <field name="homePhone" uuid="F00100080000000000000000000000" type="10" id="8" limiting_length="255"/>
+    <field name="mobilePhone" uuid="F00100090000000000000000000000" type="10" id="9" limiting_length="255"/>
+    <field name="faxNumber" uuid="F00100100000000000000000000000" type="10" id="10" limiting_length="255"/>
+    <field name="address" uuid="F00100110000000000000000000000" type="10" id="11" limiting_length="255"/>
+    <field name="city" uuid="F00100120000000000000000000000" type="10" id="12" limiting_length="255"/>
+    <field name="state" uuid="F00100130000000000000000000000" type="10" id="13" limiting_length="255"/>
+    <field name="zip" uuid="F00100140000000000000000000000" type="10" id="14" limiting_length="255"/>
+    <field name="country" uuid="F00100150000000000000000000000" type="10" id="15" limiting_length="255"/>
+    <field name="webPage" uuid="F00100160000000000000000000000" type="14" id="16"/>
+    <field name="notes" uuid="F00100170000000000000000000000" type="14" id="17"/>
+    <primary_key field_name="id" field_uuid="F00100010000000000000000000000"/>
+  </table>
+  <table name="Employees" uuid="A00200000000000000000000000000" id="2">
+    <field name="id" uuid="F00200010000000000000000000000" type="4" id="1" unique="true" not_null="true"/>
+    <field name="company" uuid="F00200020000000000000000000000" type="10" id="2" limiting_length="255"/>
+    <field name="lastName" uuid="F00200030000000000000000000000" type="10" id="3" limiting_length="255"/>
+    <field name="firstName" uuid="F00200040000000000000000000000" type="10" id="4" limiting_length="255"/>
+    <field name="email" uuid="F00200050000000000000000000000" type="10" id="5" limiting_length="255"/>
+    <field name="jobTitle" uuid="F00200060000000000000000000000" type="10" id="6" limiting_length="255"/>
+    <field name="businessPhone" uuid="F00200070000000000000000000000" type="10" id="7" limiting_length="255"/>
+    <field name="homePhone" uuid="F00200080000000000000000000000" type="10" id="8" limiting_length="255"/>
+    <field name="mobilePhone" uuid="F00200090000000000000000000000" type="10" id="9" limiting_length="255"/>
+    <field name="faxNumber" uuid="F00200100000000000000000000000" type="10" id="10" limiting_length="255"/>
+    <field name="address" uuid="F00200110000000000000000000000" type="10" id="11" limiting_length="255"/>
+    <field name="city" uuid="F00200120000000000000000000000" type="10" id="12" limiting_length="255"/>
+    <field name="state" uuid="F00200130000000000000000000000" type="10" id="13" limiting_length="255"/>
+    <field name="zip" uuid="F00200140000000000000000000000" type="10" id="14" limiting_length="255"/>
+    <field name="country" uuid="F00200150000000000000000000000" type="10" id="15" limiting_length="255"/>
+    <field name="webPage" uuid="F00200160000000000000000000000" type="14" id="16"/>
+    <field name="notes" uuid="F00200170000000000000000000000" type="14" id="17"/>
+    <primary_key field_name="id" field_uuid="F00200010000000000000000000000"/>
+  </table>
+  <table name="Shippers" uuid="A00300000000000000000000000000" id="3">
+    <field name="id" uuid="F00300010000000000000000000000" type="4" id="1" unique="true" not_null="true"/>
+    <field name="company" uuid="F00300020000000000000000000000" type="10" id="2" limiting_length="255"/>
+    <field name="lastName" uuid="F00300030000000000000000000000" type="10" id="3" limiting_length="255"/>
+    <field name="firstName" uuid="F00300040000000000000000000000" type="10" id="4" limiting_length="255"/>
+    <field name="email" uuid="F00300050000000000000000000000" type="10" id="5" limiting_length="255"/>
+    <field name="jobTitle" uuid="F00300060000000000000000000000" type="10" id="6" limiting_length="255"/>
+    <field name="businessPhone" uuid="F00300070000000000000000000000" type="10" id="7" limiting_length="255"/>
+    <field name="homePhone" uuid="F00300080000000000000000000000" type="10" id="8" limiting_length="255"/>
+    <field name="mobilePhone" uuid="F00300090000000000000000000000" type="10" id="9" limiting_length="255"/>
+    <field name="faxNumber" uuid="F00300100000000000000000000000" type="10" id="10" limiting_length="255"/>
+    <field name="address" uuid="F00300110000000000000000000000" type="10" id="11" limiting_length="255"/>
+    <field name="city" uuid="F00300120000000000000000000000" type="10" id="12" limiting_length="255"/>
+    <field name="state" uuid="F00300130000000000000000000000" type="10" id="13" limiting_length="255"/>
+    <field name="zip" uuid="F00300140000000000000000000000" type="10" id="14" limiting_length="255"/>
+    <field name="country" uuid="F00300150000000000000000000000" type="10" id="15" limiting_length="255"/>
+    <field name="webPage" uuid="F00300160000000000000000000000" type="14" id="16"/>
+    <field name="notes" uuid="F00300170000000000000000000000" type="14" id="17"/>
+    <primary_key field_name="id" field_uuid="F00300010000000000000000000000"/>
+  </table>
+  <table name="Suppliers" uuid="A00400000000000000000000000000" id="4">
+    <field name="id" uuid="F00400010000000000000000000000" type="4" id="1" unique="true" not_null="true"/>
+    <field name="company" uuid="F00400020000000000000000000000" type="10" id="2" limiting_length="255"/>
+    <field name="lastName" uuid="F00400030000000000000000000000" type="10" id="3" limiting_length="255"/>
+    <field name="firstName" uuid="F00400040000000000000000000000" type="10" id="4" limiting_length="255"/>
+    <field name="email" uuid="F00400050000000000000000000000" type="10" id="5" limiting_length="255"/>
+    <field name="jobTitle" uuid="F00400060000000000000000000000" type="10" id="6" limiting_length="255"/>
+    <field name="businessPhone" uuid="F00400070000000000000000000000" type="10" id="7" limiting_length="255"/>
+    <field name="homePhone" uuid="F00400080000000000000000000000" type="10" id="8" limiting_length="255"/>
+    <field name="mobilePhone" uuid="F00400090000000000000000000000" type="10" id="9" limiting_length="255"/>
+    <field name="faxNumber" uuid="F00400100000000000000000000000" type="10" id="10" limiting_length="255"/>
+    <field name="address" uuid="F00400110000000000000000000000" type="10" id="11" limiting_length="255"/>
+    <field name="city" uuid="F00400120000000000000000000000" type="10" id="12" limiting_length="255"/>
+    <field name="state" uuid="F00400130000000000000000000000" type="10" id="13" limiting_length="255"/>
+    <field name="zip" uuid="F00400140000000000000000000000" type="10" id="14" limiting_length="255"/>
+    <field name="country" uuid="F00400150000000000000000000000" type="10" id="15" limiting_length="255"/>
+    <field name="webPage" uuid="F00400160000000000000000000000" type="14" id="16"/>
+    <field name="notes" uuid="F00400170000000000000000000000" type="14" id="17"/>
+    <primary_key field_name="id" field_uuid="F00400010000000000000000000000"/>
+  </table>
+  <table name="Privileges" uuid="A00500000000000000000000000000" id="5">
+    <field name="privilegeId" uuid="F00500010000000000000000000000" type="4" id="1" unique="true" not_null="true"/>
+    <field name="privilegeName" uuid="F00500020000000000000000000000" type="10" id="2" limiting_length="255"/>
+    <primary_key field_name="privilegeId" field_uuid="F00500010000000000000000000000"/>
+  </table>
+  <table name="EmployeePrivileges" uuid="A00600000000000000000000000000" id="6">
+    <field name="id" uuid="F00600010000000000000000000000" type="4" id="1" unique="true" not_null="true" autosequence="true"/>
+    <field name="employeeId" uuid="F00600020000000000000000000000" type="4" id="2"/>
+    <field name="privilegeId" uuid="F00600030000000000000000000000" type="4" id="3"/>
+    <primary_key field_name="id" field_uuid="F00600010000000000000000000000"/>
+  </table>
+  <table name="InventoryTransactionTypes" uuid="A00700000000000000000000000000" id="7">
+    <field name="id" uuid="F00700010000000000000000000000" type="4" id="1" unique="true" not_null="true"/>
+    <field name="typeName" uuid="F00700020000000000000000000000" type="10" id="2" limiting_length="255"/>
+    <primary_key field_name="id" field_uuid="F00700010000000000000000000000"/>
+  </table>
+  <table name="Products" uuid="A00800000000000000000000000000" id="8">
+    <field name="id" uuid="F00800010000000000000000000000" type="4" id="1" unique="true" not_null="true"/>
+    <field name="productCode" uuid="F00800020000000000000000000000" type="10" id="2" limiting_length="255"/>
+    <field name="productName" uuid="F00800030000000000000000000000" type="10" id="3" limiting_length="255"/>
+    <field name="description" uuid="F00800040000000000000000000000" type="14" id="4"/>
+    <field name="standardCost" uuid="F00800050000000000000000000000" type="6" id="5"/>
+    <field name="listPrice" uuid="F00800060000000000000000000000" type="6" id="6"/>
+    <field name="reorderLevel" uuid="F00800070000000000000000000000" type="4" id="7"/>
+    <field name="targetLevel" uuid="F00800080000000000000000000000" type="4" id="8"/>
+    <field name="quantityPerUnit" uuid="F00800090000000000000000000000" type="10" id="9" limiting_length="255"/>
+    <field name="discontinued" uuid="F00800100000000000000000000000" type="1" id="10"/>
+    <field name="minReorderQuantity" uuid="F00800110000000000000000000000" type="4" id="11"/>
+    <field name="category" uuid="F00800120000000000000000000000" type="10" id="12" limiting_length="255"/>
+    <primary_key field_name="id" field_uuid="F00800010000000000000000000000"/>
+  </table>
+  <table name="InventoryTransactions" uuid="A00900000000000000000000000000" id="9">
+    <field name="transactionId" uuid="F00900010000000000000000000000" type="4" id="1" unique="true" not_null="true"/>
+    <field name="transactionType" uuid="F00900020000000000000000000000" type="4" id="2"/>
+    <field name="createdDate" uuid="F00900030000000000000000000000" type="8" id="3"/>
+    <field name="modifiedDate" uuid="F00900040000000000000000000000" type="8" id="4"/>
+    <field name="productId" uuid="F00900050000000000000000000000" type="4" id="5"/>
+    <field name="quantity" uuid="F00900060000000000000000000000" type="6" id="6"/>
+    <field name="purchaseOrderId" uuid="F00900070000000000000000000000" type="4" id="7"/>
+    <field name="customerOrderId" uuid="F00900080000000000000000000000" type="4" id="8"/>
+    <field name="comments" uuid="F00900090000000000000000000000" type="14" id="9"/>
+    <primary_key field_name="transactionId" field_uuid="F00900010000000000000000000000"/>
+  </table>
+  <table name="OrdersStatus" uuid="A01000000000000000000000000000" id="10">
+    <field name="statusId" uuid="F01000010000000000000000000000" type="4" id="1" unique="true" not_null="true"/>
+    <field name="statusName" uuid="F01000020000000000000000000000" type="10" id="2" limiting_length="255"/>
+    <primary_key field_name="statusId" field_uuid="F01000010000000000000000000000"/>
+  </table>
+  <table name="OrdersTaxStatus" uuid="A01100000000000000000000000000" id="11">
+    <field name="id" uuid="F01100010000000000000000000000" type="4" id="1" unique="true" not_null="true"/>
+    <field name="taxStatusName" uuid="F01100020000000000000000000000" type="10" id="2" limiting_length="255"/>
+    <primary_key field_name="id" field_uuid="F01100010000000000000000000000"/>
+  </table>
+  <table name="OrderDetailsStatus" uuid="A01200000000000000000000000000" id="12">
+    <field name="statusId" uuid="F01200010000000000000000000000" type="4" id="1" unique="true" not_null="true"/>
+    <field name="statusName" uuid="F01200020000000000000000000000" type="10" id="2" limiting_length="255"/>
+    <primary_key field_name="statusId" field_uuid="F01200010000000000000000000000"/>
+  </table>
+  <table name="Orders" uuid="A01300000000000000000000000000" id="13">
+    <field name="orderId" uuid="F01300010000000000000000000000" type="4" id="1" unique="true" not_null="true"/>
+    <field name="employeeId" uuid="F01300020000000000000000000000" type="4" id="2"/>
+    <field name="customerId" uuid="F01300030000000000000000000000" type="4" id="3"/>
+    <field name="orderDate" uuid="F01300040000000000000000000000" type="8" id="4"/>
+    <field name="shippedDate" uuid="F01300050000000000000000000000" type="8" id="5"/>
+    <field name="shipperId" uuid="F01300060000000000000000000000" type="4" id="6"/>
+    <field name="shipName" uuid="F01300070000000000000000000000" type="10" id="7" limiting_length="255"/>
+    <field name="shipAddress" uuid="F01300080000000000000000000000" type="10" id="8" limiting_length="255"/>
+    <field name="shipCity" uuid="F01300090000000000000000000000" type="10" id="9" limiting_length="255"/>
+    <field name="shipState" uuid="F01300100000000000000000000000" type="10" id="10" limiting_length="255"/>
+    <field name="shipZip" uuid="F01300110000000000000000000000" type="10" id="11" limiting_length="255"/>
+    <field name="shipCountry" uuid="F01300120000000000000000000000" type="10" id="12" limiting_length="255"/>
+    <field name="shippingFee" uuid="F01300130000000000000000000000" type="6" id="13"/>
+    <field name="taxes" uuid="F01300140000000000000000000000" type="6" id="14"/>
+    <field name="paymentType" uuid="F01300150000000000000000000000" type="10" id="15" limiting_length="255"/>
+    <field name="paidDate" uuid="F01300160000000000000000000000" type="8" id="16"/>
+    <field name="notes" uuid="F01300170000000000000000000000" type="14" id="17"/>
+    <field name="taxRate" uuid="F01300180000000000000000000000" type="6" id="18"/>
+    <field name="taxStatusId" uuid="F01300190000000000000000000000" type="4" id="19"/>
+    <field name="statusId" uuid="F01300200000000000000000000000" type="4" id="20"/>
+    <primary_key field_name="orderId" field_uuid="F01300010000000000000000000000"/>
+  </table>
+  <table name="OrderDetails" uuid="A01400000000000000000000000000" id="14">
+    <field name="id" uuid="F01400010000000000000000000000" type="4" id="1" unique="true" not_null="true"/>
+    <field name="orderId" uuid="F01400020000000000000000000000" type="4" id="2"/>
+    <field name="productId" uuid="F01400030000000000000000000000" type="4" id="3"/>
+    <field name="quantity" uuid="F01400040000000000000000000000" type="6" id="4"/>
+    <field name="unitPrice" uuid="F01400050000000000000000000000" type="6" id="5"/>
+    <field name="discount" uuid="F01400060000000000000000000000" type="6" id="6"/>
+    <field name="statusId" uuid="F01400070000000000000000000000" type="4" id="7"/>
+    <field name="dateAllocated" uuid="F01400080000000000000000000000" type="8" id="8"/>
+    <field name="purchaseOrderId" uuid="F01400090000000000000000000000" type="4" id="9"/>
+    <field name="inventoryId" uuid="F01400100000000000000000000000" type="4" id="10"/>
+    <primary_key field_name="id" field_uuid="F01400010000000000000000000000"/>
+  </table>
+  <table name="Invoices" uuid="A01500000000000000000000000000" id="15">
+    <field name="invoiceId" uuid="F01500010000000000000000000000" type="4" id="1" unique="true" not_null="true"/>
+    <field name="orderId" uuid="F01500020000000000000000000000" type="4" id="2"/>
+    <field name="invoiceDate" uuid="F01500030000000000000000000000" type="8" id="3"/>
+    <field name="dueDate" uuid="F01500040000000000000000000000" type="8" id="4"/>
+    <field name="tax" uuid="F01500050000000000000000000000" type="6" id="5"/>
+    <field name="shipping" uuid="F01500060000000000000000000000" type="6" id="6"/>
+    <field name="amountDue" uuid="F01500070000000000000000000000" type="6" id="7"/>
+    <primary_key field_name="invoiceId" field_uuid="F01500010000000000000000000000"/>
+  </table>
+  <table name="PurchaseOrderStatus" uuid="A01600000000000000000000000000" id="16">
+    <field name="statusId" uuid="F01600010000000000000000000000" type="4" id="1" unique="true" not_null="true"/>
+    <field name="status" uuid="F01600020000000000000000000000" type="10" id="2" limiting_length="255"/>
+    <primary_key field_name="statusId" field_uuid="F01600010000000000000000000000"/>
+  </table>
+  <table name="PurchaseOrders" uuid="A01700000000000000000000000000" id="17">
+    <field name="purchaseOrderId" uuid="F01700010000000000000000000000" type="4" id="1" unique="true" not_null="true"/>
+    <field name="supplierId" uuid="F01700020000000000000000000000" type="4" id="2"/>
+    <field name="createdById" uuid="F01700030000000000000000000000" type="4" id="3"/>
+    <field name="submittedDate" uuid="F01700040000000000000000000000" type="8" id="4"/>
+    <field name="creationDate" uuid="F01700050000000000000000000000" type="8" id="5"/>
+    <field name="statusId" uuid="F01700060000000000000000000000" type="4" id="6"/>
+    <field name="expectedDate" uuid="F01700070000000000000000000000" type="8" id="7"/>
+    <field name="shippingFee" uuid="F01700080000000000000000000000" type="6" id="8"/>
+    <field name="taxes" uuid="F01700090000000000000000000000" type="6" id="9"/>
+    <field name="paymentDate" uuid="F01700100000000000000000000000" type="8" id="10"/>
+    <field name="paymentAmount" uuid="F01700110000000000000000000000" type="6" id="11"/>
+    <field name="paymentMethod" uuid="F01700120000000000000000000000" type="10" id="12" limiting_length="255"/>
+    <field name="notes" uuid="F01700130000000000000000000000" type="14" id="13"/>
+    <field name="approvedById" uuid="F01700140000000000000000000000" type="4" id="14"/>
+    <field name="approvedDate" uuid="F01700150000000000000000000000" type="8" id="15"/>
+    <field name="submittedById" uuid="F01700160000000000000000000000" type="4" id="16"/>
+    <primary_key field_name="purchaseOrderId" field_uuid="F01700010000000000000000000000"/>
+  </table>
+  <table name="PurchaseOrderDetails" uuid="A01800000000000000000000000000" id="18">
+    <field name="id" uuid="F01800010000000000000000000000" type="4" id="1" unique="true" not_null="true"/>
+    <field name="purchaseOrderId" uuid="F01800020000000000000000000000" type="4" id="2"/>
+    <field name="productId" uuid="F01800030000000000000000000000" type="4" id="3"/>
+    <field name="quantity" uuid="F01800040000000000000000000000" type="6" id="4"/>
+    <field name="unitCost" uuid="F01800050000000000000000000000" type="6" id="5"/>
+    <field name="dateReceived" uuid="F01800060000000000000000000000" type="8" id="6"/>
+    <field name="postedToInventory" uuid="F01800070000000000000000000000" type="1" id="7"/>
+    <field name="inventoryId" uuid="F01800080000000000000000000000" type="4" id="8"/>
+    <primary_key field_name="id" field_uuid="F01800010000000000000000000000"/>
+  </table>
+  <table name="SalesReports" uuid="A01900000000000000000000000000" id="19">
+    <field name="id" uuid="F01900010000000000000000000000" type="4" id="1" unique="true" not_null="true" autosequence="true"/>
+    <field name="groupBy" uuid="F01900020000000000000000000000" type="10" id="2" limiting_length="255"/>
+    <field name="display" uuid="F01900030000000000000000000000" type="10" id="3" limiting_length="255"/>
+    <field name="title" uuid="F01900040000000000000000000000" type="10" id="4" limiting_length="255"/>
+    <field name="filterRowSource" uuid="F01900050000000000000000000000" type="14" id="5"/>
+    <field name="isDefault" uuid="F01900060000000000000000000000" type="1" id="6"/>
+    <primary_key field_name="id" field_uuid="F01900010000000000000000000000"/>
+  </table>
+  <table name="Strings" uuid="A02000000000000000000000000000" id="20">
+    <field name="stringId" uuid="F02000010000000000000000000000" type="4" id="1" unique="true" not_null="true"/>
+    <field name="stringData" uuid="F02000020000000000000000000000" type="14" id="2"/>
+    <primary_key field_name="stringId" field_uuid="F02000010000000000000000000000"/>
+  </table>
+  <relation name_Nto1="employee" name_1toN="employeeEmployeePrivileges" uuid="D00600020000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F00600020000000000000000000000" name="employeeId"><table_ref uuid="A00600000000000000000000000000" name="EmployeePrivileges"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F00200010000000000000000000000" name="id"><table_ref uuid="A00200000000000000000000000000" name="Employees"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="privilege" name_1toN="privilegeEmployeePrivileges" uuid="D00600030000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F00600030000000000000000000000" name="privilegeId"><table_ref uuid="A00600000000000000000000000000" name="EmployeePrivileges"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F00500010000000000000000000000" name="privilegeId"><table_ref uuid="A00500000000000000000000000000" name="Privileges"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="transactionType" name_1toN="transactionTypeInventoryTransactions" uuid="D00900020000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F00900020000000000000000000000" name="transactionType"><table_ref uuid="A00900000000000000000000000000" name="InventoryTransactions"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F00700010000000000000000000000" name="id"><table_ref uuid="A00700000000000000000000000000" name="InventoryTransactionTypes"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="product" name_1toN="productInventoryTransactions" uuid="D00900050000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F00900050000000000000000000000" name="productId"><table_ref uuid="A00900000000000000000000000000" name="InventoryTransactions"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F00800010000000000000000000000" name="id"><table_ref uuid="A00800000000000000000000000000" name="Products"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="purchaseOrder" name_1toN="purchaseOrderInventoryTransactions" uuid="D00900070000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F00900070000000000000000000000" name="purchaseOrderId"><table_ref uuid="A00900000000000000000000000000" name="InventoryTransactions"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F01700010000000000000000000000" name="purchaseOrderId"><table_ref uuid="A01700000000000000000000000000" name="PurchaseOrders"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="customerOrder" name_1toN="customerOrderInventoryTransactions" uuid="D00900080000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F00900080000000000000000000000" name="customerOrderId"><table_ref uuid="A00900000000000000000000000000" name="InventoryTransactions"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F01300010000000000000000000000" name="orderId"><table_ref uuid="A01300000000000000000000000000" name="Orders"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="employee" name_1toN="employeeOrders" uuid="D01300020000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F01300020000000000000000000000" name="employeeId"><table_ref uuid="A01300000000000000000000000000" name="Orders"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F00200010000000000000000000000" name="id"><table_ref uuid="A00200000000000000000000000000" name="Employees"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="customer" name_1toN="customerOrders" uuid="D01300030000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F01300030000000000000000000000" name="customerId"><table_ref uuid="A01300000000000000000000000000" name="Orders"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F00100010000000000000000000000" name="id"><table_ref uuid="A00100000000000000000000000000" name="Customers"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="shipper" name_1toN="shipperOrders" uuid="D01300060000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F01300060000000000000000000000" name="shipperId"><table_ref uuid="A01300000000000000000000000000" name="Orders"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F00300010000000000000000000000" name="id"><table_ref uuid="A00300000000000000000000000000" name="Shippers"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="taxStatus" name_1toN="taxStatusOrders" uuid="D01300190000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F01300190000000000000000000000" name="taxStatusId"><table_ref uuid="A01300000000000000000000000000" name="Orders"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F01100010000000000000000000000" name="id"><table_ref uuid="A01100000000000000000000000000" name="OrdersTaxStatus"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="status" name_1toN="statusOrders" uuid="D01300200000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F01300200000000000000000000000" name="statusId"><table_ref uuid="A01300000000000000000000000000" name="Orders"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F01000010000000000000000000000" name="statusId"><table_ref uuid="A01000000000000000000000000000" name="OrdersStatus"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="order" name_1toN="orderOrderDetails" uuid="D01400020000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F01400020000000000000000000000" name="orderId"><table_ref uuid="A01400000000000000000000000000" name="OrderDetails"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F01300010000000000000000000000" name="orderId"><table_ref uuid="A01300000000000000000000000000" name="Orders"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="product" name_1toN="productOrderDetails" uuid="D01400030000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F01400030000000000000000000000" name="productId"><table_ref uuid="A01400000000000000000000000000" name="OrderDetails"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F00800010000000000000000000000" name="id"><table_ref uuid="A00800000000000000000000000000" name="Products"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="status" name_1toN="statusOrderDetails" uuid="D01400070000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F01400070000000000000000000000" name="statusId"><table_ref uuid="A01400000000000000000000000000" name="OrderDetails"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F01200010000000000000000000000" name="statusId"><table_ref uuid="A01200000000000000000000000000" name="OrderDetailsStatus"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="purchaseOrder" name_1toN="purchaseOrderOrderDetails" uuid="D01400090000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F01400090000000000000000000000" name="purchaseOrderId"><table_ref uuid="A01400000000000000000000000000" name="OrderDetails"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F01700010000000000000000000000" name="purchaseOrderId"><table_ref uuid="A01700000000000000000000000000" name="PurchaseOrders"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="inventoryTransaction" name_1toN="inventoryTransactionOrderDetails" uuid="D01400100000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F01400100000000000000000000000" name="inventoryId"><table_ref uuid="A01400000000000000000000000000" name="OrderDetails"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F00900010000000000000000000000" name="transactionId"><table_ref uuid="A00900000000000000000000000000" name="InventoryTransactions"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="order" name_1toN="orderInvoices" uuid="D01500020000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F01500020000000000000000000000" name="orderId"><table_ref uuid="A01500000000000000000000000000" name="Invoices"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F01300010000000000000000000000" name="orderId"><table_ref uuid="A01300000000000000000000000000" name="Orders"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="supplier" name_1toN="supplierPurchaseOrders" uuid="D01700020000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F01700020000000000000000000000" name="supplierId"><table_ref uuid="A01700000000000000000000000000" name="PurchaseOrders"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F00400010000000000000000000000" name="id"><table_ref uuid="A00400000000000000000000000000" name="Suppliers"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="createdBy" name_1toN="createdByPurchaseOrders" uuid="D01700030000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F01700030000000000000000000000" name="createdById"><table_ref uuid="A01700000000000000000000000000" name="PurchaseOrders"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F00200010000000000000000000000" name="id"><table_ref uuid="A00200000000000000000000000000" name="Employees"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="status" name_1toN="statusPurchaseOrders" uuid="D01700060000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F01700060000000000000000000000" name="statusId"><table_ref uuid="A01700000000000000000000000000" name="PurchaseOrders"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F01600010000000000000000000000" name="statusId"><table_ref uuid="A01600000000000000000000000000" name="PurchaseOrderStatus"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="approvedBy" name_1toN="approvedByPurchaseOrders" uuid="D01700140000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F01700140000000000000000000000" name="approvedById"><table_ref uuid="A01700000000000000000000000000" name="PurchaseOrders"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F00200010000000000000000000000" name="id"><table_ref uuid="A00200000000000000000000000000" name="Employees"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="submittedBy" name_1toN="submittedByPurchaseOrders" uuid="D01700160000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F01700160000000000000000000000" name="submittedById"><table_ref uuid="A01700000000000000000000000000" name="PurchaseOrders"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F00200010000000000000000000000" name="id"><table_ref uuid="A00200000000000000000000000000" name="Employees"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="purchaseOrder" name_1toN="purchaseOrderPurchaseOrderDetails" uuid="D01800020000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F01800020000000000000000000000" name="purchaseOrderId"><table_ref uuid="A01800000000000000000000000000" name="PurchaseOrderDetails"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F01700010000000000000000000000" name="purchaseOrderId"><table_ref uuid="A01700000000000000000000000000" name="PurchaseOrders"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="product" name_1toN="productPurchaseOrderDetails" uuid="D01800030000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F01800030000000000000000000000" name="productId"><table_ref uuid="A01800000000000000000000000000" name="PurchaseOrderDetails"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F00800010000000000000000000000" name="id"><table_ref uuid="A00800000000000000000000000000" name="Products"/></field_ref></related_field>
+  </relation>
+  <relation name_Nto1="inventoryTransaction" name_1toN="inventoryTransactionPurchaseOrderDetails" uuid="D01800080000000000000000000000"
+    auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source"><field_ref uuid="F01800080000000000000000000000" name="inventoryId"><table_ref uuid="A01800000000000000000000000000" name="PurchaseOrderDetails"/></field_ref></related_field>
+    <related_field kind="destination"><field_ref uuid="F00900010000000000000000000000" name="transactionId"><table_ref uuid="A00900000000000000000000000000" name="InventoryTransactions"/></field_ref></related_field>
+  </relation>
+  <index kind="regular" unique_keys="true" uuid="C00190010000000000000000000000" type="7">
+    <field_ref uuid="F00100010000000000000000000000" name="id"><table_ref uuid="A00100000000000000000000000000" name="Customers"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" uuid="C00290020000000000000000000000" type="7">
+    <field_ref uuid="F00200010000000000000000000000" name="id"><table_ref uuid="A00200000000000000000000000000" name="Employees"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" uuid="C00390030000000000000000000000" type="7">
+    <field_ref uuid="F00300010000000000000000000000" name="id"><table_ref uuid="A00300000000000000000000000000" name="Shippers"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" uuid="C00490040000000000000000000000" type="7">
+    <field_ref uuid="F00400010000000000000000000000" name="id"><table_ref uuid="A00400000000000000000000000000" name="Suppliers"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" uuid="C00590050000000000000000000000" type="7">
+    <field_ref uuid="F00500010000000000000000000000" name="privilegeId"><table_ref uuid="A00500000000000000000000000000" name="Privileges"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" uuid="C00690060000000000000000000000" type="7">
+    <field_ref uuid="F00600010000000000000000000000" name="id"><table_ref uuid="A00600000000000000000000000000" name="EmployeePrivileges"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C00691070000000000000000000000" type="3">
+    <field_ref uuid="F00600020000000000000000000000" name="employeeId"><table_ref uuid="A00600000000000000000000000000" name="EmployeePrivileges"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C00691080000000000000000000000" type="3">
+    <field_ref uuid="F00600030000000000000000000000" name="privilegeId"><table_ref uuid="A00600000000000000000000000000" name="EmployeePrivileges"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" uuid="C00790090000000000000000000000" type="7">
+    <field_ref uuid="F00700010000000000000000000000" name="id"><table_ref uuid="A00700000000000000000000000000" name="InventoryTransactionTypes"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" uuid="C00890100000000000000000000000" type="7">
+    <field_ref uuid="F00800010000000000000000000000" name="id"><table_ref uuid="A00800000000000000000000000000" name="Products"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" uuid="C00990110000000000000000000000" type="7">
+    <field_ref uuid="F00900010000000000000000000000" name="transactionId"><table_ref uuid="A00900000000000000000000000000" name="InventoryTransactions"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C00991120000000000000000000000" type="3">
+    <field_ref uuid="F00900020000000000000000000000" name="transactionType"><table_ref uuid="A00900000000000000000000000000" name="InventoryTransactions"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C00991130000000000000000000000" type="3">
+    <field_ref uuid="F00900050000000000000000000000" name="productId"><table_ref uuid="A00900000000000000000000000000" name="InventoryTransactions"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C00991140000000000000000000000" type="3">
+    <field_ref uuid="F00900070000000000000000000000" name="purchaseOrderId"><table_ref uuid="A00900000000000000000000000000" name="InventoryTransactions"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C00991150000000000000000000000" type="3">
+    <field_ref uuid="F00900080000000000000000000000" name="customerOrderId"><table_ref uuid="A00900000000000000000000000000" name="InventoryTransactions"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" uuid="C01090160000000000000000000000" type="7">
+    <field_ref uuid="F01000010000000000000000000000" name="statusId"><table_ref uuid="A01000000000000000000000000000" name="OrdersStatus"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" uuid="C01190170000000000000000000000" type="7">
+    <field_ref uuid="F01100010000000000000000000000" name="id"><table_ref uuid="A01100000000000000000000000000" name="OrdersTaxStatus"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" uuid="C01290180000000000000000000000" type="7">
+    <field_ref uuid="F01200010000000000000000000000" name="statusId"><table_ref uuid="A01200000000000000000000000000" name="OrderDetailsStatus"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" uuid="C01390190000000000000000000000" type="7">
+    <field_ref uuid="F01300010000000000000000000000" name="orderId"><table_ref uuid="A01300000000000000000000000000" name="Orders"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C01391200000000000000000000000" type="3">
+    <field_ref uuid="F01300020000000000000000000000" name="employeeId"><table_ref uuid="A01300000000000000000000000000" name="Orders"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C01391210000000000000000000000" type="3">
+    <field_ref uuid="F01300030000000000000000000000" name="customerId"><table_ref uuid="A01300000000000000000000000000" name="Orders"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C01391220000000000000000000000" type="3">
+    <field_ref uuid="F01300060000000000000000000000" name="shipperId"><table_ref uuid="A01300000000000000000000000000" name="Orders"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C01391230000000000000000000000" type="3">
+    <field_ref uuid="F01300190000000000000000000000" name="taxStatusId"><table_ref uuid="A01300000000000000000000000000" name="Orders"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C01391240000000000000000000000" type="3">
+    <field_ref uuid="F01300200000000000000000000000" name="statusId"><table_ref uuid="A01300000000000000000000000000" name="Orders"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" uuid="C01490250000000000000000000000" type="7">
+    <field_ref uuid="F01400010000000000000000000000" name="id"><table_ref uuid="A01400000000000000000000000000" name="OrderDetails"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C01491260000000000000000000000" type="3">
+    <field_ref uuid="F01400020000000000000000000000" name="orderId"><table_ref uuid="A01400000000000000000000000000" name="OrderDetails"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C01491270000000000000000000000" type="3">
+    <field_ref uuid="F01400030000000000000000000000" name="productId"><table_ref uuid="A01400000000000000000000000000" name="OrderDetails"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C01491280000000000000000000000" type="3">
+    <field_ref uuid="F01400070000000000000000000000" name="statusId"><table_ref uuid="A01400000000000000000000000000" name="OrderDetails"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C01491290000000000000000000000" type="3">
+    <field_ref uuid="F01400090000000000000000000000" name="purchaseOrderId"><table_ref uuid="A01400000000000000000000000000" name="OrderDetails"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C01491300000000000000000000000" type="3">
+    <field_ref uuid="F01400100000000000000000000000" name="inventoryId"><table_ref uuid="A01400000000000000000000000000" name="OrderDetails"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" uuid="C01590310000000000000000000000" type="7">
+    <field_ref uuid="F01500010000000000000000000000" name="invoiceId"><table_ref uuid="A01500000000000000000000000000" name="Invoices"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C01591320000000000000000000000" type="3">
+    <field_ref uuid="F01500020000000000000000000000" name="orderId"><table_ref uuid="A01500000000000000000000000000" name="Invoices"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" uuid="C01690330000000000000000000000" type="7">
+    <field_ref uuid="F01600010000000000000000000000" name="statusId"><table_ref uuid="A01600000000000000000000000000" name="PurchaseOrderStatus"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" uuid="C01790340000000000000000000000" type="7">
+    <field_ref uuid="F01700010000000000000000000000" name="purchaseOrderId"><table_ref uuid="A01700000000000000000000000000" name="PurchaseOrders"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C01791350000000000000000000000" type="3">
+    <field_ref uuid="F01700020000000000000000000000" name="supplierId"><table_ref uuid="A01700000000000000000000000000" name="PurchaseOrders"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C01791360000000000000000000000" type="3">
+    <field_ref uuid="F01700030000000000000000000000" name="createdById"><table_ref uuid="A01700000000000000000000000000" name="PurchaseOrders"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C01791370000000000000000000000" type="3">
+    <field_ref uuid="F01700060000000000000000000000" name="statusId"><table_ref uuid="A01700000000000000000000000000" name="PurchaseOrders"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C01791380000000000000000000000" type="3">
+    <field_ref uuid="F01700140000000000000000000000" name="approvedById"><table_ref uuid="A01700000000000000000000000000" name="PurchaseOrders"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C01791390000000000000000000000" type="3">
+    <field_ref uuid="F01700160000000000000000000000" name="submittedById"><table_ref uuid="A01700000000000000000000000000" name="PurchaseOrders"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" uuid="C01890400000000000000000000000" type="7">
+    <field_ref uuid="F01800010000000000000000000000" name="id"><table_ref uuid="A01800000000000000000000000000" name="PurchaseOrderDetails"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C01891410000000000000000000000" type="3">
+    <field_ref uuid="F01800020000000000000000000000" name="purchaseOrderId"><table_ref uuid="A01800000000000000000000000000" name="PurchaseOrderDetails"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C01891420000000000000000000000" type="3">
+    <field_ref uuid="F01800030000000000000000000000" name="productId"><table_ref uuid="A01800000000000000000000000000" name="PurchaseOrderDetails"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" uuid="C01891430000000000000000000000" type="3">
+    <field_ref uuid="F01800080000000000000000000000" name="inventoryId"><table_ref uuid="A01800000000000000000000000000" name="PurchaseOrderDetails"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" uuid="C01990440000000000000000000000" type="7">
+    <field_ref uuid="F01900010000000000000000000000" name="id"><table_ref uuid="A01900000000000000000000000000" name="SalesReports"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" uuid="C02090450000000000000000000000" type="7">
+    <field_ref uuid="F02000010000000000000000000000" name="stringId"><table_ref uuid="A02000000000000000000000000000" name="Strings"/></field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" uuid="C00699990000000000000000000000" type="1">
+    <field_ref uuid="F00600020000000000000000000000" name="employeeId"><table_ref uuid="A00600000000000000000000000000" name="EmployeePrivileges"/></field_ref>
+    <field_ref uuid="F00600030000000000000000000000" name="privilegeId"><table_ref uuid="A00600000000000000000000000000" name="EmployeePrivileges"/></field_ref>
+  </index>
+  <index kind="keywords" unique_keys="false" uuid="C00895000000000000000000000000" type="7">
+    <field_ref uuid="F00800030000000000000000000000" name="productName"><table_ref uuid="A00800000000000000000000000000" name="Products"/></field_ref>
+  </index>
+  <base_extra><journal_file journal_file_enabled="false"/></base_extra>
 </base>

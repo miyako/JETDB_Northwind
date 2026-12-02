@@ -1613,6 +1613,262 @@ ALERT("JETDB Northwind self-test | "+$msg+" | Customers="+String($counts.Custome
 """
 
 # ---------------------------------------------------------------- emit all
+
+# ---------------------------------------------------------------- docs
+def doc_md(summary, desc, proto=None, params=None, example=None):
+    """4D project documentation file (Project/Documentation/**.md).
+    The HTML comment is shown as the code-editor tip; ## Description's
+    first sentence is the fallback."""
+    L = ["<!-- %s -->" % summary, "", "## Description", "", desc, ""]
+    if proto:
+        L += [proto, ""]
+    if params:
+        L.append("| Parameter | Type | in/out | Description |")
+        L.append("|---|---|---|---|")
+        for p in params:
+            L.append("| %s |" % " | ".join(p))
+        L.append("")
+    if example:
+        L += ["## Example", "", "```4d", example, "```", ""]
+    return "\n".join(L)
+
+METHOD_DOCS = {
+ "NWDate": (
+  "Parse an Access ISO date/datetime string into a 4D Date (empty -> Null).",
+  "Port of the date handling needed for the Access CSV export, whose date "
+  "columns come out as `\"YYYY-MM-DD\"` or `\"YYYY-MM-DD HH:MM:SS\"` text. "
+  "`Date(\"YYYY-MM-DD\")` is not a valid 4D constructor, so the components are "
+  "re-assembled as `YYYY/MM/DD`; the time part is dropped because 4D has no "
+  "combined DateTime and the times are cosmetic in this dataset.",
+  "NWDate(s) -> d : Variant",
+  [("s", "Text or Null", "in", "ISO date or datetime text exported from Access")]),
+ "NWNum": (
+  "Num() that tolerates Null (returns 0 instead of raising error 59).",
+  "`Num(Null)` raises `[59] 4D was expecting a text expression...`. Every "
+  "computed attribute that reads a nullable numeric field (discount, "
+  "shippingFee, taxes, targetLevel, ...) goes through this helper so a "
+  "missing value behaves like 0, matching Access `Nz()` semantics.",
+  "NWNum(v) -> r : Real",
+  [("v", "number or Null", "in", "Value to convert; Null becomes 0")]),
+ "NWOpen": (
+  "Open a browser form window, reusing an existing window of the same title.",
+  "Called by the Home switchboard buttons and `ui_open`. Looks through "
+  "`WINDOW LIST` for a window of the same process whose title equals "
+  "`p.title`; if found it is raised to the front, otherwise a new "
+  "`Open form window` + non-blocking `DIALOG(...; *)` is created. "
+  "`p.filterField`/`p.filterValue` optionally pre-filter `Form.rows` "
+  "(`filterField` is `\"orderId\"` or `\"purchaseOrderId\` — the "
+  "Order Details / Purchase Order Details detail forms use it).",
+  None,
+  [("p", "Object", "in", "{name; title; filterField?; filterValue?}")]),
+ "NWSetDropdown": (
+  "Select the item whose id matches $id in an object-based dropdown descriptor.",
+  "Browser forms keep each foreign-key dropdown as an object "
+  "`{values; ids; index; currentValue}` stored in `Form.dd_<field>`. "
+  "This method finds the position of `id` inside `dd.ids` and updates "
+  "`dd.index`/`dd.currentValue`; `-1`/`Null` clears the selection. "
+  "Used on load, on selection change and after save.",
+  None,
+  [("dd", "Object", "in/out", "Dropdown descriptor {values; ids; index; currentValue}"),
+   ("id", "Integer or Null", "in", "Primary key to select")]),
+ "NWGetDropdown": (
+  "Return the id behind the current selection of a dropdown descriptor.",
+  "Inverse of `NWSetDropdown`: reads `dd.index` and returns "
+  "`dd.ids[index]`, or Null when nothing is selected. Used by the save "
+  "handlers to write the chosen foreign key onto `Form.selected`.",
+  "NWGetDropdown(dd) -> id : Variant",
+  [("dd", "Object", "in", "Dropdown descriptor {values; ids; index; currentValue}")]),
+ "NWOrderAction": (
+  "Port of the Access order workflow: invoice, ship, close or cancel an order.",
+  "Replaces the VBA in `CustomerOrders.bas` / `Form_Order Details`. "
+  "`\"invoice\"` creates an Invoices row whose amount is "
+  "`SUM(quantity*unitPrice*(1-discount)) + shippingFee + taxes` and moves "
+  "the order status to Invoiced; `\"ship\"` sets shippedDate and status "
+  "Shipped; `\"close\"` requires Shipped and sets Closed; `\"cancel\"` "
+  "cancels an order that is not yet invoiced. Returns "
+  "`{success; message}` — callers display `message` on failure.",
+  "NWOrderAction(orderId; action) -> result : Object",
+  [("orderId", "Integer", "in", "Orders.orderId primary key"),
+   ("action", "Text", "in", "\"invoice\", \"ship\", \"close\" or \"cancel\"")]),
+ "SeedData": (
+  "Load the Microsoft Access Northwind sample data into the database.",
+  "Idempotent: returns immediately when `ds.Orders` is non-empty, so it is "
+  "safe to run from `onStartup` on every launch. Rows come from the CSV "
+  "export of `northwind.accdb` produced by jetdb (see `tools/` and the "
+  "README); date/datetime text goes through `NWDate`, relation "
+  "attributes are assigned entity objects (never raw foreign keys), and "
+  "multi-value Access columns (`Supplier IDs`, `Attachments`, "
+  "`VersionHistory_*`) are skipped. Any row that fails `save()` is "
+  "counted and reported on stderr.",
+  None, None,
+  "SeedData"),
+ "Start": (
+  "Open the Home switchboard window (non-blocking startup pattern).",
+  "Database startup method called by `onStartup` after `SeedData`. Runs in "
+  "a worker on first call (`CALL WORKER`) so the UI is not blocked; the "
+  "worker re-enters with params and opens `Home` via `Open form window` + "
+  "`DIALOG(...; *)`. Before opening it scans `WINDOW LIST` for an existing "
+  "window titled `\"Northwind\"` and just raises it, so the switchboard "
+  "never opens twice.",
+  None,
+  [("params", "Object (optional)", "in", "Form data passed to the Home form; empty on the worker path")]),
+ "TestAll": (
+  "Headless self-test: verifies schema, seed data and ported computations.",
+  "Interactive counterpart of `CIAll` for the GUI: runs the same checks "
+  "and reports the summary with `ALERT` (visible when run from the 4D "
+  "method editor). The Home form's **Self Test** button calls it.",
+  None, None, "TestAll"),
+ "CIAll": (
+  "Headless CI entry point (tool4d --startup-method=CIAll).",
+  "Runs `SeedData`, then assertions on schema, computed attributes and the "
+  "order workflow (`NWOrderAction(...; \"invoice\")` on a freshly created "
+  "order). Reports `CI PASS` / `CI FAIL` plus per-check lines via "
+  "`LOG EVENT(Into system standard outputs)` — the only channel visible "
+  "under tool4d — and quits. `ON ERR CALL(\"CIDumpError\")` converts any "
+  "runtime error into a `CI ERROR in <method>:<line> (<code>)` line "
+  "instead of a blocking dialog.",
+  None, None,
+  'tool4d --project Project/JETDB_Northwind.4DProject \\\n  --data /tmp/nw.4dd --create-data --skip-onstartup \\\n  --startup-method CIAll'),
+ "CIDumpError": (
+  "ON ERR target for CIAll; reports the failure on stdout.",
+  "tool4d discards runtime error dialogs, so this handler logs the error "
+  "location (`Error method`, `Error line`, `Last errors[0]`) to standard "
+  "outputs and disarms itself (`ON ERR CALL(\"\")`) to avoid recursion.",
+  None, None, None),
+ "compileTest": (
+  "Whole-project compile check; writes the result JSON to compile.json.",
+  "Runs `Compile project` for `arm64_macOS_lib` + `x86_64_generic` and "
+  "serialises the result to `/PACKAGE/compile.json`. Invoke with "
+  "`tool4d --startup-method=compileTest --dataless --skip-onstartup`.",
+  None, None,
+  'tool4d --project Project/JETDB_Northwind.4DProject \\\n  --startup-method=compileTest --dataless --skip-onstartup'),
+ "ui_shot": (
+  "GUI smoke-test endpoint: open a form with DIALOG, screenshot it, quit.",
+  "Requires the real 4D app — NOT tool4d and NOT `--headless`, because "
+  "`DIALOG` is needed for `FORM SCREENSHOT`. Reads the user param "
+  "`FormName:/path.png`, opens the form non-blocking, then `CALL FORM`s `ui_shot_capture` which "
+  "requeues once (so the form renders a display cycle), writes the "
+  "screenshot via `FORM SCREENSHOT` + `WRITE PICTURE FILE`, accepts and "
+  "quits. Marked `invisible` so it does not appear in the method list.",
+  None,
+  [("user param", "Text", "in", "\"FormName:/absolute/path.png\" — split on ':'")]),
+ "ui_shot_capture": (
+  "CALL FORM target of ui_shot: screenshot the current form, accept, quit.",
+  "Runs inside the DIALOG'd form's context. The first call requeues "
+  "itself (`Form.__shotHop`) so the screenshot happens after a full "
+  "render cycle; the second call writes `Form.__screenshotPath` and "
+  "`ACCEPT`s the dialog before `QUIT 4D`.",
+  None, None, None),
+ "ui_open": (
+  "GUI diagnostic: open a browser form via NWOpen (the Home button path).",
+  "Reads `--user-param \"FormName:Window Title\"` and calls "
+  "`NWOpen(New object(\"name\"; ...; \"title\"; ...))` — the exact call "
+  "the Home switchboard buttons make — then writes the resulting "
+  "`WINDOW LIST` size to `/tmp/uiopen_result.txt` for headless "
+  "verification. Run with `--skip-onstartup` so `Start` does not also "
+  "open Home.",
+  None,
+  [("user param", "Text", "in", "\"FormName:Window Title\"")]),
+}
+
+# computed attributes beyond `label`, per entity class (name without Entity)
+COMPUTED_DOCS = {
+ "Customers": [], "Employees": [], "Shippers": [], "Suppliers": [],
+ "Strings": [], "SalesReports": [],
+ "OrdersStatus": [], "OrderDetailsStatus": [], "OrdersTaxStatus": [],
+ "PurchaseOrderStatus": [], "Privileges": [], "InventoryTransactionTypes": [],
+ "EmployeePrivileges": [
+  ("employeeLabel", "Text", "Label of the related employee (Employees)."),
+  ("privilegeLabel", "Text", "Label of the related privilege (Privileges).")],
+ "InventoryTransactions": [
+  ("transactionTypeLabel", "Text", "Label of the transaction type."),
+  ("productLabel", "Text", "Label of the related product."),
+  ("purchaseOrderLabel", "Text", "Label of the related purchase order."),
+  ("customerOrderLabel", "Text", "Label of the related customer order.")],
+ "Invoices": [
+  ("orderLabel", "Text", "Label of the related order.")],
+ "OrderDetails": [
+  ("orderLabel", "Text", "Label of the related order."),
+  ("productLabel", "Text", "Label of the related product."),
+  ("statusLabel", "Text", "Label of the order-details status."),
+  ("purchaseOrderLabel", "Text", "Label of the related purchase order."),
+  ("inventoryTransactionLabel", "Text", "Label of the related inventory transaction."),
+  ("extendedPrice", "Real", "quantity * unitPrice * (1 - discount) — the Access \\\"Order Details Extended\\\" line total.")],
+ "Orders": [
+  ("employeeLabel", "Text", "Label of the related employee."),
+  ("customerLabel", "Text", "Label of the related customer."),
+  ("shipperLabel", "Text", "Label of the related shipper."),
+  ("taxStatusLabel", "Text", "Label of the tax status."),
+  ("statusLabel", "Text", "Label of the order status."),
+  ("orderSubtotal", "Real", "SUM over order lines of quantity*unitPrice*(1-discount)."),
+  ("orderTotal", "Real", "orderSubtotal + shippingFee + taxes (Null-safe)."),
+  ("orderYear", "Integer", "Calendar year of orderDate (Access Sales Analysis)."),
+  ("orderQuarter", "Integer", "Calendar quarter of orderDate.")],
+ "Products": [
+  ("qtyPurchased", "Real", "Inventory transactions of type Purchased (1)."),
+  ("qtySold", "Real", "Inventory transactions of type Sold (2)."),
+  ("qtyOnHold", "Real", "Inventory transactions of type On Hold (3)."),
+  ("qtyOnHand", "Real", "qtyPurchased - qtySold."),
+  ("qtyAvailable", "Real", "qtyOnHand - qtyOnHold."),
+  ("qtyOnOrder", "Real", "PO detail lines not yet posted to inventory."),
+  ("qtyOnBackOrder", "Real", "Order lines whose status is On Order (4)."),
+  ("qtyCurrentLevel", "Real", "qtyAvailable + qtyOnOrder - qtyOnBackOrder."),
+  ("qtyBelowTarget", "Real", "targetLevel - qtyCurrentLevel."),
+  ("qtyToReorder", "Real", "Access Inventory IIf chain: 0 when not below target, else max(belowTarget, minReorderQuantity).")],
+ "PurchaseOrderDetails": [
+  ("purchaseOrderLabel", "Text", "Label of the related purchase order."),
+  ("productLabel", "Text", "Label of the related product."),
+  ("inventoryTransactionLabel", "Text", "Label of the related inventory transaction.")],
+ "PurchaseOrders": [
+  ("supplierLabel", "Text", "Label of the related supplier."),
+  ("createdByLabel", "Text", "Label of the employee who created the PO."),
+  ("statusLabel", "Text", "Label of the PO status."),
+  ("approvedByLabel", "Text", "Label of the approving employee."),
+  ("submittedByLabel", "Text", "Label of the submitting employee.")],
+}
+
+def entity_doc(t):
+    name = t["name"]
+    extra = COMPUTED_DOCS.get(name, [])
+    desc = ("ORDA entity class for the Access `%s` table. Stored attributes "
+            "map 1:1 to the catalog fields; relation attributes hold related "
+            "entities (never raw foreign keys)." % name)
+    L = ["<!-- cs.%sEntity — ORDA entity for the %s table. -->" % (name, name),
+         "", "## Description", "", desc, ""]
+    L.append("`label` (Text) — display text used by foreign-key dropdowns "
+             "and list columns.")
+    L.append("")
+    if extra:
+        L.append("| Computed attribute | Type | Description |")
+        L.append("|---|---|---|")
+        for a, ty, d in extra:
+            L.append("| `%s` | %s | %s |" % (a, ty, d))
+        L.append("")
+    return "\n".join(L)
+
+FORM_DOCS = {
+ "Home": ("Home switchboard — port of the Access Home form.",
+   "Dark full-window switchboard with one button per browser form "
+   "(Customers … Suppliers) plus **Self Test** (`TestAll`). Buttons call "
+   "`NWOpen`, which opens or reuses the target browser window; object "
+   "methods live in `ObjectMethods/`."),
+}
+
+def form_doc(spec):
+    return ("<!-- %s — browser form ported from the Access '%s' form. -->\n\n"
+            "## Description\n\n"
+            "Master/detail browser over `ds.%s`. The list box is bound to "
+            "`Form.rows` (an ORDA entity selection ordered by primary key) "
+            "and `Form.selected` holds the entity being edited — `ds.%s.new()` "
+            "for a new record. Foreign-key fields use object dropdowns "
+            "(`Form.dd_<field>`, synced by `NWSetDropdown`/`NWGetDropdown`); "
+            "Save persists via `entity.save()`, Delete via `entity.drop()`. "
+            "Object methods (New / Save / Delete / Refresh%s) live in "
+            "`ObjectMethods/`.\n" % (
+                spec["title"], spec.get("accessForm", spec["title"]),
+                spec["table"], spec["table"],
+                ", " + ", ".join(b[1] for b in spec.get("extra", [])) if spec.get("extra") else ""))
+
 def main():
     w("Project/JETDB_Northwind.4DProject",
       '{\n  "$comment": "The project file serves as an anchor to locate other project files",\n  "compatibilityVersion": 2102,\n  "tokenizedText": false\n}\n')
@@ -1647,6 +1903,25 @@ def main():
     w("Project/Sources/styleSheets.css", CSS_MAIN)
     w("Project/Sources/styleSheets_mac.css", CSS_MAC)
     w("Project/Sources/styleSheets_windows.css", CSS_WIN)
+
+    # Developer documentation (.md files shown in the Explorer preview and
+    # as code-editor tips; see https://developer.4d.com/docs/Project/documentation)
+    for name, doc in METHOD_DOCS.items():
+        summary, desc, proto, params = doc[:4]
+        example = doc[4] if len(doc) > 4 else None
+        w("Project/Documentation/Methods/%s.md" % name, doc_md(summary, desc, proto, params, example))
+    w("Project/Documentation/DatabaseMethods/onStartup.md",
+      doc_md("Database startup: seed the sample data, then open the Home window.",
+             "Runs `SeedData` (idempotent — only fills an empty database) "
+             "followed by `Start`, which opens the Home switchboard in a "
+             "worker so startup never blocks.",
+             None, None, "SeedData\nStart"))
+    for t in TABLES:
+        w("Project/Documentation/Classes/%sEntity.md" % t["name"], entity_doc(t))
+    w("Project/Documentation/Forms/Home.md",
+      doc_md(*FORM_DOCS["Home"], example='NWOpen(New object("name"; "Orders"; "title"; "Orders"))'))
+    for spec in FORMS:
+        w("Project/Documentation/Forms/%s.md" % spec["name"], form_doc(spec))
 
     # Home switchboard form
     w("Project/Sources/Forms/Home/form.4DForm", json.dumps(gen_home_form(), indent="\t", ensure_ascii=False) + "\n")
