@@ -1142,9 +1142,10 @@ def fk_sync_lines(t, indent, selected="Form.selected"):
     return L
 
 def empty_es(rtable):
-    """Guaranteed-empty entity selection: query on pk = -1 (all pks are
-    long). EntitySelection.limit() does not exist on 21.2."""
-    return 'ds.%s.query("%s = -1")' % (rtable, BYNAME[rtable]["pk"])
+    """Guaranteed-empty entity selection: dataclass.newSelection() creates
+    a blank non-shareable selection (EntitySelection.limit() does not
+    exist on 21.2)."""
+    return 'ds.%s.newSelection()' % rtable
 
 def related_sync_lines(spec, indent):
     """Refresh Form.relN entity selections from Form.selected's 1-to-N
@@ -1840,7 +1841,7 @@ $c:=ds.Customers.all().first()
 If (($c=Null)||($c.orderCount<0)||($c.lifetimeSales<0))
 	$fails:=$fails+1
 End if
-$q:=ds.Orders.query("orderId = -1")
+$q:=ds.Orders.newSelection()
 If ($q=Null)
 	$fails:=$fails+1
 End if

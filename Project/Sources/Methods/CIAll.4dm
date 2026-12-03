@@ -91,7 +91,7 @@ $c:=ds.Customers.all().first()
 If (($c=Null)||($c.orderCount<0)||($c.lifetimeSales<0))
 	$fails:=$fails+1
 End if
-$q:=ds.Orders.query("orderId = -1")
+$q:=ds.Orders.newSelection()
 If ($q=Null)
 	$fails:=$fails+1
 End if

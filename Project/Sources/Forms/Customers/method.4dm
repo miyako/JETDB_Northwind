@@ -5,7 +5,7 @@ Case of
 	: (FORM Event.code=On Load)
 		var $r
 		Form.rows:=ds.Customers.all().orderBy("id")
-		Form.rel0:=ds.Orders.query("orderId = -1")
+		Form.rel0:=ds.Orders.newSelection()
 		Form.isNew:=True
 		Form.selected:=ds.Customers.new()
 
@@ -18,7 +18,7 @@ Case of
 				Form.isNew:=False
 			End if
 			If (Form.isNew)
-				Form.rel0:=ds.Orders.query("orderId = -1")
+				Form.rel0:=ds.Orders.newSelection()
 			Else
 				Form.rel0:=Form.selected.customerOrders
 			End if

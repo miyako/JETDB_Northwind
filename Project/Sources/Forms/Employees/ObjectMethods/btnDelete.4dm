@@ -11,7 +11,7 @@ If (FORM Event.code=On Clicked)
 			Form.isNew:=True
 			Form.selected:=ds.Employees.new()
 			If (Form.isNew)
-				Form.rel0:=ds.Orders.query("orderId = -1")
+				Form.rel0:=ds.Orders.newSelection()
 			Else
 				Form.rel0:=Form.selected.employeeOrders
 			End if

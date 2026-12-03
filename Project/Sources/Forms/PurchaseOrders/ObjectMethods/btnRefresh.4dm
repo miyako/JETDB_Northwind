@@ -41,7 +41,7 @@ If (FORM Event.code=On Clicked)
 			NWSetDropdown(Form.dd_submittedById; Form.selected.submittedBy.id)
 		End if
 		If (Form.isNew)
-			Form.rel0:=ds.PurchaseOrderDetails.query("id = -1")
+			Form.rel0:=ds.PurchaseOrderDetails.newSelection()
 		Else
 			Form.rel0:=Form.selected.purchaseOrderPurchaseOrderDetails
 		End if

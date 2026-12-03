@@ -30,8 +30,8 @@ Case of
 			Form.dd_statusId.ids.push($r.statusId)
 		End for each
 		Form.rows:=ds.Orders.all().orderBy("orderId")
-		Form.rel0:=ds.OrderDetails.query("id = -1")
-		Form.rel1:=ds.Invoices.query("invoiceId = -1")
+		Form.rel0:=ds.OrderDetails.newSelection()
+		Form.rel1:=ds.Invoices.newSelection()
 		Form.isNew:=True
 		Form.selected:=ds.Orders.new()
 
@@ -69,12 +69,12 @@ Case of
 				NWSetDropdown(Form.dd_statusId; Form.selected.status.statusId)
 			End if
 			If (Form.isNew)
-				Form.rel0:=ds.OrderDetails.query("id = -1")
+				Form.rel0:=ds.OrderDetails.newSelection()
 			Else
 				Form.rel0:=Form.selected.orderOrderDetails
 			End if
 			If (Form.isNew)
-				Form.rel1:=ds.Invoices.query("invoiceId = -1")
+				Form.rel1:=ds.Invoices.newSelection()
 			Else
 				Form.rel1:=Form.selected.orderInvoices
 			End if

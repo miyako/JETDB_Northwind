@@ -11,12 +11,12 @@ If (FORM Event.code=On Clicked)
 			Form.isNew:=True
 			Form.selected:=ds.Products.new()
 			If (Form.isNew)
-				Form.rel0:=ds.OrderDetails.query("id = -1")
+				Form.rel0:=ds.OrderDetails.newSelection()
 			Else
 				Form.rel0:=Form.selected.productOrderDetails
 			End if
 			If (Form.isNew)
-				Form.rel1:=ds.InventoryTransactions.query("transactionId = -1")
+				Form.rel1:=ds.InventoryTransactions.newSelection()
 			Else
 				Form.rel1:=Form.selected.productInventoryTransactions
 			End if

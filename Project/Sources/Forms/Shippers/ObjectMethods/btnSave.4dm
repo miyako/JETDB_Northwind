@@ -29,7 +29,7 @@ If (FORM Event.code=On Clicked)
 			Form.isNew:=False
 		End if
 		If (Form.isNew)
-			Form.rel0:=ds.Orders.query("orderId = -1")
+			Form.rel0:=ds.Orders.newSelection()
 		Else
 			Form.rel0:=Form.selected.shipperOrders
 		End if
