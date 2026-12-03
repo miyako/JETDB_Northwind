@@ -27,6 +27,6 @@ Function containingProducts($code1 : Text; $code2 : Text) -> $r : Variant
 Function withStatuses($statuses : Collection) -> $r : Variant
 	return This.query("statusId IN :1"; $statuses).orderBy("orderId")
 
-// Orders having a line with quantity > $qty — .order projection on an OrderDetails selection (relation attribute as selection property).
+// Orders having a line with quantity > $qty — criterion on the 1-to-N relation path orderOrderDetails.quantity.
 Function withLargeQuantities($qty : Real) -> $r : Variant
-	return ds.OrderDetails.query("quantity > :1"; $qty).order.orderBy("orderId")
+	return This.query("orderOrderDetails.quantity > :1"; $qty).orderBy("orderId")

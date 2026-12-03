@@ -11,4 +11,4 @@
 | `unshipped(—)` | — | Orders with shippedDate = null — literal null in the query string. |
 | `containingProducts(code1: Text; code2: Text)` | $code1 : Text; $code2 : Text | Orders containing BOTH products — {x} class index for many-to-many via the OrderDetails junction. |
 | `withStatuses(statuses: Collection)` | $statuses : Collection | Orders whose statusId is in $statuses — IN comparator with a collection value. |
-| `withLargeQuantities(qty: Real)` | $qty : Real | Orders having a line with quantity > $qty — .order projection on an OrderDetails selection (relation attribute as selection property). |
+| `withLargeQuantities(qty: Real)` | $qty : Real | Orders having a line with quantity > $qty — criterion on the 1-to-N relation path orderOrderDetails.quantity. |

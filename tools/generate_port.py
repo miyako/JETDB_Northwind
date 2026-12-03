@@ -1644,8 +1644,8 @@ DATACLASS_METHODS = {
    ['return This.query("statusId IN :1"; $statuses).orderBy("orderId")'],
    "Orders whose statusId is in $statuses — IN comparator with a collection value."),
   ("withLargeQuantities", "$qty : Real",
-   ['return ds.OrderDetails.query("quantity > :1"; $qty).order.orderBy("orderId")'],
-   "Orders having a line with quantity > $qty — .order projection on an OrderDetails selection (relation attribute as selection property)."),
+   ['return This.query("orderOrderDetails.quantity > :1"; $qty).orderBy("orderId")'],
+   "Orders having a line with quantity > $qty — criterion on the 1-to-N relation path orderOrderDetails.quantity."),
  ],
  "Customers": [
   ("withOrdersInYear", "$year : Integer",
