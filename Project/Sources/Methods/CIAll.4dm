@@ -68,22 +68,42 @@ Else
 	$fails:=$fails+1
 End if
 
-// relation showcase: query paths, selection chaining/projection, aggregates
+// relation showcase: datamodel-class methods, aggregates, edge-case syntax
 var $q
 var $c
-$q:=NWQueryOrdersByCountry("USA")
+$q:=ds.Orders.forCustomerCountry("USA")
 If (($q=Null)||($q.length<1))
 	$fails:=$fails+1
 End if
-$q:=NWQueryChainedOrders(50)
+$q:=ds.Orders.containingProductsAbove(50)
 If (($q=Null)||($q.length<1))
 	$fails:=$fails+1
 End if
-$q:=NWQueryCustomersWithOrders(2006)
+$q:=ds.Customers.withOrdersInYear(2006)
 If (($q=Null)||($q.length<1))
 	$fails:=$fails+1
 End if
-$q:=NWQueryOrderLinesByYear(2006)
+$q:=ds.OrderDetails.forOrderYear(2006)
+If (($q=Null)||($q.length<1))
+	$fails:=$fails+1
+End if
+$q:=ds.Orders.unshipped()
+If (($q=Null)||($q.length<1))
+	$fails:=$fails+1
+End if
+$q:=ds.Orders.containingProducts("NWTB-34";"NWTDFN-80")
+If (($q=Null)||($q.length<1))
+	$fails:=$fails+1
+End if
+$q:=ds.Orders.withStatuses(New collection(0;1))
+If (($q=Null)||($q.length<1))
+	$fails:=$fails+1
+End if
+$q:=ds.Products.named("chai")
+If (($q=Null)||($q.length<1))
+	$fails:=$fails+1
+End if
+$q:=ds.Orders.withLargeQuantities(10)
 If (($q=Null)||($q.length<1))
 	$fails:=$fails+1
 End if
@@ -95,7 +115,7 @@ $q:=ds.Orders.newSelection()
 If ($q=Null)
 	$fails:=$fails+1
 End if
-LOG EVENT(Into system standard outputs; "relations: USA orders="+String(NWQueryOrdersByCountry("USA").length)+" chained="+String(NWQueryChainedOrders(50).length)+" customers2006="+String(NWQueryCustomersWithOrders(2006).length)+" lines2006="+String(NWQueryOrderLinesByYear(2006).length))
+LOG EVENT(Into system standard outputs; "relations: USA="+String(ds.Orders.forCustomerCountry("USA").length)+" chained="+String(ds.Orders.containingProductsAbove(50).length)+" cust2006="+String(ds.Customers.withOrdersInYear(2006).length)+" lines2006="+String(ds.OrderDetails.forOrderYear(2006).length)+" unshipped="+String(ds.Orders.unshipped().length)+" both="+String(ds.Orders.containingProducts("NWTB-34";"NWTDFN-80").length)+" statuses="+String(ds.Orders.withStatuses(New collection(0;1)).length)+" chai="+String(ds.Products.named("chai").length)+" largeqty="+String(ds.Orders.withLargeQuantities(10).length))
 
 LOG EVENT(Into system standard outputs; "CI checks fails="+String($fails))
 If ($fails=0)

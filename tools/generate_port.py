@@ -796,47 +796,6 @@ End if
 return Num($v)
 """
 
-NWQ_ORDERS_BY_COUNTRY = """#DECLARE($country : Text) -> $result : Variant
-// NWQueryOrdersByCountry — orders whose customer is located in $country.
-// The query path "customer.country" traverses the N-to-1 relation
-// attribute Orders.customer -> Customers inside .query().
-return ds.Orders.query("customer.country = :1"; $country).orderBy("orderId")
-"""
-
-NWQ_CHAINED_ORDERS = """#DECLARE($minPrice : Real) -> $result : Variant
-// NWQueryChainedOrders — orders containing at least one product whose
-// listPrice >= $minPrice. Entity-selection chaining: products ->
-// productOrderDetails (1-to-N) -> .order (N-to-1) collapses back to a
-// deduplicated Orders selection.
-var $parts
-var $lines
-$parts:=ds.Products.query("listPrice >= :1"; $minPrice)
-$lines:=$parts.productOrderDetails
-return $lines.order.orderBy("orderId")
-"""
-
-NWQ_CUSTOMERS_WITH_ORDERS = """#DECLARE($year : Integer) -> $result : Variant
-// NWQueryCustomersWithOrders — customers who placed at least one order in
-// $year. Relation projection on an entity selection: .customer maps the
-// matching orders to their related customers, deduplicated.
-var $from : Date
-var $to : Date
-$from:=NWDate(String($year)+"-01-01")
-$to:=NWDate(String($year)+"-12-31")
-return ds.Orders.query("orderDate >= :1 and orderDate <= :2"; $from; $to).customer.orderBy("company")
-"""
-
-NWQ_ORDER_LINES_BY_YEAR = """#DECLARE($year : Integer) -> $result : Variant
-// NWQueryOrderLinesByYear — order lines whose order falls in $year.
-// Multi-level path "order.orderDate" inside .query(): OrderDetails ->
-// order (N-to-1) -> orderDate.
-var $from : Date
-var $to : Date
-$from:=NWDate(String($year)+"-01-01")
-$to:=NWDate(String($year)+"-12-31")
-return ds.OrderDetails.query("order.orderDate >= :1 and order.orderDate <= :2"; $from; $to).orderBy("id")
-"""
-
 UI_SHOT = """//%attributes = {"invisible":true}
 // GUI smoke-test endpoint: opens a form with DIALOG, screenshots it, quits.
 // Usage: 4D Project.4DProject --data=<file> --startup-method=ui_shot \
@@ -1020,33 +979,43 @@ HOME_BUTTONS = [
 ]
 
 # Relations showcase form — one list box per relation-path query.
-# (pane title, Form.qN assignment expression, list columns)
+# (pane title, Form.qN assignment expression, list columns); 2 columns.
+ORD_REL_COLS = [("This.orderId","Order",56),("This.customerLabel","Customer",150),
+                ("This.orderDate","Date",80),("This.orderTotal","Total",80)]
+PROD_COLS = [("This.productCode","Code",90),("This.productName","Product",220),
+             ("This.listPrice","List Price",90),("This.qtyOnHand","On Hand",70)]
+CUST_COLS = [("This.id","ID",56),("This.company","Company",220),
+             ("This.country","Country",110),("This.orderCount","Orders",70)]
+ODL_REL_COLS = [("This.id","Line",50),("This.orderLabel","Order",70),
+                ("This.productLabel","Product",190),("This.quantity","Qty",56),
+                ("This.extendedPrice","Ext. Price",80)]
+
 REL_QUERIES = [
     ("Orders — USA customers (query path: customer.country)",
-     'NWQueryOrdersByCountry("USA")',
-     [("This.orderId","Order",56),("This.customerLabel","Customer",170),
-      ("This.shipCountry","Ship Country",100),("This.orderDate","Date",90),
-      ("This.orderTotal","Total",90)]),
+     'ds.Orders.forCustomerCountry("USA")', ORD_REL_COLS),
     ("Orders with products ≥ $50 (entity-selection chaining)",
-     "NWQueryChainedOrders(50)",
-     [("This.orderId","Order",56),("This.customerLabel","Customer",170),
-      ("This.orderDate","Date",90),("This.orderTotal","Total",90)]),
+     "ds.Orders.containingProductsAbove(50)", ORD_REL_COLS),
     ("Customers who ordered in 2006 (selection projection: .customer)",
-     "NWQueryCustomersWithOrders(2006)",
-     [("This.id","ID",56),("This.company","Company",220),
-      ("This.country","Country",110),("This.orderCount","Orders",70)]),
+     "ds.Customers.withOrdersInYear(2006)", CUST_COLS),
     ("Order lines of 2006 orders (path: order.orderDate)",
-     "NWQueryOrderLinesByYear(2006)",
-     [("This.id","Line",50),("This.orderLabel","Order",70),
-      ("This.productLabel","Product",190),("This.quantity","Qty",56),
-      ("This.extendedPrice","Ext. Price",86)]),
+     "ds.OrderDetails.forOrderYear(2006)", ODL_REL_COLS),
+    ("Unshipped orders (literal null in query)",
+     "ds.Orders.unshipped()", ORD_REL_COLS),
+    ("Orders with NWTB-34 + NWTDFN-80 ({x} junction)",
+     'ds.Orders.containingProducts("NWTB-34";"NWTDFN-80")', ORD_REL_COLS),
+    ("Orders New/Invoiced (IN + collection)",
+     "ds.Orders.withStatuses(New collection(0;1))", ORD_REL_COLS),
+    ("Products named like 'chai' (% keyword)",
+     'ds.Products.named("chai")', PROD_COLS),
+    ("Orders with a line qty > 10 (.order projection)",
+     "ds.Orders.withLargeQuantities(10)", ORD_REL_COLS),
 ]
 
 def rel_assign_lines(indent=""):
     return [indent + 'Form.q%d:=%s' % (i, call) for i,(title,call,cols) in enumerate(REL_QUERIES)]
 
 def form_json_relations():
-    W, H = 1100, 800
+    W, H = 1100, 950
     objs = {}
     bg = {"type":"rectangle","left":0,"top":0,"width":W,"height":H,
           "class":"nw-bg","stroke":"transparent","strokeWidth":0}
@@ -1058,12 +1027,14 @@ def form_json_relations():
         "left":16,"top":40,"class":"nw-label","width":900,"height":18,"fontSize":12}
     y0, block, lb_h = 64, 168, 146
     for i,(title,call,cols) in enumerate(REL_QUERIES):
-        ty = y0 + i*block
-        objs["lblQ%d"%i] = {"type":"text","text":title,"left":16,"top":ty,
-                            "class":"nw-label","width":700,"height":18,"fontSize":12,"fontWeight":"bold"}
+        col, row = i % 2, i // 2
+        tx = 16 + col*536
+        ty = y0 + row*block
+        objs["lblQ%d"%i] = {"type":"text","text":title,"left":tx,"top":ty,
+                            "class":"nw-label","width":500,"height":18,"fontSize":12,"fontWeight":"bold"}
         objs["lbQ%d"%i] = {"type":"listbox","listboxType":"collection",
             "dataSource":"Form.q%d"%i,
-            "left":16,"top":ty+22,"width":W-32,"height":lb_h,"resizingMode":"legacy",
+            "left":tx,"top":ty+22,"width":520,"height":lb_h,"resizingMode":"legacy",
             "rowHeight":"24px","verticalAlign":"middle","columns":lbcols_json(cols,"q%d_"%i),
             "fill":"automatic","stroke":"automatic","alternateFill":"automaticAlternate",
             "events":[]}
@@ -1087,8 +1058,9 @@ def form_json_relations():
 
 def gen_relations_method():
     L = ['// Relations — ORDA relation showcase.',
-         '// Each Form.qN is an entity selection produced through relation',
-         '// attributes: query paths, entity-selection chaining, projections.',
+         '// Each Form.qN is an entity selection produced by a ds.<Table>',
+         '// datamodel-class method (Class extends DataClass): query paths,',
+         '// selection chaining/projection, null/IN/{x}/% syntax.',
          'Case of',
          '\t: (FORM Event.code=On Load)']
     L += rel_assign_lines('\t\t')
@@ -1648,6 +1620,71 @@ def gen_entity_class(t):
                   '\treturn This.customer.country']
     return "\n".join(L) + "\n"
 
+# Datamodel classes (Class extends DataClass) — business-logic query API
+# published on ds.<Table>. Each entry: (method name, signature params,
+# body lines, doc line).
+DATACLASS_METHODS = {
+ "Orders": [
+  ("forCustomerCountry", "$country : Text",
+   ['return This.query("customer.country = :1"; $country).orderBy("orderId")'],
+   "Orders whose customer is in $country — query path customer.country (N-to-1)."),
+  ("containingProductsAbove", "$minPrice : Real",
+   ['var $parts', 'var $lines',
+    '$parts:=ds.Products.query("listPrice >= :1"; $minPrice)',
+    '$lines:=$parts.productOrderDetails',
+    'return $lines.order.orderBy("orderId")'],
+   "Orders containing a product priced >= $minPrice — entity-selection chaining products -> lines -> orders."),
+  ("unshipped", "",
+   ['return This.query("shippedDate = null").orderBy("orderId")'],
+   "Orders with shippedDate = null — literal null in the query string."),
+  ("containingProducts", "$code1 : Text; $code2 : Text",
+   ['return This.query("orderOrderDetails.product.productCode = :1 and orderOrderDetails{2}.product.productCode = :2"; $code1; $code2).orderBy("orderId")'],
+   "Orders containing BOTH products — {x} class index for many-to-many via the OrderDetails junction."),
+  ("withStatuses", "$statuses : Collection",
+   ['return This.query("statusId IN :1"; $statuses).orderBy("orderId")'],
+   "Orders whose statusId is in $statuses — IN comparator with a collection value."),
+  ("withLargeQuantities", "$qty : Real",
+   ['return ds.OrderDetails.query("quantity > :1"; $qty).order.orderBy("orderId")'],
+   "Orders having a line with quantity > $qty — .order projection on an OrderDetails selection (relation attribute as selection property)."),
+ ],
+ "Customers": [
+  ("withOrdersInYear", "$year : Integer",
+   ['var $from : Date', 'var $to : Date',
+    '$from:=NWDate(String($year)+"-01-01")',
+    '$to:=NWDate(String($year)+"-12-31")',
+    'return ds.Orders.query("orderDate >= :1 and orderDate <= :2"; $from; $to).customer.orderBy("company")'],
+   "Customers who ordered in $year — relation projection .customer on an entity selection."),
+ ],
+ "OrderDetails": [
+  ("forOrderYear", "$year : Integer",
+   ['var $from : Date', 'var $to : Date',
+    '$from:=NWDate(String($year)+"-01-01")',
+    '$to:=NWDate(String($year)+"-12-31")',
+    'return This.query("order.orderDate >= :1 and order.orderDate <= :2"; $from; $to).orderBy("id")'],
+   "Order lines whose order falls in $year — multi-level path order.orderDate."),
+ ],
+ "Products": [
+  ("named", "$kw : Text",
+   ['return This.query("productName % :1"; $kw).orderBy("productName")'],
+   "Products whose name contains keyword $kw — % contains-keyword comparator."),
+ ],
+}
+
+def gen_dataclass(t):
+    """Sources/Classes/<Table>.4dm — Class extends DataClass with the
+    relation-query business API used by the Relations form."""
+    L = ['// cs.%s — dataclass-level query API (ORDA data model class).' % t["name"],
+         '// Business logic lives here so callers write ds.%s.method(...) —' % t["name"],
+         '// see the Relations form for the showcase.',
+         'Class extends DataClass', '']
+    for mname, params, body, doc in DATACLASS_METHODS.get(t["name"], []):
+        sig = 'Function %s(%s) -> $r : Variant' % (mname, params) if params else 'Function %s() -> $r : Variant' % mname
+        L.append('// ' + doc)
+        L.append(sig)
+        L += ['\t' + b for b in body]
+        L.append('')
+    return "\n".join(L).rstrip() + "\n"
+
 CSS_MAIN = """/* JETDB_Northwind - shared styles (light/dark via prefers-color-scheme).
    Platform control heights live in styleSheets_mac.css / styleSheets_windows.css. */
 
@@ -1818,22 +1855,42 @@ Else
 	$fails:=$fails+1
 End if
 
-// relation showcase: query paths, selection chaining/projection, aggregates
+// relation showcase: datamodel-class methods, aggregates, edge-case syntax
 var $q
 var $c
-$q:=NWQueryOrdersByCountry("USA")
+$q:=ds.Orders.forCustomerCountry("USA")
 If (($q=Null)||($q.length<1))
 	$fails:=$fails+1
 End if
-$q:=NWQueryChainedOrders(50)
+$q:=ds.Orders.containingProductsAbove(50)
 If (($q=Null)||($q.length<1))
 	$fails:=$fails+1
 End if
-$q:=NWQueryCustomersWithOrders(2006)
+$q:=ds.Customers.withOrdersInYear(2006)
 If (($q=Null)||($q.length<1))
 	$fails:=$fails+1
 End if
-$q:=NWQueryOrderLinesByYear(2006)
+$q:=ds.OrderDetails.forOrderYear(2006)
+If (($q=Null)||($q.length<1))
+	$fails:=$fails+1
+End if
+$q:=ds.Orders.unshipped()
+If (($q=Null)||($q.length<1))
+	$fails:=$fails+1
+End if
+$q:=ds.Orders.containingProducts("NWTB-34";"NWTDFN-80")
+If (($q=Null)||($q.length<1))
+	$fails:=$fails+1
+End if
+$q:=ds.Orders.withStatuses(New collection(0;1))
+If (($q=Null)||($q.length<1))
+	$fails:=$fails+1
+End if
+$q:=ds.Products.named("chai")
+If (($q=Null)||($q.length<1))
+	$fails:=$fails+1
+End if
+$q:=ds.Orders.withLargeQuantities(10)
 If (($q=Null)||($q.length<1))
 	$fails:=$fails+1
 End if
@@ -1845,7 +1902,7 @@ $q:=ds.Orders.newSelection()
 If ($q=Null)
 	$fails:=$fails+1
 End if
-LOG EVENT(Into system standard outputs; "relations: USA orders="+String(NWQueryOrdersByCountry("USA").length)+" chained="+String(NWQueryChainedOrders(50).length)+" customers2006="+String(NWQueryCustomersWithOrders(2006).length)+" lines2006="+String(NWQueryOrderLinesByYear(2006).length))
+LOG EVENT(Into system standard outputs; "relations: USA="+String(ds.Orders.forCustomerCountry("USA").length)+" chained="+String(ds.Orders.containingProductsAbove(50).length)+" cust2006="+String(ds.Customers.withOrdersInYear(2006).length)+" lines2006="+String(ds.OrderDetails.forOrderYear(2006).length)+" unshipped="+String(ds.Orders.unshipped().length)+" both="+String(ds.Orders.containingProducts("NWTB-34";"NWTDFN-80").length)+" statuses="+String(ds.Orders.withStatuses(New collection(0;1)).length)+" chai="+String(ds.Products.named("chai").length)+" largeqty="+String(ds.Orders.withLargeQuantities(10).length))
 
 LOG EVENT(Into system standard outputs; "CI checks fails="+String($fails))
 If ($fails=0)
@@ -1974,36 +2031,6 @@ METHOD_DOCS = {
   "NWOrderAction(orderId; action) -> result : Object",
   [("orderId", "Integer", "in", "Orders.orderId primary key"),
    ("action", "Text", "in", "\"invoice\", \"ship\", \"close\" or \"cancel\"")]),
- "NWQueryOrdersByCountry": (
-  "Orders whose customer is located in a given country (relation path in query).",
-  "Showcases ORDA relation attributes inside `.query()`: the path "
-  "`customer.country` traverses the N-to-1 relation `Orders.customer -> "
-  "Customers` without a join. Returns an `Orders` entity selection "
-  "ordered by `orderId`. Used by the Relations form's first pane.",
-  'NWQueryOrdersByCountry(country) -> orders : Variant',
-  [("country", "Text", "in", "Customers.country value, e.g. \"USA\"")]),
- "NWQueryChainedOrders": (
-  "Orders containing at least one product above a price (entity-selection chaining).",
-  "Showcases chaining relation attributes across entity selections: "
-  "`ds.Products.query(...)` -> `.productOrderDetails` (1-to-N) -> "
-  "`.order` (N-to-1) collapses back to a deduplicated `Orders` entity "
-  "selection. Used by the Relations form's second pane.",
-  "NWQueryChainedOrders(minPrice) -> orders : Variant",
-  [("minPrice", "Real", "in", "Minimum Products.listPrice")]),
- "NWQueryCustomersWithOrders": (
-  "Customers who placed at least one order in a year (selection projection).",
-  "Showcases relation attributes as properties of an entity selection: "
-  "`.customer` on the matching `Orders` selection returns a deduplicated "
-  "`Customers` entity selection. Used by the Relations form's third pane.",
-  "NWQueryCustomersWithOrders(year) -> customers : Variant",
-  [("year", "Integer", "in", "Calendar year, e.g. 2006")]),
- "NWQueryOrderLinesByYear": (
-  "Order lines whose order falls in a year (multi-level query path).",
-  "Showcases a two-level attribute path inside `.query()`: "
-  "`order.orderDate` goes OrderDetails -> order (N-to-1) -> orderDate. "
-  "Used by the Relations form's fourth pane.",
-  "NWQueryOrderLinesByYear(year) -> lines : Variant",
-  [("year", "Integer", "in", "Calendar year, e.g. 2006")]),
  "SeedData": (
   "Load the Microsoft Access Northwind sample data into the database.",
   "Idempotent: returns immediately when `ds.Orders` is non-empty, so it is "
@@ -2184,6 +2211,26 @@ def entity_doc(t):
         L.append("")
     return "\n".join(L)
 
+def dataclass_doc(t):
+    name = t["name"]
+    L = ["<!-- cs.%s — dataclass-level query API (Class extends DataClass). -->" % name,
+         "", "## Description", "",
+         "`cs.%s` extends `DataClass`: business-logic query methods published "
+         "on `ds.%s`, so callers write `ds.%s.method(...)` instead of "
+         "hand-written `.query()` strings. Relation paths, chaining, "
+         "projections and advanced query syntax live here; the Relations "
+         "form exercises every method." % (name, name, name), ""]
+    rows = DATACLASS_METHODS.get(name, [])
+    if rows:
+        L.append("| Method | Parameters | Description |")
+        L.append("|---|---|---|")
+        for mname, params, body, doc in rows:
+            ps = "; ".join(p.strip().lstrip("$").replace(" : ", ": ")
+                           for p in params.split(";") if p.strip()) or "—"
+            L.append("| `%s(%s)` | %s | %s |" % (mname, ps, params or "—", doc))
+        L.append("")
+    return "\n".join(L)
+
 FORM_DOCS = {
  "Home": ("Home switchboard — port of the Access Home form.",
    "Dark full-window switchboard with one button per browser form "
@@ -2242,10 +2289,11 @@ def main():
     w("Project/Sources/Methods/ui_shot.4dm", UI_SHOT)
     w("Project/Sources/Methods/ui_shot_capture.4dm", UI_SHOT_CAPTURE)
     w("Project/Sources/Methods/NWNum.4dm", NWNUM)
-    w("Project/Sources/Methods/NWQueryOrdersByCountry.4dm", NWQ_ORDERS_BY_COUNTRY)
-    w("Project/Sources/Methods/NWQueryChainedOrders.4dm", NWQ_CHAINED_ORDERS)
-    w("Project/Sources/Methods/NWQueryCustomersWithOrders.4dm", NWQ_CUSTOMERS_WITH_ORDERS)
-    w("Project/Sources/Methods/NWQueryOrderLinesByYear.4dm", NWQ_ORDER_LINES_BY_YEAR)
+    # Datamodel classes (Class extends DataClass) — ds.<Table> business API
+    for t in TABLES:
+        if t["name"] in DATACLASS_METHODS:
+            w("Project/Sources/Classes/%s.4dm" % t["name"], gen_dataclass(t))
+            w("Documentation/Classes/%s.md" % t["name"], dataclass_doc(t))
     w("Project/Sources/Methods/compileTest.4dm", COMPILETEST)
     w("Project/Sources/Methods/ui_open.4dm", UI_OPEN)
     w("Project/Sources/styleSheets.css", CSS_MAIN)
@@ -2289,12 +2337,15 @@ def main():
     # Relations showcase form (ORDA relation paths / chaining / projections)
     w("Documentation/Forms/Relations.md",
       doc_md("Relations — ORDA relation showcase form.",
-             "Four read-only list boxes, each bound to a `Form.qN` entity "
-             "selection produced through relation attributes: a query path "
-             "(`customer.country`), entity-selection chaining "
-             "(`products -> productOrderDetails -> order`), a selection "
-             "projection (`.customer`), and a multi-level query path "
-             "(`order.orderDate`). Backed by the `NWQuery*` project methods; "
+             "Nine read-only list boxes in two columns, each bound to a "
+             "`Form.qN` entity selection produced by a `ds.<Table>` "
+             "datamodel-class method (`Class extends DataClass`) — the "
+             "business-logic layer published on the data store. Covered "
+             "techniques: query path `customer.country`, entity-selection "
+             "chaining `products -> productOrderDetails -> order`, "
+             "selection projection `.customer`, multi-level path "
+             "`order.orderDate`, literal `null`, `{x}` junction syntax, "
+             "`IN` with a collection, and `%` keyword search. "
              "**Refresh** re-runs them.",
              None, None))
     w("Project/Sources/Forms/Relations/form.4DForm",

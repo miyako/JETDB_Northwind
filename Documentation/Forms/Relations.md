@@ -2,4 +2,4 @@
 
 ## Description
 
-Four read-only list boxes, each bound to a `Form.qN` entity selection produced through relation attributes: a query path (`customer.country`), entity-selection chaining (`products -> productOrderDetails -> order`), a selection projection (`.customer`), and a multi-level query path (`order.orderDate`). Backed by the `NWQuery*` project methods; **Refresh** re-runs them.
+Nine read-only list boxes in two columns, each bound to a `Form.qN` entity selection produced by a `ds.<Table>` datamodel-class method (`Class extends DataClass`) — the business-logic layer published on the data store. Covered techniques: query path `customer.country`, entity-selection chaining `products -> productOrderDetails -> order`, selection projection `.customer`, multi-level path `order.orderDate`, literal `null`, `{x}` junction syntax, `IN` with a collection, and `%` keyword search. **Refresh** re-runs them.
