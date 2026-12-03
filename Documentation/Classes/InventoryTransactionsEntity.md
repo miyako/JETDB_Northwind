@@ -6,6 +6,15 @@ ORDA entity class for the Access `InventoryTransactions` table. Stored attribute
 
 `label` (Text) — display text used by foreign-key dropdowns and list columns.
 
+| Relation attribute | Kind | Target |
+|---|---|---|
+| `transactionType` | entity (N→1) | InventoryTransactionTypes |
+| `product` | entity (N→1) | Products |
+| `purchaseOrder` | entity (N→1) | PurchaseOrders |
+| `customerOrder` | entity (N→1) | Orders |
+| `inventoryTransactionInventoryTransactions` | entity selection (1→N) | OrderDetails |
+| `inventoryTransactionInventoryTransactions` | entity selection (1→N) | PurchaseOrderDetails |
+
 | Computed attribute | Type | Description |
 |---|---|---|
 | `transactionTypeLabel` | Text | Label of the transaction type. |

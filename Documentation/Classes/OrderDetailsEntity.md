@@ -6,6 +6,14 @@ ORDA entity class for the Access `OrderDetails` table. Stored attributes map 1:1
 
 `label` (Text) — display text used by foreign-key dropdowns and list columns.
 
+| Relation attribute | Kind | Target |
+|---|---|---|
+| `order` | entity (N→1) | Orders |
+| `product` | entity (N→1) | Products |
+| `status` | entity (N→1) | OrderDetailsStatus |
+| `purchaseOrder` | entity (N→1) | PurchaseOrders |
+| `inventoryTransaction` | entity (N→1) | InventoryTransactions |
+
 | Computed attribute | Type | Description |
 |---|---|---|
 | `orderLabel` | Text | Label of the related order. |

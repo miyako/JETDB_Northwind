@@ -30,6 +30,7 @@ Case of
 			Form.dd_submittedById.ids.push($r.id)
 		End for each
 		Form.rows:=ds.PurchaseOrders.all().orderBy("purchaseOrderId")
+		Form.rel0:=ds.PurchaseOrderDetails.query("id = -1")
 		Form.isNew:=True
 		Form.selected:=ds.PurchaseOrders.new()
 
@@ -65,6 +66,11 @@ Case of
 				NWSetDropdown(Form.dd_submittedById; Null)
 			Else
 				NWSetDropdown(Form.dd_submittedById; Form.selected.submittedBy.id)
+			End if
+			If (Form.isNew)
+				Form.rel0:=ds.PurchaseOrderDetails.query("id = -1")
+			Else
+				Form.rel0:=Form.selected.purchaseOrderPurchaseOrderDetails
 			End if
 		End if
 End case

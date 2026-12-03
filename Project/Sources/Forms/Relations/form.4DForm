@@ -1,0 +1,424 @@
+{
+	"$4d": {
+		"version": "1",
+		"kind": "form"
+	},
+	"windowSizingX": "fixed",
+	"windowSizingY": "fixed",
+	"windowMinWidth": 1100,
+	"windowMinHeight": 800,
+	"windowMaxWidth": 1100,
+	"windowMaxHeight": 800,
+	"rightMargin": 0,
+	"bottomMargin": 0,
+	"events": [
+		"onLoad"
+	],
+	"windowTitle": "Relations",
+	"destination": "detailScreen",
+	"method": "method.4dm",
+	"pages": [
+		{
+			"objects": {
+				"bg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1100,
+					"height": 800,
+					"class": "nw-bg",
+					"stroke": "transparent",
+					"strokeWidth": 0
+				}
+			}
+		},
+		{
+			"objects": {
+				"bg": {
+					"type": "rectangle",
+					"left": 0,
+					"top": 0,
+					"width": 1100,
+					"height": 800,
+					"class": "nw-bg",
+					"stroke": "transparent",
+					"strokeWidth": 0
+				},
+				"hdrTitle": {
+					"type": "text",
+					"text": "Relations",
+					"left": 16,
+					"top": 12,
+					"class": "nw-title",
+					"width": 300,
+					"height": 26,
+					"fontSize": 18,
+					"fontWeight": "bold"
+				},
+				"hdrSub": {
+					"type": "text",
+					"text": "ORDA relation showcase — entity selections built through relation attributes, query paths and chained traversals",
+					"left": 16,
+					"top": 40,
+					"class": "nw-label",
+					"width": 900,
+					"height": 18,
+					"fontSize": 12
+				},
+				"lblQ0": {
+					"type": "text",
+					"text": "Orders — USA customers (query path: customer.country)",
+					"left": 16,
+					"top": 64,
+					"class": "nw-label",
+					"width": 700,
+					"height": 18,
+					"fontSize": 12,
+					"fontWeight": "bold"
+				},
+				"lbQ0": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.q0",
+					"left": 16,
+					"top": 86,
+					"width": 1068,
+					"height": 146,
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"verticalAlign": "middle",
+					"columns": [
+						{
+							"name": "q0_0",
+							"dataSource": "This.orderId",
+							"width": 56,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "q0_h0",
+								"text": "Order"
+							}
+						},
+						{
+							"name": "q0_1",
+							"dataSource": "This.customerLabel",
+							"width": 170,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "q0_h1",
+								"text": "Customer"
+							}
+						},
+						{
+							"name": "q0_2",
+							"dataSource": "This.shipCountry",
+							"width": 100,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "q0_h2",
+								"text": "Ship Country"
+							}
+						},
+						{
+							"name": "q0_3",
+							"dataSource": "This.orderDate",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "q0_h3",
+								"text": "Date"
+							}
+						},
+						{
+							"name": "q0_4",
+							"dataSource": "This.orderTotal",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "q0_h4",
+								"text": "Total"
+							}
+						}
+					],
+					"fill": "automatic",
+					"stroke": "automatic",
+					"alternateFill": "automaticAlternate",
+					"events": []
+				},
+				"lblQ1": {
+					"type": "text",
+					"text": "Orders with products ≥ $50 (entity-selection chaining)",
+					"left": 16,
+					"top": 232,
+					"class": "nw-label",
+					"width": 700,
+					"height": 18,
+					"fontSize": 12,
+					"fontWeight": "bold"
+				},
+				"lbQ1": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.q1",
+					"left": 16,
+					"top": 254,
+					"width": 1068,
+					"height": 146,
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"verticalAlign": "middle",
+					"columns": [
+						{
+							"name": "q1_0",
+							"dataSource": "This.orderId",
+							"width": 56,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "q1_h0",
+								"text": "Order"
+							}
+						},
+						{
+							"name": "q1_1",
+							"dataSource": "This.customerLabel",
+							"width": 170,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "q1_h1",
+								"text": "Customer"
+							}
+						},
+						{
+							"name": "q1_2",
+							"dataSource": "This.orderDate",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "q1_h2",
+								"text": "Date"
+							}
+						},
+						{
+							"name": "q1_3",
+							"dataSource": "This.orderTotal",
+							"width": 90,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "q1_h3",
+								"text": "Total"
+							}
+						}
+					],
+					"fill": "automatic",
+					"stroke": "automatic",
+					"alternateFill": "automaticAlternate",
+					"events": []
+				},
+				"lblQ2": {
+					"type": "text",
+					"text": "Customers who ordered in 2006 (selection projection: .customer)",
+					"left": 16,
+					"top": 400,
+					"class": "nw-label",
+					"width": 700,
+					"height": 18,
+					"fontSize": 12,
+					"fontWeight": "bold"
+				},
+				"lbQ2": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.q2",
+					"left": 16,
+					"top": 422,
+					"width": 1068,
+					"height": 146,
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"verticalAlign": "middle",
+					"columns": [
+						{
+							"name": "q2_0",
+							"dataSource": "This.id",
+							"width": 56,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "q2_h0",
+								"text": "ID"
+							}
+						},
+						{
+							"name": "q2_1",
+							"dataSource": "This.company",
+							"width": 220,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "q2_h1",
+								"text": "Company"
+							}
+						},
+						{
+							"name": "q2_2",
+							"dataSource": "This.country",
+							"width": 110,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "q2_h2",
+								"text": "Country"
+							}
+						},
+						{
+							"name": "q2_3",
+							"dataSource": "This.orderCount",
+							"width": 70,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "q2_h3",
+								"text": "Orders"
+							}
+						}
+					],
+					"fill": "automatic",
+					"stroke": "automatic",
+					"alternateFill": "automaticAlternate",
+					"events": []
+				},
+				"lblQ3": {
+					"type": "text",
+					"text": "Order lines of 2006 orders (path: order.orderDate)",
+					"left": 16,
+					"top": 568,
+					"class": "nw-label",
+					"width": 700,
+					"height": 18,
+					"fontSize": 12,
+					"fontWeight": "bold"
+				},
+				"lbQ3": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.q3",
+					"left": 16,
+					"top": 590,
+					"width": 1068,
+					"height": 146,
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"verticalAlign": "middle",
+					"columns": [
+						{
+							"name": "q3_0",
+							"dataSource": "This.id",
+							"width": 50,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "q3_h0",
+								"text": "Line"
+							}
+						},
+						{
+							"name": "q3_1",
+							"dataSource": "This.orderLabel",
+							"width": 70,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "q3_h1",
+								"text": "Order"
+							}
+						},
+						{
+							"name": "q3_2",
+							"dataSource": "This.productLabel",
+							"width": 190,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "q3_h2",
+								"text": "Product"
+							}
+						},
+						{
+							"name": "q3_3",
+							"dataSource": "This.quantity",
+							"width": 56,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "q3_h3",
+								"text": "Qty"
+							}
+						},
+						{
+							"name": "q3_4",
+							"dataSource": "This.extendedPrice",
+							"width": 86,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "q3_h4",
+								"text": "Ext. Price"
+							}
+						}
+					],
+					"fill": "automatic",
+					"stroke": "automatic",
+					"alternateFill": "automaticAlternate",
+					"events": []
+				},
+				"btnRefresh": {
+					"type": "button",
+					"text": "Refresh",
+					"left": 16,
+					"top": 756,
+					"width": 96,
+					"class": "default",
+					"method": "ObjectMethods/btnRefresh.4dm",
+					"events": [
+						"onClick"
+					]
+				},
+				"btnClose": {
+					"type": "button",
+					"text": "Close",
+					"left": 990,
+					"top": 756,
+					"width": 96,
+					"class": "default",
+					"action": "cancel"
+				}
+			}
+		}
+	]
+}

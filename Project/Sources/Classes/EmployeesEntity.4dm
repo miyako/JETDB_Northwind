@@ -24,3 +24,7 @@ Function get label() : Text
 		End if
 	End if
 	return ""
+
+// orderCount — number of orders handled by this employee
+Function get orderCount() : Integer
+	return This.employeeOrders.length

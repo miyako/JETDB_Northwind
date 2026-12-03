@@ -6,9 +6,9 @@
 	"windowSizingX": "fixed",
 	"windowSizingY": "fixed",
 	"windowMinWidth": 1100,
-	"windowMinHeight": 700,
+	"windowMinHeight": 780,
 	"windowMaxWidth": 1100,
-	"windowMaxHeight": 700,
+	"windowMaxHeight": 780,
 	"rightMargin": 0,
 	"bottomMargin": 0,
 	"events": [
@@ -27,7 +27,7 @@
 					"left": 0,
 					"top": 0,
 					"width": 1100,
-					"height": 700,
+					"height": 780,
 					"class": "nw-bg",
 					"stroke": "transparent",
 					"strokeWidth": 0
@@ -41,7 +41,7 @@
 					"left": 0,
 					"top": 0,
 					"width": 1100,
-					"height": 700,
+					"height": 780,
 					"class": "nw-bg",
 					"stroke": "transparent",
 					"strokeWidth": 0
@@ -65,7 +65,7 @@
 					"left": 16,
 					"top": 52,
 					"width": 560,
-					"height": 560,
+					"height": 300,
 					"resizingMode": "legacy",
 					"rowHeight": "24px",
 					"verticalAlign": "middle",
@@ -78,7 +78,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h0",
+								"name": "ch0",
 								"text": "PO"
 							}
 						},
@@ -90,7 +90,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h1",
+								"name": "ch1",
 								"text": "Supplier"
 							}
 						},
@@ -102,7 +102,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h2",
+								"name": "ch2",
 								"text": "Created"
 							}
 						},
@@ -114,7 +114,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h3",
+								"name": "ch3",
 								"text": "Status"
 							}
 						},
@@ -126,7 +126,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h4",
+								"name": "ch4",
 								"text": "Ship Fee"
 							}
 						},
@@ -138,7 +138,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h5",
+								"name": "ch5",
 								"text": "Paid"
 							}
 						}
@@ -149,6 +149,83 @@
 					"events": [
 						"onSelectionChange"
 					]
+				},
+				"lblRel0": {
+					"type": "text",
+					"text": "PO Lines — related",
+					"left": 16,
+					"top": 364,
+					"class": "nw-label",
+					"width": 300,
+					"height": 18,
+					"fontSize": 12,
+					"fontWeight": "bold"
+				},
+				"lbRelated0": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.rel0",
+					"left": 16,
+					"top": 384,
+					"width": 560,
+					"height": 334,
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"verticalAlign": "middle",
+					"columns": [
+						{
+							"name": "r0_0",
+							"dataSource": "This.id",
+							"width": 50,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "r0_h0",
+								"text": "Line"
+							}
+						},
+						{
+							"name": "r0_1",
+							"dataSource": "This.productLabel",
+							"width": 180,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "r0_h1",
+								"text": "Product"
+							}
+						},
+						{
+							"name": "r0_2",
+							"dataSource": "This.quantity",
+							"width": 56,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "r0_h2",
+								"text": "Qty"
+							}
+						},
+						{
+							"name": "r0_3",
+							"dataSource": "This.unitCost",
+							"width": 80,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "r0_h3",
+								"text": "Cost"
+							}
+						}
+					],
+					"fill": "automatic",
+					"stroke": "automatic",
+					"alternateFill": "automaticAlternate",
+					"events": []
 				},
 				"lbl_supplierId": {
 					"type": "text",
@@ -457,7 +534,7 @@
 					"type": "button",
 					"text": "New",
 					"left": 16,
-					"top": 656,
+					"top": 736,
 					"width": 96,
 					"class": "default",
 					"method": "ObjectMethods/btnNew.4dm",
@@ -469,7 +546,7 @@
 					"type": "button",
 					"text": "Save",
 					"left": 116,
-					"top": 656,
+					"top": 736,
 					"width": 96,
 					"class": "default",
 					"method": "ObjectMethods/btnSave.4dm",
@@ -481,7 +558,7 @@
 					"type": "button",
 					"text": "Delete",
 					"left": 216,
-					"top": 656,
+					"top": 736,
 					"width": 96,
 					"class": "default",
 					"method": "ObjectMethods/btnDelete.4dm",
@@ -493,7 +570,7 @@
 					"type": "button",
 					"text": "Refresh",
 					"left": 316,
-					"top": 656,
+					"top": 736,
 					"width": 96,
 					"class": "default",
 					"method": "ObjectMethods/btnRefresh.4dm",
@@ -505,7 +582,7 @@
 					"type": "button",
 					"text": "Close",
 					"left": 990,
-					"top": 656,
+					"top": 736,
 					"width": 96,
 					"class": "default",
 					"action": "cancel"

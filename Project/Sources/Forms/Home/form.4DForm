@@ -6,9 +6,9 @@
 	"windowSizingX": "fixed",
 	"windowSizingY": "fixed",
 	"windowMinWidth": 560,
-	"windowMinHeight": 520,
+	"windowMinHeight": 576,
 	"windowMaxWidth": 560,
-	"windowMaxHeight": 520,
+	"windowMaxHeight": 576,
 	"rightMargin": 0,
 	"bottomMargin": 0,
 	"events": [
@@ -25,7 +25,7 @@
 					"left": 0,
 					"top": 0,
 					"width": 560,
-					"height": 520,
+					"height": 576,
 					"class": "nw-home-bg",
 					"stroke": "transparent",
 					"strokeWidth": 0
@@ -224,11 +224,24 @@
 						"onClick"
 					]
 				},
+				"btnRelations": {
+					"type": "button",
+					"text": "Relations",
+					"left": 290,
+					"top": 436,
+					"width": 250,
+					"class": "nw-home-btn",
+					"fontSize": 13,
+					"method": "ObjectMethods/btnRelations.4dm",
+					"events": [
+						"onClick"
+					]
+				},
 				"btnSelfTest": {
 					"type": "button",
 					"text": "Self Test",
-					"left": 290,
-					"top": 436,
+					"left": 24,
+					"top": 492,
 					"width": 250,
 					"class": "nw-home-btn",
 					"fontSize": 13,

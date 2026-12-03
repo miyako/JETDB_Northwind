@@ -6,9 +6,9 @@
 	"windowSizingX": "fixed",
 	"windowSizingY": "fixed",
 	"windowMinWidth": 1100,
-	"windowMinHeight": 700,
+	"windowMinHeight": 780,
 	"windowMaxWidth": 1100,
-	"windowMaxHeight": 700,
+	"windowMaxHeight": 780,
 	"rightMargin": 0,
 	"bottomMargin": 0,
 	"events": [
@@ -27,7 +27,7 @@
 					"left": 0,
 					"top": 0,
 					"width": 1100,
-					"height": 700,
+					"height": 780,
 					"class": "nw-bg",
 					"stroke": "transparent",
 					"strokeWidth": 0
@@ -41,7 +41,7 @@
 					"left": 0,
 					"top": 0,
 					"width": 1100,
-					"height": 700,
+					"height": 780,
 					"class": "nw-bg",
 					"stroke": "transparent",
 					"strokeWidth": 0
@@ -65,7 +65,7 @@
 					"left": 16,
 					"top": 52,
 					"width": 560,
-					"height": 560,
+					"height": 300,
 					"resizingMode": "legacy",
 					"rowHeight": "24px",
 					"verticalAlign": "middle",
@@ -78,7 +78,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h0",
+								"name": "ch0",
 								"text": "Order"
 							}
 						},
@@ -90,7 +90,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h1",
+								"name": "ch1",
 								"text": "Customer"
 							}
 						},
@@ -102,7 +102,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h2",
+								"name": "ch2",
 								"text": "Date"
 							}
 						},
@@ -114,7 +114,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h3",
+								"name": "ch3",
 								"text": "Year"
 							}
 						},
@@ -126,7 +126,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h4",
+								"name": "ch4",
 								"text": "Qtr"
 							}
 						},
@@ -138,7 +138,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h5",
+								"name": "ch5",
 								"text": "Status"
 							}
 						},
@@ -150,7 +150,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h6",
+								"name": "ch6",
 								"text": "Total"
 							}
 						}
@@ -161,6 +161,148 @@
 					"events": [
 						"onSelectionChange"
 					]
+				},
+				"lblRel0": {
+					"type": "text",
+					"text": "Order Lines — related",
+					"left": 16,
+					"top": 364,
+					"class": "nw-label",
+					"width": 300,
+					"height": 18,
+					"fontSize": 12,
+					"fontWeight": "bold"
+				},
+				"lbRelated0": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.rel0",
+					"left": 16,
+					"top": 384,
+					"width": 560,
+					"height": 154,
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"verticalAlign": "middle",
+					"columns": [
+						{
+							"name": "r0_0",
+							"dataSource": "This.id",
+							"width": 50,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "r0_h0",
+								"text": "Line"
+							}
+						},
+						{
+							"name": "r0_1",
+							"dataSource": "This.productLabel",
+							"width": 180,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "r0_h1",
+								"text": "Product"
+							}
+						},
+						{
+							"name": "r0_2",
+							"dataSource": "This.quantity",
+							"width": 56,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "r0_h2",
+								"text": "Qty"
+							}
+						},
+						{
+							"name": "r0_3",
+							"dataSource": "This.extendedPrice",
+							"width": 86,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "r0_h3",
+								"text": "Ext. Price"
+							}
+						}
+					],
+					"fill": "automatic",
+					"stroke": "automatic",
+					"alternateFill": "automaticAlternate",
+					"events": []
+				},
+				"lblRel1": {
+					"type": "text",
+					"text": "Invoices — related",
+					"left": 16,
+					"top": 544,
+					"class": "nw-label",
+					"width": 300,
+					"height": 18,
+					"fontSize": 12,
+					"fontWeight": "bold"
+				},
+				"lbRelated1": {
+					"type": "listbox",
+					"listboxType": "collection",
+					"dataSource": "Form.rel1",
+					"left": 16,
+					"top": 564,
+					"width": 560,
+					"height": 154,
+					"resizingMode": "legacy",
+					"rowHeight": "24px",
+					"verticalAlign": "middle",
+					"columns": [
+						{
+							"name": "r1_0",
+							"dataSource": "This.invoiceId",
+							"width": 64,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "r1_h0",
+								"text": "Invoice"
+							}
+						},
+						{
+							"name": "r1_1",
+							"dataSource": "This.invoiceDate",
+							"width": 96,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "r1_h1",
+								"text": "Date"
+							}
+						},
+						{
+							"name": "r1_2",
+							"dataSource": "This.amountDue",
+							"width": 100,
+							"minWidth": 40,
+							"truncateMode": "none",
+							"enterable": false,
+							"header": {
+								"name": "r1_h2",
+								"text": "Amount Due"
+							}
+						}
+					],
+					"fill": "automatic",
+					"stroke": "automatic",
+					"alternateFill": "automaticAlternate",
+					"events": []
 				},
 				"lbl_employeeId": {
 					"type": "text",
@@ -547,7 +689,7 @@
 					"type": "button",
 					"text": "New",
 					"left": 16,
-					"top": 656,
+					"top": 736,
 					"width": 96,
 					"class": "default",
 					"method": "ObjectMethods/btnNew.4dm",
@@ -559,7 +701,7 @@
 					"type": "button",
 					"text": "Save",
 					"left": 116,
-					"top": 656,
+					"top": 736,
 					"width": 96,
 					"class": "default",
 					"method": "ObjectMethods/btnSave.4dm",
@@ -571,7 +713,7 @@
 					"type": "button",
 					"text": "Delete",
 					"left": 216,
-					"top": 656,
+					"top": 736,
 					"width": 96,
 					"class": "default",
 					"method": "ObjectMethods/btnDelete.4dm",
@@ -583,7 +725,7 @@
 					"type": "button",
 					"text": "Refresh",
 					"left": 316,
-					"top": 656,
+					"top": 736,
 					"width": 96,
 					"class": "default",
 					"method": "ObjectMethods/btnRefresh.4dm",
@@ -595,7 +737,7 @@
 					"type": "button",
 					"text": "Details",
 					"left": 430,
-					"top": 656,
+					"top": 736,
 					"width": 96,
 					"class": "default",
 					"method": "ObjectMethods/btnDetails.4dm",
@@ -607,7 +749,7 @@
 					"type": "button",
 					"text": "Invoice",
 					"left": 540,
-					"top": 656,
+					"top": 736,
 					"width": 96,
 					"class": "default",
 					"method": "ObjectMethods/btnAction_invoice.4dm",
@@ -619,7 +761,7 @@
 					"type": "button",
 					"text": "Ship",
 					"left": 650,
-					"top": 656,
+					"top": 736,
 					"width": 96,
 					"class": "default",
 					"method": "ObjectMethods/btnAction_ship.4dm",
@@ -631,7 +773,7 @@
 					"type": "button",
 					"text": "Close Order",
 					"left": 760,
-					"top": 656,
+					"top": 736,
 					"width": 96,
 					"class": "default",
 					"method": "ObjectMethods/btnAction_close.4dm",
@@ -643,7 +785,7 @@
 					"type": "button",
 					"text": "Cancel Order",
 					"left": 870,
-					"top": 656,
+					"top": 736,
 					"width": 96,
 					"class": "default",
 					"method": "ObjectMethods/btnAction_cancel.4dm",
@@ -655,7 +797,7 @@
 					"type": "button",
 					"text": "Close",
 					"left": 990,
-					"top": 656,
+					"top": 736,
 					"width": 96,
 					"class": "default",
 					"action": "cancel"

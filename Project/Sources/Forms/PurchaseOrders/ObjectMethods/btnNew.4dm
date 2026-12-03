@@ -8,4 +8,9 @@ If (FORM Event.code=On Clicked)
 	NWSetDropdown(Form.dd_statusId; Null)
 	NWSetDropdown(Form.dd_approvedById; Null)
 	NWSetDropdown(Form.dd_submittedById; Null)
+	If (Form.isNew)
+		Form.rel0:=ds.PurchaseOrderDetails.query("id = -1")
+	Else
+		Form.rel0:=Form.selected.purchaseOrderPurchaseOrderDetails
+	End if
 End if

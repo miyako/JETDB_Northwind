@@ -15,5 +15,10 @@ If (FORM Event.code=On Clicked)
 		Else
 			Form.isNew:=False
 		End if
+		If (Form.isNew)
+			Form.rel0:=ds.PurchaseOrders.query("purchaseOrderId = -1")
+		Else
+			Form.rel0:=Form.selected.supplierPurchaseOrders
+		End if
 	End if
 End if

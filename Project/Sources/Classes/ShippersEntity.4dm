@@ -24,3 +24,7 @@ Function get label() : Text
 		End if
 	End if
 	return ""
+
+// orderCount — number of orders shipped by this shipper
+Function get orderCount() : Integer
+	return This.shipperOrders.length

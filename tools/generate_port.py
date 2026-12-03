@@ -796,6 +796,47 @@ End if
 return Num($v)
 """
 
+NWQ_ORDERS_BY_COUNTRY = """#DECLARE($country : Text) -> $result : Variant
+// NWQueryOrdersByCountry — orders whose customer is located in $country.
+// The query path "customer.country" traverses the N-to-1 relation
+// attribute Orders.customer -> Customers inside .query().
+return ds.Orders.query("customer.country = :1"; $country).orderBy("orderId")
+"""
+
+NWQ_CHAINED_ORDERS = """#DECLARE($minPrice : Real) -> $result : Variant
+// NWQueryChainedOrders — orders containing at least one product whose
+// listPrice >= $minPrice. Entity-selection chaining: products ->
+// productOrderDetails (1-to-N) -> .order (N-to-1) collapses back to a
+// deduplicated Orders selection.
+var $parts
+var $lines
+$parts:=ds.Products.query("listPrice >= :1"; $minPrice)
+$lines:=$parts.productOrderDetails
+return $lines.order.orderBy("orderId")
+"""
+
+NWQ_CUSTOMERS_WITH_ORDERS = """#DECLARE($year : Integer) -> $result : Variant
+// NWQueryCustomersWithOrders — customers who placed at least one order in
+// $year. Relation projection on an entity selection: .customer maps the
+// matching orders to their related customers, deduplicated.
+var $from : Date
+var $to : Date
+$from:=NWDate(String($year)+"-01-01")
+$to:=NWDate(String($year)+"-12-31")
+return ds.Orders.query("orderDate >= :1 and orderDate <= :2"; $from; $to).customer.orderBy("company")
+"""
+
+NWQ_ORDER_LINES_BY_YEAR = """#DECLARE($year : Integer) -> $result : Variant
+// NWQueryOrderLinesByYear — order lines whose order falls in $year.
+// Multi-level path "order.orderDate" inside .query(): OrderDetails ->
+// order (N-to-1) -> orderDate.
+var $from : Date
+var $to : Date
+$from:=NWDate(String($year)+"-01-01")
+$to:=NWDate(String($year)+"-12-31")
+return ds.OrderDetails.query("order.orderDate >= :1 and order.orderDate <= :2"; $from; $to).orderBy("id")
+"""
+
 UI_SHOT = """//%attributes = {"invisible":true}
 // GUI smoke-test endpoint: opens a form with DIALOG, screenshots it, quits.
 // Usage: 4D Project.4DProject --data=<file> --startup-method=ui_shot \
@@ -884,25 +925,49 @@ def field_label(fn):
 
 # FORMS — every entry becomes Sources/Forms/<name>/.
 # cols: (dataSource expression on This, header, width)
+# related: (pane title, 1-to-N relation attribute, target table, cols) —
+# each becomes a bottom list box bound to Form.relN, an entity selection
+# taken from Form.selected.<attr> (the ORDA relation attribute).
+ORD_COLS = [("This.orderId","Order",56),("This.customerLabel","Customer",170),
+            ("This.orderDate","Date",90),("This.orderTotal","Total",90)]
+ODL_COLS = [("This.id","Line",50),("This.productLabel","Product",180),
+            ("This.quantity","Qty",56),("This.extendedPrice","Ext. Price",86)]
+INV_COLS = [("This.invoiceId","Invoice",64),("This.invoiceDate","Date",96),
+            ("This.amountDue","Amount Due",100)]
+PO_COLS = [("This.purchaseOrderId","PO",56),("This.supplierLabel","Supplier",170),
+           ("This.creationDate","Created",100),("This.paymentAmount","Paid",90)]
+POD_COLS = [("This.id","Line",50),("This.productLabel","Product",180),
+            ("This.quantity","Qty",56),("This.unitCost","Cost",80)]
+ITX_COLS = [("This.transactionId","Txn",56),("This.transactionTypeLabel","Type",100),
+            ("This.quantity","Qty",60),("This.createdDate","Date",100)]
+
 FORMS = [
  dict(name="Customers", table="Customers", title="Customers", accessForm="Customers",
-      cols=[("This.id","ID",64),("This.company","Company",200),("This.city","City",120),("This.country","Country",120)]),
+      cols=[("This.id","ID",64),("This.company","Company",200),("This.city","City",120),("This.country","Country",120)],
+      related=[("Orders","customerOrders","Orders",ORD_COLS)]),
  dict(name="Employees", table="Employees", title="Employees", accessForm="Employees",
-      cols=[("This.id","ID",64),("This.company","Company",200),("This.jobTitle","Job Title",140),("This.city","City",110)]),
+      cols=[("This.id","ID",64),("This.company","Company",200),("This.jobTitle","Job Title",140),("This.city","City",110)],
+      related=[("Orders","employeeOrders","Orders",ORD_COLS)]),
  dict(name="Shippers", table="Shippers", title="Shippers", accessForm="Shippers",
-      cols=[("This.id","ID",64),("This.company","Company",200),("This.city","City",120),("This.country","Country",120)]),
+      cols=[("This.id","ID",64),("This.company","Company",200),("This.city","City",120),("This.country","Country",120)],
+      related=[("Orders","shipperOrders","Orders",ORD_COLS)]),
  dict(name="Suppliers", table="Suppliers", title="Suppliers", accessForm="Suppliers",
-      cols=[("This.id","ID",64),("This.company","Company",200),("This.city","City",120),("This.country","Country",120)]),
+      cols=[("This.id","ID",64),("This.company","Company",200),("This.city","City",120),("This.country","Country",120)],
+      related=[("Purchase Orders","supplierPurchaseOrders","PurchaseOrders",PO_COLS)]),
  dict(name="Products", table="Products", title="Products", accessForm="Products",
       cols=[("This.id","ID",56),("This.productCode","Code",90),("This.productName","Product",190),
             ("This.category","Category",110),("This.qtyOnHand","On Hand",70),("This.qtyToReorder","To Reorder",80),
-            ("This.listPrice","List Price",90)]),
+            ("This.listPrice","List Price",90)],
+      related=[("Order Lines","productOrderDetails","OrderDetails",ODL_COLS),
+               ("Inventory Transactions","productInventoryTransactions","InventoryTransactions",ITX_COLS)]),
  dict(name="Orders", table="Orders", title="Orders", accessForm="Orders",
       cols=[("This.orderId","Order",60),("This.customerLabel","Customer",170),("This.orderDate","Date",90),
             ("This.orderYear","Year",56),("This.orderQuarter","Qtr",44),("This.statusLabel","Status",90),
             ("This.orderTotal","Total",90)],
       extra=[("btnDetails","Details"),("btnAction_invoice","Invoice"),("btnAction_ship","Ship"),
-             ("btnAction_close","Close Order"),("btnAction_cancel","Cancel Order")]),
+             ("btnAction_close","Close Order"),("btnAction_cancel","Cancel Order")],
+      related=[("Order Lines","orderOrderDetails","OrderDetails",ODL_COLS),
+               ("Invoices","orderInvoices","Invoices",INV_COLS)]),
  dict(name="OrderDetails", table="OrderDetails", title="Order Details", accessForm="Order Details",
       filterField="orderId",
       cols=[("This.id","Line",56),("This.orderLabel","Order",80),("This.productLabel","Product",190),
@@ -910,7 +975,8 @@ FORMS = [
             ("This.extendedPrice","Ext. Price",90),("This.statusLabel","Status",90)]),
  dict(name="PurchaseOrders", table="PurchaseOrders", title="Purchase Orders", accessForm="Purchase Orders",
       cols=[("This.purchaseOrderId","PO",56),("This.supplierLabel","Supplier",190),("This.creationDate","Created",100),
-            ("This.statusLabel","Status",90),("This.shippingFee","Ship Fee",80),("This.paymentAmount","Paid",90)]),
+            ("This.statusLabel","Status",90),("This.shippingFee","Ship Fee",80),("This.paymentAmount","Paid",90)],
+      related=[("PO Lines","purchaseOrderPurchaseOrderDetails","PurchaseOrderDetails",POD_COLS)]),
  dict(name="PurchaseOrderDetails", table="PurchaseOrderDetails", title="Purchase Order Details",
       accessForm="Purchase Order Details", filterField="purchaseOrderId",
       cols=[("This.id","Line",56),("This.purchaseOrderLabel","PO",80),("This.productLabel","Product",190),
@@ -949,8 +1015,92 @@ HOME_BUTTONS = [
     ("btnSales","Sales Analysis","SalesReport","Sales Analysis"),
     ("btnShippers","Shippers","Shippers","Shippers"),
     ("btnSuppliers","Suppliers","Suppliers","Suppliers"),
+    ("btnRelations","Relations","Relations","Relations"),
     ("btnSelfTest","Self Test",None,None),
 ]
+
+# Relations showcase form — one list box per relation-path query.
+# (pane title, Form.qN assignment expression, list columns)
+REL_QUERIES = [
+    ("Orders — USA customers (query path: customer.country)",
+     'NWQueryOrdersByCountry("USA")',
+     [("This.orderId","Order",56),("This.customerLabel","Customer",170),
+      ("This.shipCountry","Ship Country",100),("This.orderDate","Date",90),
+      ("This.orderTotal","Total",90)]),
+    ("Orders with products ≥ $50 (entity-selection chaining)",
+     "NWQueryChainedOrders(50)",
+     [("This.orderId","Order",56),("This.customerLabel","Customer",170),
+      ("This.orderDate","Date",90),("This.orderTotal","Total",90)]),
+    ("Customers who ordered in 2006 (selection projection: .customer)",
+     "NWQueryCustomersWithOrders(2006)",
+     [("This.id","ID",56),("This.company","Company",220),
+      ("This.country","Country",110),("This.orderCount","Orders",70)]),
+    ("Order lines of 2006 orders (path: order.orderDate)",
+     "NWQueryOrderLinesByYear(2006)",
+     [("This.id","Line",50),("This.orderLabel","Order",70),
+      ("This.productLabel","Product",190),("This.quantity","Qty",56),
+      ("This.extendedPrice","Ext. Price",86)]),
+]
+
+def rel_assign_lines(indent=""):
+    return [indent + 'Form.q%d:=%s' % (i, call) for i,(title,call,cols) in enumerate(REL_QUERIES)]
+
+def form_json_relations():
+    W, H = 1100, 800
+    objs = {}
+    bg = {"type":"rectangle","left":0,"top":0,"width":W,"height":H,
+          "class":"nw-bg","stroke":"transparent","strokeWidth":0}
+    objs["bg"] = bg
+    objs["hdrTitle"] = {"type":"text","text":"Relations","left":16,"top":12,
+                        "class":"nw-title","width":300,"height":26,"fontSize":18,"fontWeight":"bold"}
+    objs["hdrSub"] = {"type":"text",
+        "text":"ORDA relation showcase — entity selections built through relation attributes, query paths and chained traversals",
+        "left":16,"top":40,"class":"nw-label","width":900,"height":18,"fontSize":12}
+    y0, block, lb_h = 64, 168, 146
+    for i,(title,call,cols) in enumerate(REL_QUERIES):
+        ty = y0 + i*block
+        objs["lblQ%d"%i] = {"type":"text","text":title,"left":16,"top":ty,
+                            "class":"nw-label","width":700,"height":18,"fontSize":12,"fontWeight":"bold"}
+        objs["lbQ%d"%i] = {"type":"listbox","listboxType":"collection",
+            "dataSource":"Form.q%d"%i,
+            "left":16,"top":ty+22,"width":W-32,"height":lb_h,"resizingMode":"legacy",
+            "rowHeight":"24px","verticalAlign":"middle","columns":lbcols_json(cols,"q%d_"%i),
+            "fill":"automatic","stroke":"automatic","alternateFill":"automaticAlternate",
+            "events":[]}
+    by = H-44
+    objs["btnRefresh"] = {"type":"button","text":"Refresh","left":16,"top":by,"width":96,"class":"default",
+                          "method":"ObjectMethods/btnRefresh.4dm","events":["onClick"]}
+    objs["btnClose"] = {"type":"button","text":"Close","left":W-110,"top":by,"width":96,"class":"default",
+                        "action":"cancel"}
+    return {
+        "$4d":{"version":"1","kind":"form"},
+        "windowSizingX":"fixed","windowSizingY":"fixed",
+        "windowMinWidth":W,"windowMinHeight":H,
+        "windowMaxWidth":W,"windowMaxHeight":H,
+        "rightMargin":0,"bottomMargin":0,
+        "events":["onLoad"],
+        "windowTitle":"Relations",
+        "destination":"detailScreen",
+        "method":"method.4dm",
+        "pages":[{"objects":{"bg":bg}},{"objects":objs}]
+    }
+
+def gen_relations_method():
+    L = ['// Relations — ORDA relation showcase.',
+         '// Each Form.qN is an entity selection produced through relation',
+         '// attributes: query paths, entity-selection chaining, projections.',
+         'Case of',
+         '\t: (FORM Event.code=On Load)']
+    L += rel_assign_lines('\t\t')
+    L.append('End case')
+    return "\n".join(L) + "\n"
+
+def gen_relations_refresh():
+    L = ['// Relations — Refresh: re-run the relation showcase queries.',
+         'If (FORM Event.code=On Clicked)']
+    L += rel_assign_lines('\t')
+    L.append('End if')
+    return "\n".join(L) + "\n"
 
 def es_expr(t, spec):
     if spec.get("filterField"):
@@ -991,29 +1141,67 @@ def fk_sync_lines(t, indent, selected="Form.selected"):
         L.append(indent + 'End if')
     return L
 
+def empty_es(rtable):
+    """Guaranteed-empty entity selection: query on pk = -1 (all pks are
+    long). EntitySelection.limit() does not exist on 21.2."""
+    return 'ds.%s.query("%s = -1")' % (rtable, BYNAME[rtable]["pk"])
+
+def related_sync_lines(spec, indent):
+    """Refresh Form.relN entity selections from Form.selected's 1-to-N
+    relation attributes. New records get an empty selection."""
+    L = []
+    for i, (rtitle, attr, rtable, rcols) in enumerate(spec.get("related", [])):
+        L.append(indent + 'If (Form.isNew)')
+        L.append(indent + '\tForm.rel%d:=%s' % (i, empty_es(rtable)))
+        L.append(indent + 'Else')
+        L.append(indent + '\tForm.rel%d:=Form.selected.%s' % (i, attr))
+        L.append(indent + 'End if')
+    return L
+
 def detail_fields(t):
     return [f for f in t["fields"] if f[0] != t["pk"]]
 
+def lbcols_json(cols, prefix):
+    out = []
+    for i,(ds_expr,head,wid) in enumerate(cols):
+        out.append({"name":"%s%d"%(prefix,i),"dataSource":ds_expr,"width":wid,
+                    "minWidth":40,"truncateMode":"none","enterable":False,
+                    "header":{"name":"%sh%d"%(prefix,i),"text":head}})
+    return out
+
 def form_json_browser(spec):
     t = BYNAME[spec["table"]]
-    W, H = 1100, 700
+    rel = spec.get("related", [])
+    W = 1100
+    H = 780 if rel else 700
     objs = {}
     bg = {"type":"rectangle","left":0,"top":0,"width":W,"height":H,
           "class":"nw-bg","stroke":"transparent","strokeWidth":0}
     objs["bg"] = bg
     objs["hdrTitle"] = {"type":"text","text":spec["title"],"left":16,"top":12,
                         "class":"nw-title","width":400,"height":26,"fontSize":18,"fontWeight":"bold"}
-    lbcols = []
-    for i,(ds_expr,head,wid) in enumerate(spec["cols"]):
-        lbcols.append({"name":"c%d"%i,"dataSource":ds_expr,"width":wid,
-                       "minWidth":40,"truncateMode":"none","enterable":False,
-                       "header":{"name":"h%d"%i,"text":head}})
+    lb_h = 300 if rel else H-140
     objs["lbRecords"] = {"type":"listbox","listboxType":"collection",
         "dataSource":"Form.rows","currentItemSource":"Form.selected",
-        "left":16,"top":52,"width":560,"height":H-140,"resizingMode":"legacy",
-        "rowHeight":"24px","verticalAlign":"middle","columns":lbcols,
+        "left":16,"top":52,"width":560,"height":lb_h,"resizingMode":"legacy",
+        "rowHeight":"24px","verticalAlign":"middle","columns":lbcols_json(spec["cols"],"c"),
         "fill":"automatic","stroke":"automatic","alternateFill":"automaticAlternate",
         "events":["onSelectionChange"]}
+    # related-records panes: bottom of the left column, one per 1-to-N relation
+    if rel:
+        pane_top = 52 + lb_h + 12
+        avail = (H-56) - pane_top
+        per = avail // len(rel)
+        for i,(rtitle,attr,rtable,rcols) in enumerate(rel):
+            ty = pane_top + i*per
+            objs["lblRel%d"%i] = {"type":"text","text":rtitle+" — related","left":16,"top":ty,
+                                  "class":"nw-label","width":300,"height":18,"fontSize":12,"fontWeight":"bold"}
+            objs["lbRelated%d"%i] = {"type":"listbox","listboxType":"collection",
+                "dataSource":"Form.rel%d"%i,
+                "left":16,"top":ty+20,"width":560,"height":per-26,"resizingMode":"legacy",
+                "rowHeight":"24px","verticalAlign":"middle","columns":lbcols_json(rcols,"r%d_"%i),
+                "fill":"automatic","stroke":"automatic","alternateFill":"automaticAlternate",
+                "events":[]}
     fields = detail_fields(t)
     px = 600
     colw = 240
@@ -1094,6 +1282,8 @@ def gen_form_method(spec):
         L.append('\t\tEnd for each')
     for ln in rows_assign('\t\t', t, spec):
         L.append(ln)
+    for i,(rtitle,attr,rtable,rcols) in enumerate(spec.get("related", [])):
+        L.append('\t\tForm.rel%d:=%s' % (i, empty_es(rtable)))
     L.append('\t\tForm.isNew:=True')
     L.append('\t\tForm.selected:=ds.%s.new()' % t["name"])
     L.append('')
@@ -1106,6 +1296,8 @@ def gen_form_method(spec):
     L.append('\t\t\t\tForm.isNew:=False')
     L.append('\t\t\tEnd if')
     for ln in fk_sync_lines(t, '\t\t\t'):
+        L.append(ln)
+    for ln in related_sync_lines(spec, '\t\t\t'):
         L.append(ln)
     L.append('\t\tEnd if')
     L.append('End case')
@@ -1122,6 +1314,8 @@ def gen_object_method(spec, btn):
         L.append('\tForm.selected:=ds.%s.new()' % t["name"])
         for fn in t["fk"]:
             L.append('\tNWSetDropdown(Form.dd_%s; Null)' % fn)
+        for ln in related_sync_lines(spec, '\t'):
+            L.append(ln)
     elif btn == "btnSave":
         L.append('\tvar $e')
         L.append('\tvar $status : Object')
@@ -1160,6 +1354,8 @@ def gen_object_method(spec, btn):
         L.append('\t\tEnd if')
         for ln in fk_sync_lines(t, '\t\t'):
             L.append(ln)
+        for ln in related_sync_lines(spec, '\t\t'):
+            L.append(ln)
         L.append('\tElse')
         L.append('\t\tALERT("Save failed")')
         L.append('\tEnd if')
@@ -1177,6 +1373,8 @@ def gen_object_method(spec, btn):
         L.append('\t\t\tForm.selected:=ds.%s.new()' % t["name"])
         for fn in t["fk"]:
             L.append('\t\t\tNWSetDropdown(Form.dd_%s; Null)' % fn)
+        for ln in related_sync_lines(spec, '\t\t\t'):
+            L.append(ln)
         L.append('\t\tEnd if')
         L.append('\tEnd if')
     elif btn == "btnRefresh":
@@ -1197,6 +1395,8 @@ def gen_object_method(spec, btn):
         L.append('\t\t\tForm.isNew:=False')
         L.append('\t\tEnd if')
         for ln in fk_sync_lines(t, '\t\t'):
+            L.append(ln)
+        for ln in related_sync_lines(spec, '\t\t'):
             L.append(ln)
         L.append('\tEnd if')
     elif btn == "btnDetails":
@@ -1225,6 +1425,8 @@ def gen_object_method(spec, btn):
         L.append('\t\t\tForm.isNew:=False')
         L.append('\t\tEnd if')
         for ln in fk_sync_lines(t, '\t\t'):
+            L.append(ln)
+        for ln in related_sync_lines(spec, '\t\t'):
             L.append(ln)
         L.append('\tEnd if')
     L.append('End if')
@@ -1391,6 +1593,58 @@ def gen_entity_class(t):
         '\tEnd if',
         '\treturn $below',
         ]
+    # relation-showcase getters: 1-to-N collections and chained N-to-1 paths
+    REL_GETTERS = {
+     "Customers": [
+        ('orderCount', 'Integer', 'This.customerOrders.length',
+         '// orderCount — number of orders placed by this customer (1-to-N relation)'),
+        ('lifetimeSales', 'Real', None,
+         '// lifetimeSales — SUM of orderTotal over this customer\'s orders'),
+     ],
+     "Employees": [
+        ('orderCount', 'Integer', 'This.employeeOrders.length',
+         '// orderCount — number of orders handled by this employee'),
+     ],
+     "Shippers": [
+        ('orderCount', 'Integer', 'This.shipperOrders.length',
+         '// orderCount — number of orders shipped by this shipper'),
+     ],
+     "Suppliers": [
+        ('purchaseOrderCount', 'Integer', 'This.supplierPurchaseOrders.length',
+         '// purchaseOrderCount — number of POs issued to this supplier'),
+     ],
+     "Orders": [
+        ('orderLineCount', 'Integer', 'This.orderOrderDetails.length',
+         '// orderLineCount — number of lines on this order (orderOrderDetails)'),
+        ('invoiceCount', 'Integer', 'This.orderInvoices.length',
+         '// invoiceCount — number of invoices issued for this order'),
+        ('customerCountry', 'Text', None,
+         '// customerCountry — chained N-to-1 path: order -> customer -> country'),
+     ],
+     "Products": [
+        ('timesOrdered', 'Integer', 'This.productOrderDetails.length',
+         '// timesOrdered — number of order lines mentioning this product'),
+     ],
+     "PurchaseOrders": [
+        ('lineCount', 'Integer', 'This.purchaseOrderPurchaseOrderDetails.length',
+         '// lineCount — number of lines on this purchase order'),
+     ],
+    }
+    for gname, gtype, gexpr, gcomment in REL_GETTERS.get(t["name"], []):
+        L.append('')
+        L.append(gcomment)
+        L.append('Function get %s() : %s' % (gname, gtype))
+        if gexpr is not None:
+            L.append('\treturn %s' % gexpr)
+        elif gname == 'lifetimeSales':
+            L += ['\tvar $s : Real', '\tvar $o',
+                  '\tFor each ($o; This.customerOrders)',
+                  '\t\t$s:=$s+$o.orderTotal',
+                  '\tEnd for each', '\treturn $s']
+        elif gname == 'customerCountry':
+            L += ['\tIf (This.customer=Null)', '\t\treturn ""', '\tEnd if',
+                  '\tIf (This.customer.country=Null)', '\t\treturn ""', '\tEnd if',
+                  '\treturn This.customer.country']
     return "\n".join(L) + "\n"
 
 CSS_MAIN = """/* JETDB_Northwind - shared styles (light/dark via prefers-color-scheme).
@@ -1450,7 +1704,7 @@ CSS_WIN = """/* Windows-only rules. Fluent UI is opt-in and UNVERIFIED on Window
 """
 
 def gen_home_form():
-    W, H = 560, 520
+    W, H = 560, 576
     bg = {"type":"rectangle","left":0,"top":0,"width":W,"height":H,
           "class":"nw-home-bg","stroke":"transparent","strokeWidth":0}
     objs = {}
@@ -1562,6 +1816,35 @@ If ($st.success)
 Else
 	$fails:=$fails+1
 End if
+
+// relation showcase: query paths, selection chaining/projection, aggregates
+var $q
+var $c
+$q:=NWQueryOrdersByCountry("USA")
+If (($q=Null)||($q.length<1))
+	$fails:=$fails+1
+End if
+$q:=NWQueryChainedOrders(50)
+If (($q=Null)||($q.length<1))
+	$fails:=$fails+1
+End if
+$q:=NWQueryCustomersWithOrders(2006)
+If (($q=Null)||($q.length<1))
+	$fails:=$fails+1
+End if
+$q:=NWQueryOrderLinesByYear(2006)
+If (($q=Null)||($q.length<1))
+	$fails:=$fails+1
+End if
+$c:=ds.Customers.all().first()
+If (($c=Null)||($c.orderCount<0)||($c.lifetimeSales<0))
+	$fails:=$fails+1
+End if
+$q:=ds.Orders.query("orderId = -1")
+If ($q=Null)
+	$fails:=$fails+1
+End if
+LOG EVENT(Into system standard outputs; "relations: USA orders="+String(NWQueryOrdersByCountry("USA").length)+" chained="+String(NWQueryChainedOrders(50).length)+" customers2006="+String(NWQueryCustomersWithOrders(2006).length)+" lines2006="+String(NWQueryOrderLinesByYear(2006).length))
 
 LOG EVENT(Into system standard outputs; "CI checks fails="+String($fails))
 If ($fails=0)
@@ -1690,6 +1973,36 @@ METHOD_DOCS = {
   "NWOrderAction(orderId; action) -> result : Object",
   [("orderId", "Integer", "in", "Orders.orderId primary key"),
    ("action", "Text", "in", "\"invoice\", \"ship\", \"close\" or \"cancel\"")]),
+ "NWQueryOrdersByCountry": (
+  "Orders whose customer is located in a given country (relation path in query).",
+  "Showcases ORDA relation attributes inside `.query()`: the path "
+  "`customer.country` traverses the N-to-1 relation `Orders.customer -> "
+  "Customers` without a join. Returns an `Orders` entity selection "
+  "ordered by `orderId`. Used by the Relations form's first pane.",
+  'NWQueryOrdersByCountry(country) -> orders : Variant',
+  [("country", "Text", "in", "Customers.country value, e.g. \"USA\"")]),
+ "NWQueryChainedOrders": (
+  "Orders containing at least one product above a price (entity-selection chaining).",
+  "Showcases chaining relation attributes across entity selections: "
+  "`ds.Products.query(...)` -> `.productOrderDetails` (1-to-N) -> "
+  "`.order` (N-to-1) collapses back to a deduplicated `Orders` entity "
+  "selection. Used by the Relations form's second pane.",
+  "NWQueryChainedOrders(minPrice) -> orders : Variant",
+  [("minPrice", "Real", "in", "Minimum Products.listPrice")]),
+ "NWQueryCustomersWithOrders": (
+  "Customers who placed at least one order in a year (selection projection).",
+  "Showcases relation attributes as properties of an entity selection: "
+  "`.customer` on the matching `Orders` selection returns a deduplicated "
+  "`Customers` entity selection. Used by the Relations form's third pane.",
+  "NWQueryCustomersWithOrders(year) -> customers : Variant",
+  [("year", "Integer", "in", "Calendar year, e.g. 2006")]),
+ "NWQueryOrderLinesByYear": (
+  "Order lines whose order falls in a year (multi-level query path).",
+  "Showcases a two-level attribute path inside `.query()`: "
+  "`order.orderDate` goes OrderDetails -> order (N-to-1) -> orderDate. "
+  "Used by the Relations form's fourth pane.",
+  "NWQueryOrderLinesByYear(year) -> lines : Variant",
+  [("year", "Integer", "in", "Calendar year, e.g. 2006")]),
  "SeedData": (
   "Load the Microsoft Access Northwind sample data into the database.",
   "Idempotent: returns immediately when `ds.Orders` is non-empty, so it is "
@@ -1773,7 +2086,11 @@ METHOD_DOCS = {
 
 # computed attributes beyond `label`, per entity class (name without Entity)
 COMPUTED_DOCS = {
- "Customers": [], "Employees": [], "Shippers": [], "Suppliers": [],
+ "Customers": [("orderCount","Integer","Number of orders (customerOrders 1-to-N)."),
+               ("lifetimeSales","Real","Sum of orderTotal over the customer's orders.")],
+ "Employees": [("orderCount","Integer","Number of orders handled (employeeOrders 1-to-N).")],
+ "Shippers": [("orderCount","Integer","Number of orders shipped (shipperOrders 1-to-N).")],
+ "Suppliers": [("purchaseOrderCount","Integer","Number of POs issued (supplierPurchaseOrders 1-to-N).")],
  "Strings": [], "SalesReports": [],
  "OrdersStatus": [], "OrderDetailsStatus": [], "OrdersTaxStatus": [],
  "PurchaseOrderStatus": [], "Privileges": [], "InventoryTransactionTypes": [],
@@ -1803,8 +2120,12 @@ COMPUTED_DOCS = {
   ("orderSubtotal", "Real", "SUM over order lines of quantity*unitPrice*(1-discount)."),
   ("orderTotal", "Real", "orderSubtotal + shippingFee + taxes (Null-safe)."),
   ("orderYear", "Integer", "Calendar year of orderDate (Access Sales Analysis)."),
-  ("orderQuarter", "Integer", "Calendar quarter of orderDate.")],
+  ("orderQuarter", "Integer", "Calendar quarter of orderDate."),
+  ("orderLineCount", "Integer", "Number of lines (orderOrderDetails 1-to-N)."),
+  ("invoiceCount", "Integer", "Number of invoices (orderInvoices 1-to-N)."),
+  ("customerCountry", "Text", "Chained path order -> customer -> country.")],
  "Products": [
+  ("timesOrdered", "Integer", "Number of order lines (productOrderDetails 1-to-N)."),
   ("qtyPurchased", "Real", "Inventory transactions of type Purchased (1)."),
   ("qtySold", "Real", "Inventory transactions of type Sold (2)."),
   ("qtyOnHold", "Real", "Inventory transactions of type On Hold (3)."),
@@ -1824,7 +2145,8 @@ COMPUTED_DOCS = {
   ("createdByLabel", "Text", "Label of the employee who created the PO."),
   ("statusLabel", "Text", "Label of the PO status."),
   ("approvedByLabel", "Text", "Label of the approving employee."),
-  ("submittedByLabel", "Text", "Label of the submitting employee.")],
+  ("submittedByLabel", "Text", "Label of the submitting employee."),
+  ("lineCount", "Integer", "Number of lines (purchaseOrderPurchaseOrderDetails 1-to-N).")],
 }
 
 def entity_doc(t):
@@ -1838,6 +2160,21 @@ def entity_doc(t):
     L.append("`label` (Text) — display text used by foreign-key dropdowns "
              "and list columns.")
     L.append("")
+    # relation attributes: N-to-1 (entity) and 1-to-N (entity selection)
+    n11 = [(nton, rt) for fn,(rt,rpk,nton) in t["fk"].items()]
+    n1n = []
+    for s in TABLES:
+        for fn,(rt,rpk,nton) in s["fk"].items():
+            if rt == name:
+                n1n.append((nton + name, s["name"]))
+    if n11 or n1n:
+        L.append("| Relation attribute | Kind | Target |")
+        L.append("|---|---|---|")
+        for attr, rt in n11:
+            L.append("| `%s` | entity (N→1) | %s |" % (attr, rt))
+        for attr, src in n1n:
+            L.append("| `%s` | entity selection (1→N) | %s |" % (attr, src))
+        L.append("")
     if extra:
         L.append("| Computed attribute | Type | Description |")
         L.append("|---|---|---|")
@@ -1855,6 +2192,12 @@ FORM_DOCS = {
 }
 
 def form_doc(spec):
+    rel = ""
+    if spec.get("related"):
+        rel = (" Related-records panes at the bottom of the list column "
+               "(`lbRelatedN` bound to `Form.relN`) show the 1-to-N relation "
+               "selections of `Form.selected` — %s."
+               % ", ".join("%s via `%s`" % (r[0], r[1]) for r in spec["related"]))
     return ("<!-- %s — browser form ported from the Access '%s' form. -->\n\n"
             "## Description\n\n"
             "Master/detail browser over `ds.%s`. The list box is bound to "
@@ -1862,11 +2205,11 @@ def form_doc(spec):
             "and `Form.selected` holds the entity being edited — `ds.%s.new()` "
             "for a new record. Foreign-key fields use object dropdowns "
             "(`Form.dd_<field>`, synced by `NWSetDropdown`/`NWGetDropdown`); "
-            "Save persists via `entity.save()`, Delete via `entity.drop()`. "
+            "Save persists via `entity.save()`, Delete via `entity.drop()`.%s "
             "Object methods (New / Save / Delete / Refresh%s) live in "
             "`ObjectMethods/`.\n" % (
                 spec["title"], spec.get("accessForm", spec["title"]),
-                spec["table"], spec["table"],
+                spec["table"], spec["table"], rel,
                 ", " + ", ".join(b[1] for b in spec.get("extra", [])) if spec.get("extra") else ""))
 
 def main():
@@ -1898,6 +2241,10 @@ def main():
     w("Project/Sources/Methods/ui_shot.4dm", UI_SHOT)
     w("Project/Sources/Methods/ui_shot_capture.4dm", UI_SHOT_CAPTURE)
     w("Project/Sources/Methods/NWNum.4dm", NWNUM)
+    w("Project/Sources/Methods/NWQueryOrdersByCountry.4dm", NWQ_ORDERS_BY_COUNTRY)
+    w("Project/Sources/Methods/NWQueryChainedOrders.4dm", NWQ_CHAINED_ORDERS)
+    w("Project/Sources/Methods/NWQueryCustomersWithOrders.4dm", NWQ_CUSTOMERS_WITH_ORDERS)
+    w("Project/Sources/Methods/NWQueryOrderLinesByYear.4dm", NWQ_ORDER_LINES_BY_YEAR)
     w("Project/Sources/Methods/compileTest.4dm", COMPILETEST)
     w("Project/Sources/Methods/ui_open.4dm", UI_OPEN)
     w("Project/Sources/styleSheets.css", CSS_MAIN)
@@ -1937,6 +2284,22 @@ def main():
         btns = ["btnNew","btnSave","btnDelete","btnRefresh"] + [b[0] for b in spec.get("extra",[])]
         for b in btns:
             w(base + "/ObjectMethods/%s.4dm" % b, gen_object_method(spec, b))
+
+    # Relations showcase form (ORDA relation paths / chaining / projections)
+    w("Documentation/Forms/Relations.md",
+      doc_md("Relations — ORDA relation showcase form.",
+             "Four read-only list boxes, each bound to a `Form.qN` entity "
+             "selection produced through relation attributes: a query path "
+             "(`customer.country`), entity-selection chaining "
+             "(`products -> productOrderDetails -> order`), a selection "
+             "projection (`.customer`), and a multi-level query path "
+             "(`order.orderDate`). Backed by the `NWQuery*` project methods; "
+             "**Refresh** re-runs them.",
+             None, None))
+    w("Project/Sources/Forms/Relations/form.4DForm",
+      json.dumps(form_json_relations(), indent="\t", ensure_ascii=False) + "\n")
+    w("Project/Sources/Forms/Relations/method.4dm", gen_relations_method())
+    w("Project/Sources/Forms/Relations/ObjectMethods/btnRefresh.4dm", gen_relations_refresh())
 
     print("generated OK")
 

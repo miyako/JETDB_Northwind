@@ -24,3 +24,7 @@ Function get label() : Text
 		End if
 	End if
 	return ""
+
+// purchaseOrderCount — number of POs issued to this supplier
+Function get purchaseOrderCount() : Integer
+	return This.supplierPurchaseOrders.length

@@ -67,3 +67,21 @@ Function get orderQuarter() : Integer
 		return 0
 	End if
 	return Int((Month of(This.orderDate)-1)/3)+1
+
+// orderLineCount — number of lines on this order (orderOrderDetails)
+Function get orderLineCount() : Integer
+	return This.orderOrderDetails.length
+
+// invoiceCount — number of invoices issued for this order
+Function get invoiceCount() : Integer
+	return This.orderInvoices.length
+
+// customerCountry — chained N-to-1 path: order -> customer -> country
+Function get customerCountry() : Text
+	If (This.customer=Null)
+		return ""
+	End if
+	If (This.customer.country=Null)
+		return ""
+	End if
+	return This.customer.country

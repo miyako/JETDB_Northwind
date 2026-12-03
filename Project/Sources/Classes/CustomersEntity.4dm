@@ -24,3 +24,16 @@ Function get label() : Text
 		End if
 	End if
 	return ""
+
+// orderCount — number of orders placed by this customer (1-to-N relation)
+Function get orderCount() : Integer
+	return This.customerOrders.length
+
+// lifetimeSales — SUM of orderTotal over this customer's orders
+Function get lifetimeSales() : Real
+	var $s : Real
+	var $o
+	For each ($o; This.customerOrders)
+		$s:=$s+$o.orderTotal
+	End for each
+	return $s

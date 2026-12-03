@@ -6,6 +6,11 @@ ORDA entity class for the Access `EmployeePrivileges` table. Stored attributes m
 
 `label` (Text) — display text used by foreign-key dropdowns and list columns.
 
+| Relation attribute | Kind | Target |
+|---|---|---|
+| `employee` | entity (N→1) | Employees |
+| `privilege` | entity (N→1) | Privileges |
+
 | Computed attribute | Type | Description |
 |---|---|---|
 | `employeeLabel` | Text | Label of the related employee (Employees). |

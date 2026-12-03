@@ -10,6 +10,11 @@ If (FORM Event.code=On Clicked)
 			Form.rows:=ds.Shippers.all().orderBy("id")
 			Form.isNew:=True
 			Form.selected:=ds.Shippers.new()
+			If (Form.isNew)
+				Form.rel0:=ds.Orders.query("orderId = -1")
+			Else
+				Form.rel0:=Form.selected.shipperOrders
+			End if
 		End if
 	End if
 End if

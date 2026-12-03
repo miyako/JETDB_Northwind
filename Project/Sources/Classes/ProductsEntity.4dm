@@ -95,3 +95,7 @@ Function get qtyToReorder() : Real
 		return $min
 	End if
 	return $below
+
+// timesOrdered — number of order lines mentioning this product
+Function get timesOrdered() : Integer
+	return This.productOrderDetails.length

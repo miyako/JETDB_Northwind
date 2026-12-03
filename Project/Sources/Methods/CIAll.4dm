@@ -68,6 +68,35 @@ Else
 	$fails:=$fails+1
 End if
 
+// relation showcase: query paths, selection chaining/projection, aggregates
+var $q
+var $c
+$q:=NWQueryOrdersByCountry("USA")
+If (($q=Null)||($q.length<1))
+	$fails:=$fails+1
+End if
+$q:=NWQueryChainedOrders(50)
+If (($q=Null)||($q.length<1))
+	$fails:=$fails+1
+End if
+$q:=NWQueryCustomersWithOrders(2006)
+If (($q=Null)||($q.length<1))
+	$fails:=$fails+1
+End if
+$q:=NWQueryOrderLinesByYear(2006)
+If (($q=Null)||($q.length<1))
+	$fails:=$fails+1
+End if
+$c:=ds.Customers.all().first()
+If (($c=Null)||($c.orderCount<0)||($c.lifetimeSales<0))
+	$fails:=$fails+1
+End if
+$q:=ds.Orders.query("orderId = -1")
+If ($q=Null)
+	$fails:=$fails+1
+End if
+LOG EVENT(Into system standard outputs; "relations: USA orders="+String(NWQueryOrdersByCountry("USA").length)+" chained="+String(NWQueryChainedOrders(50).length)+" customers2006="+String(NWQueryCustomersWithOrders(2006).length)+" lines2006="+String(NWQueryOrderLinesByYear(2006).length))
+
 LOG EVENT(Into system standard outputs; "CI checks fails="+String($fails))
 If ($fails=0)
 	LOG EVENT(Into system standard outputs; "CI PASS")

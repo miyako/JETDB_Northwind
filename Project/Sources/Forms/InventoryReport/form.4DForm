@@ -78,7 +78,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h0",
+								"name": "ch0",
 								"text": "Code"
 							}
 						},
@@ -90,7 +90,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h1",
+								"name": "ch1",
 								"text": "Product"
 							}
 						},
@@ -102,7 +102,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h2",
+								"name": "ch2",
 								"text": "Category"
 							}
 						},
@@ -114,7 +114,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h3",
+								"name": "ch3",
 								"text": "Purchased"
 							}
 						},
@@ -126,7 +126,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h4",
+								"name": "ch4",
 								"text": "Sold"
 							}
 						},
@@ -138,7 +138,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h5",
+								"name": "ch5",
 								"text": "On Hold"
 							}
 						},
@@ -150,7 +150,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h6",
+								"name": "ch6",
 								"text": "On Hand"
 							}
 						},
@@ -162,7 +162,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h7",
+								"name": "ch7",
 								"text": "Available"
 							}
 						},
@@ -174,7 +174,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h8",
+								"name": "ch8",
 								"text": "On Order"
 							}
 						},
@@ -186,7 +186,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h9",
+								"name": "ch9",
 								"text": "Back Order"
 							}
 						},
@@ -198,7 +198,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h10",
+								"name": "ch10",
 								"text": "Below Target"
 							}
 						},
@@ -210,7 +210,7 @@
 							"truncateMode": "none",
 							"enterable": false,
 							"header": {
-								"name": "h11",
+								"name": "ch11",
 								"text": "To Reorder"
 							}
 						}

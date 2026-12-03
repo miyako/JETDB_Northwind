@@ -5,6 +5,8 @@ Case of
 	: (FORM Event.code=On Load)
 		var $r
 		Form.rows:=ds.Products.all().orderBy("id")
+		Form.rel0:=ds.OrderDetails.query("id = -1")
+		Form.rel1:=ds.InventoryTransactions.query("transactionId = -1")
 		Form.isNew:=True
 		Form.selected:=ds.Products.new()
 
@@ -15,6 +17,16 @@ Case of
 				Form.selected:=ds.Products.new()
 			Else
 				Form.isNew:=False
+			End if
+			If (Form.isNew)
+				Form.rel0:=ds.OrderDetails.query("id = -1")
+			Else
+				Form.rel0:=Form.selected.productOrderDetails
+			End if
+			If (Form.isNew)
+				Form.rel1:=ds.InventoryTransactions.query("transactionId = -1")
+			Else
+				Form.rel1:=Form.selected.productInventoryTransactions
 			End if
 		End if
 End case

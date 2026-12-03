@@ -25,11 +25,25 @@ project mode with ORDA entity classes and form classes.
 - **ORDA entity classes** (`Project/Sources/Classes/`) with the computed
   attributes the Access queries used: product inventory levels
   (`qtyOnHand`, `qtyAvailable`, `qtyOnOrder`, `qtyOnBackOrder`,
-  `qtyToReorder`, …), order totals, labels for combo boxes
-- **14 forms** — a Home switchboard plus browser forms for Customers,
+  `qtyToReorder`, …), order totals, labels for combo boxes — plus
+  relation-showcase getters (`orderCount`, `lifetimeSales`,
+  `customerCountry`, …) that traverse the 1-to-N / N-to-1 attributes
+- **15 forms** — a Home switchboard, browser forms for Customers,
   Employees, Shippers, Suppliers, Products, Orders, Order Details,
   Purchase Orders, Purchase Order Details, Inventory Transactions,
-  Invoices, and the Inventory / Sales reports
+  Invoices, and the Inventory / Sales reports — and a **Relations**
+  showcase form
+- **Relations in the UI** — browser forms with a 1-to-N relation show a
+  related-records pane under the list (Orders → Order Lines + Invoices,
+  Customers → Orders, Products → Order Lines + Inventory Transactions,
+  Suppliers → Purchase Orders, …), bound to the entity selection the
+  relation attribute returns
+- **Relation-path queries** — `NWQueryOrdersByCountry` (query path
+  `customer.country`), `NWQueryChainedOrders` (entity-selection chaining
+  `products → order lines → orders`), `NWQueryCustomersWithOrders`
+  (selection projection `.customer`), `NWQueryOrderLinesByYear` (multi-level
+  path `order.orderDate`) — all exercised by `CIAll` and demoed on the
+  Relations form
 - **Project methods** — `NWOrderAction` ports the Access order workflow
   (invoice → ship → close / cancel), `NWOpen`/`NWSetDropdown`/
   `NWGetDropdown`/`NWDate`/`NWNum` are shared helpers, `SeedData` loads

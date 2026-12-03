@@ -41,3 +41,7 @@ Function get submittedByLabel() : Text
 		return ""
 	End if
 	return This.submittedBy.label
+
+// lineCount — number of lines on this purchase order
+Function get lineCount() : Integer
+	return This.purchaseOrderPurchaseOrderDetails.length

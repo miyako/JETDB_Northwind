@@ -8,4 +8,14 @@ If (FORM Event.code=On Clicked)
 	NWSetDropdown(Form.dd_shipperId; Null)
 	NWSetDropdown(Form.dd_taxStatusId; Null)
 	NWSetDropdown(Form.dd_statusId; Null)
+	If (Form.isNew)
+		Form.rel0:=ds.OrderDetails.query("id = -1")
+	Else
+		Form.rel0:=Form.selected.orderOrderDetails
+	End if
+	If (Form.isNew)
+		Form.rel1:=ds.Invoices.query("invoiceId = -1")
+	Else
+		Form.rel1:=Form.selected.orderInvoices
+	End if
 End if
